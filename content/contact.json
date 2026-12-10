@@ -1,0 +1,56 @@
+{
+  "title": "Contact Easyfaceswap",
+  "description": "Tell Easyfaceswap about a face swap result that looks wrong, a missing feature, a billing question or a privacy request, and what to include so it can be answered.",
+  "h1": "Contact Easyfaceswap",
+  "heroText": "Write through the form on this page. Messages reach the person who runs Easyfaceswap and are kept until they are answered. Say which photo, which plan or which page you mean, and you get a reply that deals with that exact case.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message come up most. Each one is answered faster when it carries the details listed under it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Attach the original photo and the face photo you used, and describe what you expected instead: a seam at the jaw, the wrong tone, or a face that was skipped. Say whether it was one face or a group photo."
+        },
+        {
+          "title": "A feature you need",
+          "body": "Describe the job, not the button: for example, swapping three faces in a wedding photo or exporting a poster-size image. Say how often you would use it."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Name the plan on your receipt and the date of the charge. For a refund request, add the reason in one line."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask for your account or your photos to be deleted, or for a copy of what is stored. Write from the address you signed in with so the request can be matched."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Some requests do not belong here.",
+      "items": [
+        {
+          "title": "Permission to use someone's face",
+          "body": "The site cannot grant it. Consent is between you and the person in the photo, as the terms explain."
+        },
+        {
+          "title": "Your account with another site",
+          "body": "Passwords, plans and refunds for other face swap tools belong to those services."
+        },
+        {
+          "title": "Removing content from other websites",
+          "body": "A swapped image posted somewhere else has to be taken down by the site that hosts it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Easyfaceswap"
+  }
+}

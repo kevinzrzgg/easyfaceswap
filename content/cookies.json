@@ -1,0 +1,56 @@
+{
+  "title": "Cookie Policy | Easyfaceswap",
+  "description": "Which cookies Easyfaceswap uses: the free face swap runs in your browser with no sign-up, and only a paid account needs a login cookie.",
+  "h1": "Cookie policy",
+  "heroText": "Easyfaceswap is a light site when it comes to cookies. The free face swap runs in your browser, so your photos are not uploaded.",
+  "ctas": [
+    {
+      "label": "Swap a face now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "The free tool",
+      "body": "No sign-up is needed for a single swap, so the tool itself does not need a cookie to remember you. Open the page, drop in a source photo and the face you want to use, and download the result. The same goes for a [group photo with several people](/multiple-face-swap/)."
+    },
+    {
+      "id": "accounts-and-payment",
+      "title": "Accounts and payment",
+      "body": "A paid plan needs an account, and a login cookie keeps you signed in on this device. Checkout is handled by the payment provider on its own pages, where its own cookies apply.",
+      "items": [
+        {
+          "title": "Sign-in cookie",
+          "body": "Set only after you sign in. Signing out removes it."
+        },
+        {
+          "title": "Payment provider",
+          "body": "The card payment runs on the provider's own pages, under its own cookie rules."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Your browser can block or delete cookies at any time in its settings. What personal data the site otherwise holds is described in the [privacy policy](/privacy/), and the plans themselves are on the [pricing page](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I block cookies and still swap faces?",
+      "answer": "Yes. The free tool works with cookies blocked, because it asks for no account and stores nothing about you between visits. Only the paid plans need the sign-in cookie."
+    },
+    {
+      "question": "Who can I ask about this?",
+      "answer": "Write through the form on the [contact page](/contact/). Say which browser you use and what you expected to happen."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://site.example/cookies/"
+  }
+}

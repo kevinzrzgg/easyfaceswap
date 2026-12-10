@@ -1,0 +1,70 @@
+{
+  "title": "Terms of Use | Easyfaceswap",
+  "description": "The rules for using Easyfaceswap: you must have consent from every person whose face you upload, you own your photos, and paid plans can be cancelled at any time.",
+  "h1": "Terms of Use | Easyfaceswap",
+  "heroText": "These terms cover the free face swap tool, the paid plans and everything you make with them. The short version: use only photos you have the right to use, get consent from every person whose face appears, and do not pass a swapped image off as real.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-tool",
+      "title": "What the service is",
+      "body": "Easyfaceswap is an independent site run by its owner. It is not affiliated with, sponsored or endorsed by any camera, phone or photo software brand whose pictures are used with it. The tool replaces a face in a photo, one face at a time on the free tool and several at once on a paid plan."
+    },
+    {
+      "id": "your-photos",
+      "title": "Your photos and consent",
+      "body": "You keep ownership of the photos you upload and of the results. By uploading a photo you confirm that you have consent from each person whose face is in it, and from the person who took it, to use it here. Every person shown must be an adult."
+    },
+    {
+      "id": "not-allowed",
+      "title": "What is not allowed",
+      "body": "A swapped image may not be used to deceive, to harass or to infringe. In particular, you may not:",
+      "items": [
+        {
+          "title": "Impersonate a real person",
+          "body": "No presenting a swapped image as a genuine photograph of someone doing or saying something they did not."
+        },
+        {
+          "title": "Sexual or degrading content",
+          "body": "No nude or sexual images, and no image meant to shame or intimidate the person shown."
+        },
+        {
+          "title": "Commercial use without a release",
+          "body": "Advertising or selling an image with someone's face needs that person's written permission."
+        },
+        {
+          "title": "Content you have no right to",
+          "body": "No photos that are copyrighted, private or taken without the subject's knowledge."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and billing",
+      "body": "Paid plans renew monthly or yearly until cancelled, and you can cancel at any time from your account; the plan then runs to the end of the period you paid for. The first-month offer applies once per new customer. Prices and what each plan includes are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "results",
+      "title": "Results and liability",
+      "body": "The tool gives an image, not a guarantee that every face matches perfectly. Results depend on the lighting, angle and resolution of the photos you supply. The service is provided as it is, and the site is not liable for how a downloaded image is used afterwards. Break these terms and the account may be closed without a refund of used periods."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and questions",
+      "body": "These terms may change as the tool does. Questions about them go through the form on the [contact page](/contact/). How photos and accounts are stored is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    }
+  }
+}

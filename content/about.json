@@ -1,0 +1,90 @@
+{
+  "title": "About Easyfaceswap",
+  "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
+  "h1": "About Easyfaceswap",
+  "heroText": "Easyfaceswap is a free tool for anyone who wants to put a face into another photo and share the result a few minutes later. It is made for a phone as much as for a computer, and you can [start a swap on the home page](/).",
+  "ctas": [
+    {
+      "label": "Start a face swap",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool reads two pictures and writes a third, all inside your browser.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "The original photo and a second photo holding the replacement face. Both stay in the browser's memory and are dropped when the page closes."
+        },
+        {
+          "title": "Where it runs",
+          "body": "On your own phone or computer. A detection model finds the points of each face, and the site's own warp-and-blend fits one onto the other."
+        },
+        {
+          "title": "What it returns",
+          "body": "The edited photo with a before/after slider over it and an image you can download."
+        },
+        {
+          "title": "What it needs",
+          "body": "A recent browser such as Chrome or Edge. In an older one the face detection does not start."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The site leaves some jobs out on purpose.",
+      "items": [
+        {
+          "title": "Video and GIF",
+          "body": "Only still photos are swapped."
+        },
+        {
+          "title": "Studio realism",
+          "body": "Results are made for fun and quick fixes, not for passing as untouched photos."
+        },
+        {
+          "title": "Advertising",
+          "body": "The site sets no advertising cookies and counts use only in aggregate."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Easyfaceswap is an independent site run by its owner. It is not affiliated with any photo editor or AI company named on these pages; to ask something or report a misuse, write through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/about/#article",
+        "headline": "About Easyfaceswap",
+        "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://site.example/#org",
+          "name": "Easyfaceswap",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://site.example/#org",
+          "name": "Easyfaceswap",
+          "url": "https://site.example/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/about/"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+}

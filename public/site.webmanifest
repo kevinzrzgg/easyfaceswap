@@ -1,0 +1,16 @@
+{
+  "name": "Easyfaceswap",
+  "short_name": "Easyfaceswap",
+  "description": "Swap a face between two photos online for free. Runs in your browser, no sign-up, no watermark, and your photos never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#b3123a",
+  "theme_color": "#b3123a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

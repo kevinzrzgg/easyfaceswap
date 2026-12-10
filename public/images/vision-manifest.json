@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T18:50:35.451Z",
+  "assets": {
+    "/images/group-photo-friends.png": {
+      "path": "/images/group-photo-friends.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#acb26b",
+        "#a6a463",
+        "#b4b979",
+        "#b7c4ab",
+        "#b5ba9b"
+      ],
+      "contentDescription": "Four young adults on a wooden boardwalk with trees behind; two women hug while two men greet each other in the background.",
+      "subjectTags": [
+        "people",
+        "friends",
+        "outdoors",
+        "group",
+        "daylight",
+        "park"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T18:50:35.451Z",
+      "sourceEtag": "5ef6430cb7100f355c4321ac00d497f8"
+    },
+    "/images/well-lit-portrait.jpg": {
+      "path": "/images/well-lit-portrait.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#935946",
+        "#949584",
+        "#ba8869",
+        "#978a7b",
+        "#ba8c76"
+      ],
+      "contentDescription": "A woman with long reddish-brown hair looking at the camera outdoors, with blurred greenery and a fence in the background.",
+      "subjectTags": [
+        "portrait",
+        "woman",
+        "outdoors",
+        "daylight",
+        "person",
+        "face"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T18:50:35.451Z",
+      "sourceEtag": "3f1b28b4c3b0bcb3821c5cc11e828636"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T18:50:35.451Z"
+  }
+}

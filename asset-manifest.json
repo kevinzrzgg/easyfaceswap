@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/group-photo-friends.png",
+    "/images/vision-manifest.json",
+    "/images/well-lit-portrait.jpg",
+    "/images/entities/faces-replaced-in-one-run.svg",
+    "/images/entities/group-photos-per-run.svg",
+    "/images/entities/swaps-a-month.svg",
+    "/images/entities/longest-export-side.svg",
+    "/images/entities/price.svg",
+    "/images/entities/photos-per-batch-run.svg",
+    "/images/entities/swaps-per-month.svg",
+    "/images/entities/sign-in-needed.svg",
+    "/images/entities/first-month-offer.svg"
+  ],
+  "missing": []
+}

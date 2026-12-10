@@ -1,0 +1,47 @@
+{
+  "title": "Privacy Policy | Easyfaceswap",
+  "description": "How Easyfaceswap handles your photos, your account and your messages: free swaps run on your device, paid accounts store an email address, card details stay with Stripe.",
+  "h1": "Privacy Policy | Easyfaceswap",
+  "heroText": "Easyfaceswap collects as little as it can. A free face swap runs on your device and your photos never leave it. Only a paid account, a payment or a message through the contact page creates a record, and this page says what each record holds.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "on-your-device",
+      "title": "Photos in the free tool",
+      "body": "The free face swap works in your browser. Face detection, the swap and the download all happen on your device, so the photos you drop in are not uploaded, stored or seen by anyone. Closing the page discards them."
+    },
+    {
+      "id": "account",
+      "title": "Your paid account",
+      "body": "A paid plan needs a sign-in, which is an email address and a login. The account also holds your plan, how many swaps it has used this month and the settings of your runs. Paid runs are processed on the site's servers, and the photos from them are used only to make your result."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Checkout is handled by Stripe. Card numbers go to Stripe and never to Easyfaceswap, which keeps only a receipt reference, the plan and the amount."
+    },
+    {
+      "id": "messages",
+      "title": "Messages and cookies",
+      "body": "A message sent through the contact page, with any photos attached, is kept so it can be answered. The site sets only the cookies that keep you signed in and remember your plan; it shows no advertising trackers."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can ask for a copy of what is stored about you, correct it or have it deleted, including your account and your photos. Write through the form on the [contact page](/contact/) from the address you signed in with. What the site may and may not do with your photos is set out in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    }
+  }
+}

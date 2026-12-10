@@ -1,0 +1,184 @@
+{
+  "title": "Easyfaceswap Pricing: Free Face Swap and Paid Plans",
+  "description": "Free single face swaps with no sign-up. Pro from $1 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
+  "h1": "Easyfaceswap pricing",
+  "heroText": "The face swap tool is free for one face at a time, with no sign-up. Plans are for people who swap several faces in one photo or work through an album: each paid plan raises how many faces a run replaces and how many photos it takes at once.",
+  "ctas": [
+    {
+      "label": "Start swapping free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Choose Pro",
+      "href": "/pricing/#plans",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio",
+      "href": "/pricing/#plans",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Start free, upgrade when you need more than one face per photo.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. One face per swap, in your browser, on your device, no sign-up. Exports up to 2048 px on the longest side."
+        },
+        {
+          "title": "Pro",
+          "body": "$1 for your first month, then $9 a month. New customers only, once. Replace up to 5 faces in one run, 300 swaps a month, batch of 10 photos, 2048 px exports."
+        },
+        {
+          "title": "Pro, billed yearly",
+          "body": "$79 a year. $6.58 a month, save 27% against paying monthly. Billed yearly. The same 5 faces per run, 300 swaps a month and 2048 px exports as monthly Pro."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. For albums and client work: 10 faces in one run, 2000 swaps a month, batch of 50 photos, exports up to 4096 px."
+        },
+        {
+          "title": "Studio, billed yearly",
+          "body": "$179 a year. $14.92 a month, save 21% against paying monthly. Billed yearly. The same 10 faces per run, 2000 swaps a month and 4096 px exports as monthly Studio."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "What changes from one plan to the next.",
+      "table": {
+        "caption": "Plan limits side by side",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 a month or $79 a year"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Faces replaced in one run",
+              "1",
+              "5"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Photos per batch run",
+              "1",
+              "10"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Swaps per month",
+              "Free to use",
+              "300"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Longest export side",
+              "2048 px",
+              "2048 px"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-in needed",
+              "No",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "First-month offer",
+              "None",
+              "$1, once for new customers"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers on paying, cancelling and refunds. Anything else goes through the [contact page](/contact/)."
+    },
+    {
+      "id": "closing",
+      "title": "Start with a free swap",
+      "body": "Secure checkout, cancel anytime. The full rules are in the [terms of use](/terms/), and the free tool is on the [home page](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel my plan?",
+      "answer": "Yes, at any time, from your account. The plan keeps working until the end of the month or year you already paid for, and nothing is charged after that. There is no minimum term."
+    },
+    {
+      "question": "What happens to my swaps if I cancel?",
+      "answer": "The swaps you have not used stay available until the paid period ends. After that the account falls back to the free tool: one face per photo, on your device."
+    },
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "Pro costs $1 for your first month and $9 a month from the second. It applies once, to new customers only, and only on the monthly plan; the yearly plan is billed at its full price from the start."
+    },
+    {
+      "question": "Do I get a refund?",
+      "answer": "If a plan did not give you what you paid for, write through the [contact page](/contact/) with the date of the charge, the email you signed in with and what went wrong. Each request is read by a person."
+    },
+    {
+      "question": "Is the yearly plan a contract?",
+      "answer": "No. It renews once a year unless you cancel before the renewal date, and cancelling takes effect at the end of the year you paid for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Easyfaceswap plans",
+    "brand": {
+      "@type": "Brand",
+      "name": "Easyfaceswap"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}

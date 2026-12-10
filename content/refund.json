@@ -1,0 +1,50 @@
+{
+  "title": "Refunds and Cancellations | Easyfaceswap",
+  "description": "What to do if a payment to Easyfaceswap looks wrong: how to stop a renewal, and what to include in a refund request through the contact form.",
+  "h1": "Refunds and cancellations",
+  "heroText": "If a payment from Easyfaceswap on your card statement looks wrong, or a paid plan did not give you what you came for, write to us through the form on the contact page and we will look at it.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "before-the-renewal",
+      "title": "Before the renewal",
+      "body": "A monthly or yearly plan renews at the end of its period until you cancel. Cancel before the renewal date and nothing further is charged; the plan then runs to the end of what you already paid for. Prices and periods for each plan are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A message with these details can be answered without back-and-forth.",
+      "items": [
+        {
+          "title": "The payment",
+          "body": "The date, the amount and the email address you used at checkout."
+        },
+        {
+          "title": "The plan",
+          "body": "Which plan you bought and whether it was the monthly or the yearly one."
+        },
+        {
+          "title": "The problem",
+          "body": "For a result that went wrong: the photo you started from, which face you picked, and what you expected instead. Say if the face was turned to the side rather than a straight head pose."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "A charge from another face swap website belongs to that site, and a dispute already opened with your bank or card issuer is decided by them. How the tool and its results may be used is set out in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellations",
+    "url": "https://site.example/refund/"
+  }
+}
