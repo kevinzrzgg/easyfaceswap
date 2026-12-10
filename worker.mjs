@@ -19,6 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi } from "./backend/site-api.mjs";
+import siteConfig from "./lib/site-config.json";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -160,9 +163,12 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    // The site's own API: answered here, never served from the assets.
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) return handleApi(request, env, siteConfig);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

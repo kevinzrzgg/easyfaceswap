@@ -58,7 +58,7 @@
         },
         {
           "title": "Enough resolution",
-          "body": "A face under about 150 pixels across cannot carry detail. Free exports go up to 2048 pixels on the long side, so the face is never the limit."
+          "body": "A face under about 150 pixels across cannot carry detail. Free exports go up to 1024 pixels on the long side, so the face is never the limit."
         }
       ]
     },
@@ -124,7 +124,7 @@
           {
             "cells": [
               "Longest export side",
-              "2048 px",
+              "1024 px",
               "2048 px"
             ],
             "status": "working"

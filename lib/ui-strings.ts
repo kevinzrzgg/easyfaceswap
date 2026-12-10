@@ -1,54 +1,147 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
-
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+// Every word the site's own code writes for a visitor, by key. Pages pass uiStringsFor(language) to
+// client tools; a client component never imports lib/site-config. Approved copy lives in content/*.json.
+const en = {
+  // chrome
+  skipToContent: "Skip to content",
+  siteMenu: "Site menu",
+  menuOpen: "Open the menu",
+  menuText: "Menu",
+  footerMenu: "Footer",
+  footerPitch: "Swap faces in photos, free and without an account. Photos are processed on your own device.",
+  footerRights: `© ${new Date().getFullYear()} Easyfaceswap`,
+  signIn: "Sign in", signInSoon: "Sign-in is not connected yet", signOut: "Sign out", managePlan: "Manage plan",
+  upgrade: "Upgrade", account: "Account", planLine: "Plan: {plan}", freePlan: "Free",
+  brand: "Easyfaceswap",
+  // slots
+  toolLabel: "Face swap",
+  slotOriginalTitle: "Photo with the face to replace",
+  slotOriginalPick: "Faces found in the photo",
+  slotFaceTitle: "Photo of the new face",
+  slotFacePick: "Faces found in the portrait",
+  slotGroupTitle: "Group photo",
+  slotGroupPick: "Faces found in the group photo",
+  slotPortraitsTitle: "Portraits to put in",
+  slotHint: "Drop a photo here, or choose one. JPG, PNG or WebP, up to 25 MB.",
+  slotChoose: "Choose photo",
+  slotChange: "Change photo",
+  slotReading: "Reading the photo…",
+  slotReadingName: "Reading {name}…",
+  stageModel: "Loading face detection ({mb} MB)…",
+  slotNoFace: "No face found.",
+  errNoFaceOriginal: "Use a photo where a face is large enough to see the eyes and mouth.",
+  errNoFaceFace: "Use a portrait where the face is large enough to see the eyes and mouth.",
+  errNoFaceGroup: "Use a photo where at least one face is large enough to see the eyes and mouth.",
+  errType: "This file is not a JPG, PNG or WebP picture.",
+  errTooLarge: "This photo is over {limit}. Use a smaller copy.",
+  errRead: "This picture could not be opened. Try another file.",
+  errModel: "Face detection could not load. Check the connection and try again.",
+  slotFaceCount: "{n} face | {n} faces",
+  slotAddFace: "Add a portrait",
+  faceInPhoto: "Face to use",
+  remove: "Remove",
+  pickedFace: "Face {n}",
+  facesPerRun: "Faces to replace in one run",
+  facesOne: "One face",
+  facesMany: "Up to 5 faces (Pro)",
+  pairLine: "{a} takes {b}",
+  pickHint: "Face 1 is selected. Tap another numbered face to replace it instead, or add a second portrait for more faces.",
+  manyFaces: "This photo holds {n} faces. The ring shows the one being replaced; tap another to change it.",
+  proManyTitle: "Several faces in one run is a Pro option.",
+  proMany: "On the free plan, swap one face per run.",
+  proLine: "See plans",
+  limitTitle: "{n} free swaps used this month.",
+  limitLine: "The monthly allowance renews on the first of the next month.",
+  progressLabel: "{stage}",
+  stageDetect: "Finding faces",
+  stageBlend: "Blending the new face",
+  stageDone: "Saving the result",
+  // primary
+  btnAddOriginal: "Add the photo to change",
+  btnAddFace: "Add the new face",
+  btnAddGroup: "Add the group photo",
+  btnPickFace: "Pick the face to replace",
+  btnAddPortrait: "Add a portrait for it",
+  btnLimit: "Monthly allowance reached",
+  btnOneAtATime: "One face per run on Free",
+  btnSwap: "Swap faces",
+  btnCancel: "Cancel",
+  errGone: "The result is no longer in memory.",
+  errGeneric: "The swap could not be finished.",
+  retry: "Try again",
+  freeLine: "Free, up to 30 swaps a month, no sign-up. Nothing leaves your device.",
+  loadSample: "Try it with sample photos",
+  sampleNote: "Sample photos are on this site: a group photo and a portrait.",
+  // result
+  after: "Swapped photo", before: "Original photo", compare: "Compare",
+  download: "Download result", btnAgain: "Swap another photo",
+  resultLine: "PNG, {w} × {h} px, with a small Easyfaceswap mark in the corner.",
+  stepsLabel: "Steps",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+const pageEn = {
+  pricingPlans: "Plans",
+  pricingStartFree: "Start swapping free",
+  pricingNotOnSale: "Paid plans are not on sale yet. The free plan is complete on its own; this page will carry the checkout when they open.",
+  faqHeading: "Questions",
+  pageContents: "On this page",
+  privacyBackTool: "Swap a face now",
+  privacyBackNote: "The tool is free and needs no sign-up.",
+  contactBackNote: "For anything about a swap that went wrong, the free tool itself is the quickest place to try again.",
+  contactFormTitle: "Send a message",
+  contactFormNote: "Messages are kept in this site's own database and answered by email. Do not send photos.",
+  contactName: "Name",
+  contactEmail: "Email for the reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Your message was stored. We reply to the email you gave.",
+  contactRateLimited: "Too many messages from this connection. Wait a few minutes and try again.",
+  contactInvalid: "Check the email address and write at least ten characters in the message.",
+  contactFailed: "The message could not be stored. Try again in a moment.",
+  privacyFactPhotos: "Your photos",
+  privacyFactPhotosA: "Processed on your device. No photo is uploaded, and none is kept.",
+  privacyFactStored: "What is stored",
+  privacyFactStoredA: "Contact messages, and for signed-in buyers an email address and subscription record.",
+  privacyFactAccount: "Deleting it",
+  privacyFactAccountA: "Ask through the contact page; account and message data are removed within 30 days.",
+  cookiesFactOwn: "This site's own cookies",
+  cookiesFactOwnA: "None for the tool. A swap runs without any cookie or local identifier.",
+  cookiesFactSignin: "When you sign in",
+  cookiesFactSigninA: "One session cookie keeps you signed in; it goes when you sign out or it expires.",
+  cookiesFactControl: "Control",
+  cookiesFactControlA: "Your browser can block or delete these cookies; the tool works the same without them.",
+  refundFactFree: "Free plan",
+  refundFactFreeA: "Nothing is charged, so there is nothing to refund.",
+  refundFactPaid: "Paid plans",
+  refundFactPaidA: "A subscription can be cancelled any time and runs to the end of the period paid for.",
+  refundFactAsk: "First month for $1",
+  refundFactAskA: "The first-month offer is a one-time price, not a refundable charge.",
+  refundStep1T: "1. Cancel the plan",
+  refundStep1: "From your account, which stops the next charge. The plan keeps working until the period you paid for ends.",
+  refundStep2T: "2. Ask for a refund",
+  refundStep2: "Send the account email and the charge date through the contact page. A charge from the last 14 days that was not used for paid features is refunded.",
+  refundStep3T: "3. What happens next",
+  refundStep3: "The refund goes back to the card you paid with within 5 to 10 days. The full rule is in the terms below.",
+};
+
+export type UiStrings = typeof en & typeof pageEn;
+
+
+/** The strings for a page language (the site is English; a translation is added as another table). */
+export function uiStringsFor(_language?: string): UiStrings {
+  return { ...en, ...pageEn };
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+/** The plain string keys that start with a prefix (for a client component's props). */
+export function pick(ui: UiStrings, prefix: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(ui)) if (k.startsWith(prefix) && typeof v === "string") out[k] = v;
+  return out;
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Pluralise a "{n} one | {n} many" string and fill {name} placeholders. */
+export function fill(template: string, vars: Record<string, string | number>): string {
+  const n = Number(vars.n);
+  const t = template.includes("|") ? template.split("|")[Math.abs(n) === 1 ? 0 : 1] : template;
+  return t.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ""));
 }

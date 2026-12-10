@@ -1,722 +1,374 @@
 {
   "title": "Easy Face Swap Online – Free, No Sign-Up | Easyfaceswap",
-  "description": "Swap a face between two photos online for free. Runs in your browser, no sign-up, no watermark, and your photos never leave your device.",
+  "description": "Easy face swap between two photos, online and free. It runs in your browser with no sign-up, 30 free swaps a month, and your photos never leave your device.",
   "brandName": "Easyfaceswap",
   "domain": "easyfaceswap.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Easy Face Swap Online – Free, No Sign-Up | Easyfaceswap",
-    "description": "Easy face swap between two photos, online and free. It runs in your browser with no sign-up and no stated cap, and your photos never leave your device.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Face Swap",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f78ad210069aceee9116e058a1cc07233bb6759f3ed67b092effd76089ee847c",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:42a6098d5118c126b12ade9243386a30f2aa980ab5c6d32663c8dc916182f01a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/multiple-face-swap/",
-    "contentKey": "multiple-face-swap",
-    "title": "Easyfaceswap Multiple Face Swap for Group Photos",
-    "description": "Mark every face in a group photo, pick the one to replace and download the result. Free, no sign-up, on your device. Paid plans swap several faces in one run.",
-    "index": true,
-    "canonical": "/multiple-face-swap/",
-    "navLabel": "Multiple Face Swap",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/multiple-face-swap/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "73b85a3219898c3cd8923a3471c59ebe8c90c3c60fb8310ebf08f479857b7e8a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4f9efff6a58f20005348761a373cbf1f28577b3fe701840139138ffcbdf4e9a0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Easyfaceswap Pricing: Free Face Swap and Paid Plans",
-    "description": "Free single face swaps with no sign-up. Pro from $1 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "62b694537ac918179cdcc38426934f7d72e854904da7cc9503f8c574b1dfb98c",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:59b33206d20bd3ecfe8d4383316f6f128854b2bf5146ebf3ba6edf09d5e1c3d5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Easyfaceswap",
-    "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dfd32c1d052df2525c624a29873cfefd622ba2db6df7a5b9d290630d7708851e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f994316caeb5ce37ba97dd9ee4475d17b2a2a808c83d7147f02b6af6e4101026",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Easyfaceswap",
-    "description": "Tell Easyfaceswap about a face swap result that looks wrong, a missing feature, a billing question or a privacy request, and what to include so it can be answered.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d58ff4aadf10baad1d134803aa11ac6ed315ed184ed4a1f095d113c3ad3d9be8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:50d57288913ee71760cc3cf9c0b89508e43821d6ea57fbf83ccc76449ecfad4f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Easyfaceswap",
-    "description": "How Easyfaceswap handles your photos, your account and your messages: free swaps run on your device, paid accounts store an email address, card details stay with Stripe.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "73320cb49d4ed475e762ff564de213fff110251a75ed27e4b4deba997a3ba0a8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fa456e3cd746b68ac09158165214aeb3fdaa11f0f13452e398e58d13698a526e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use | Easyfaceswap",
-    "description": "The rules for using Easyfaceswap: you must have consent from every person whose face you upload, you own your photos, and paid plans can be cancelled at any time.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c5683073e09d7db810aac43ba9e28b6279e43cc1985bddf685b8a47df7763275",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e5b2205850017d3b1bc71d0ffb10353a866f978e242632b2a0ef9acb211c9c36",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Easyfaceswap",
-    "description": "Which cookies Easyfaceswap uses: the free face swap runs in your browser with no sign-up, and only a paid account needs a login cookie.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy | Easyfaceswap",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "75ef965f980a7bb045fd4f97b6b1abe6985a98f603c7704ff1ddc3b0b0aca96e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1ecdbc2a5159bc571793f832c8f83d772c57d7c8a86e612d4ab506be6ce4ca3f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds and Cancellations | Easyfaceswap",
-    "description": "What to do if a payment to Easyfaceswap looks wrong: how to stop a renewal, and what to include in a refund request through the contact form.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds and Cancellations | Easyfaceswap",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5c7218a3c3873411923db3c8a642ee91a6a2883c9f45ee82793bb56906780ac6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:867070aed6db49b43e1ea14b22f5f87882e42861d85c237d553a86dc4de7e022",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Easy Face Swap Online – Free, No Sign-Up | Easyfaceswap",
+      "description": "Easy face swap between two photos, online and free. It runs in your browser with no sign-up, 30 free swaps a month, and your photos never leave your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Face Swap",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f78ad210069aceee9116e058a1cc07233bb6759f3ed67b092effd76089ee847c",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:42a6098d5118c126b12ade9243386a30f2aa980ab5c6d32663c8dc916182f01a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/multiple-face-swap/",
+      "contentKey": "multiple-face-swap",
+      "title": "Easyfaceswap Multiple Face Swap for Group Photos",
+      "description": "Mark every face in a group photo, pick the one to replace and download the result. Free, no sign-up, on your device. Paid plans swap several faces in one run.",
+      "index": true,
+      "canonical": "/multiple-face-swap/",
+      "navLabel": "Multiple Face Swap",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/multiple-face-swap/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "73b85a3219898c3cd8923a3471c59ebe8c90c3c60fb8310ebf08f479857b7e8a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4f9efff6a58f20005348761a373cbf1f28577b3fe701840139138ffcbdf4e9a0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Easyfaceswap Pricing: Free Face Swap and Paid Plans",
+      "description": "Free single face swaps with no sign-up. Pro from $1 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "62b694537ac918179cdcc38426934f7d72e854904da7cc9503f8c574b1dfb98c",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:59b33206d20bd3ecfe8d4383316f6f128854b2bf5146ebf3ba6edf09d5e1c3d5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Easyfaceswap",
+      "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dfd32c1d052df2525c624a29873cfefd622ba2db6df7a5b9d290630d7708851e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f994316caeb5ce37ba97dd9ee4475d17b2a2a808c83d7147f02b6af6e4101026",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Easyfaceswap",
+      "description": "Tell Easyfaceswap about a face swap result that looks wrong, a missing feature, a billing question or a privacy request, and what to include so it can be answered.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d58ff4aadf10baad1d134803aa11ac6ed315ed184ed4a1f095d113c3ad3d9be8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:50d57288913ee71760cc3cf9c0b89508e43821d6ea57fbf83ccc76449ecfad4f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Easyfaceswap",
+      "description": "How Easyfaceswap handles your photos, your account and your messages: free swaps run on your device, paid accounts store an email address, card details stay with Stripe.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "73320cb49d4ed475e762ff564de213fff110251a75ed27e4b4deba997a3ba0a8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fa456e3cd746b68ac09158165214aeb3fdaa11f0f13452e398e58d13698a526e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use | Easyfaceswap",
+      "description": "The rules for using Easyfaceswap: you must have consent from every person whose face you upload, you own your photos, and paid plans can be cancelled at any time.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c5683073e09d7db810aac43ba9e28b6279e43cc1985bddf685b8a47df7763275",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e5b2205850017d3b1bc71d0ffb10353a866f978e242632b2a0ef9acb211c9c36",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Easyfaceswap",
+      "description": "Which cookies Easyfaceswap uses: the free face swap runs in your browser with no sign-up, and only a paid account needs a login cookie.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy | Easyfaceswap",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "75ef965f980a7bb045fd4f97b6b1abe6985a98f603c7704ff1ddc3b0b0aca96e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1ecdbc2a5159bc571793f832c8f83d772c57d7c8a86e612d4ab506be6ce4ca3f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds and Cancellations | Easyfaceswap",
+      "description": "What to do if a payment to Easyfaceswap looks wrong: how to stop a renewal, and what to include in a refund request through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds and Cancellations | Easyfaceswap",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5c7218a3c3873411923db3c8a642ee91a6a2883c9f45ee82793bb56906780ac6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:867070aed6db49b43e1ea14b22f5f87882e42861d85c237d553a86dc4de7e022",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    }
+  ],
   "nav": [
-  {
-    "label": "Face Swap",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Multiple Face Swap",
-    "href": "/multiple-face-swap/"
-  }
-],
+    {
+      "label": "Face Swap",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Multiple Face Swap",
+      "href": "/multiple-face-swap/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#b3123a",
-  "surface": "#fff8f3",
-  "text": "#1b1014",
-  "accent": "#ffd23f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Wide pages on one content edge; the tool is a single warm ca",
-  "navigationModel": "Five header links grouped after the mark, Sign in at the far",
-  "heroComposition": "Headline of at most two lines, one sentence, then the tool c",
-  "radiusFamily": "20px on the tool card and photos, 14px on upload slots, 10px",
-  "buttonGeometry": "48px tall, 10px corners, flat fill; the primary is marigold",
-  "surfaceTreatment": "One warm-white card on the raspberry field; sections below s",
-  "backgroundTexture": "none: a flat raspberry field.",
-  "dataDisplay": "Face counts as a small ink pill beside a file name; progress",
-  "iconLanguage": "Only the landmark dots and one upload arrow; single-weight i",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "what-a-good-photo-looks-like",
-    "what-it-is-for",
-    "where-it-runs",
-    "limits",
-    "back-to-the-tool"
-  ],
-  "density": "compact",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the result rises 8px and fades in when its data-state is set",
-    "step chips fill in marigold as each stage finishes",
-    "a press darkens the button and scales it to 0.98"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#b3123a",
     "surface": "#fff8f3",
     "text": "#1b1014",
     "accent": "#ffd23f",
-    "secondary": "#f7e6e6",
-    "gradient": {
-      "angle": 165,
-      "from": "#bc293b",
-      "to": "#ca4c3c"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Wide pages on one content edge; the tool is a single warm ca",
+    "navigationModel": "Five header links grouped after the mark, Sign in at the far",
+    "heroComposition": "Headline of at most two lines, one sentence, then the tool c",
+    "radiusFamily": "20px on the tool card and photos, 14px on upload slots, 10px",
+    "buttonGeometry": "48px tall, 10px corners, flat fill; the primary is marigold",
+    "surfaceTreatment": "One warm-white card on the raspberry field; sections below s",
+    "backgroundTexture": "none: a flat raspberry field.",
+    "dataDisplay": "Face counts as a small ink pill beside a file name; progress",
+    "iconLanguage": "Only the landmark dots and one upload arrow; single-weight i",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "what-a-good-photo-looks-like",
+      "what-it-is-for",
+      "where-it-runs",
+      "limits",
+      "back-to-the-tool"
+    ],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the result rises 8px and fades in when its data-state is set",
+      "step chips fill in marigold as each stage finishes",
+      "a press darkens the button and scales it to 0.98"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#b3123a",
+      "surface": "#fff8f3",
+      "text": "#1b1014",
+      "accent": "#ffd23f",
+      "secondary": "#f7e6e6",
+      "gradient": {
+        "angle": 165,
+        "from": "#bc293b",
+        "to": "#ca4c3c"
+      },
+      "font": "\"Nunito Sans\", system-ui, sans-serif",
+      "headingFont": "\"Baloo 2\", \"Nunito Sans\", sans-serif"
     },
-    "font": "\"Nunito Sans\", system-ui, sans-serif",
-    "headingFont": "\"Baloo 2\", \"Nunito Sans\", sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "headline of at most two lines and one sentence on the raspbe",
-    "tool": "one warm-white card in two parts: left two ink-edged slots t",
-    "cards": "titled paragraphs on the surface tone, no icons",
-    "faq": "question in body-bold, answer in reading text, no boxes",
-    "media": "rounded warm-framed photograph with one short caption",
-    "steps": "plain numbers at text size"
-  },
-  "aestheticDirection": "sticker-sheet swap: saturated raspberry album field, warm-wh",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.1
+    "variantDefaults": {
+      "hero": "headline of at most two lines and one sentence on the raspbe",
+      "tool": "one warm-white card in two parts: left two ink-edged slots t",
+      "cards": "titled paragraphs on the surface tone, no icons",
+      "faq": "question in body-bold, answer in reading text, no boxes",
+      "media": "rounded warm-framed photograph with one short caption",
+      "steps": "plain numbers at text size"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.6,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Two photos in, one new face out.",
-    "lede": "Swap a face between two photos right here, free and without signing up; your pictures stay on your device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "sticker-sheet swap: saturated raspberry album field, warm-wh",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
       },
-      {
-        "type": "hero",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "label": "Face swap",
-        "capability": "face-swap-single"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "media",
-                "source": "clean-result"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "source": "what-you-can-make"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "on-your-device"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "source": "limitations"
-      },
-      {
-        "type": "actions",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.6,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/multiple-face-swap/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "label": "Multiple face swap",
-          "capability": "face-swap-multiple"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "picking-the-best-photo"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "source": "results-that-hold-up"
-        },
-        {
-          "type": "prose",
-          "source": "free-and-paid"
-        },
-        {
-          "type": "actions",
-          "label": "Swap a group photo now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Two photos in, one new face out.",
+      "lede": "Swap a face between two photos right here, free and without signing up; your pictures stay on your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "source": "closing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "how-a-result-is-made"
-        },
-        {
-          "type": "cards",
-          "source": "what-it-does-not-do"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "on-your-device"
-        },
-        {
-          "type": "prose",
-          "source": "account"
-        },
-        {
-          "type": "prose",
-          "source": "payments"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "the-tool"
-        },
-        {
-          "type": "prose",
-          "source": "your-photos"
-        },
-        {
-          "type": "prose",
-          "source": "not-allowed"
-        },
-        {
-          "type": "prose",
-          "source": "paid-plans"
-        },
-        {
-          "type": "prose",
-          "source": "results"
-        },
-        {
-          "type": "prose",
-          "source": "changes-and-contact"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "free-tool"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-and-payment"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "before-the-renewal"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -795,547 +447,917 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "face-swap-single",
-    "title": "Face Swap",
-    "jtbd": "Given an original photo and a photo containing a replacement face, swap the face in the browser and show the result with a before/after slider and a downloadable image.",
-    "inputs": [
-      {
-        "id": "esrc",
-        "kind": "file",
-        "label": "Original photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a 12 MP phone JPEG, 2-6 MB, one clear front-facing face"
-        }
-      },
-      {
-        "id": "etgt",
-        "kind": "file",
-        "label": "Replacement face",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a phone portrait JPEG, 2-5 MB, one face looking at the camera"
-        }
-      },
-      {
-        "id": "epaid",
-        "kind": "select",
-        "label": "Replace several faces in one run",
-        "options": [
-          {
-            "value": "one",
-            "label": "One face (free)"
-          },
-          {
-            "value": "many",
-            "label": "Up to 5 faces (Pro)"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Swapped photo",
-      "description": "The original with the replacement face blended in, shown as a before/after split at 50% with a draggable seam (input[type=range] 0-100), and a Download result button saving a PNG up to 1024 px. Workin"
-    },
-    "acceptance": [
-      {
-        "id": "sample-swap",
-        "given": {
-          "epaid": "one"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "a[href='#face-swap'].load-sample"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-slot=eSrc]",
-            "attr": "data-faces",
-            "value": "2",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": ".ss-tool",
-            "attr": "data-state",
-            "value": "done",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "Download result"
-          },
-          {
-            "do": "download",
-            "target": "Download result",
-            "type": "png"
-          }
-        ]
-      },
-      {
-        "id": "no-face",
-        "given": {
-          "epaid": "one"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "No face found"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": ".ss-tool",
-            "attr": "data-state",
-            "value": "error",
-            "timeoutMs": 8000
-          }
-        ],
-        "files": {
-          "esrc": {
-            "name": "red.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-          },
-          "etgt": {
-            "name": "blue.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-          }
-        },
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Photos never leave the visitor's device. Only a face-landmark model file (about 3 MB, MediaPipe, Apache-2.0) is downloaded from a public CDN the first time the tool runs; the page says so before it lo"
   },
-  {
-    "id": "face-swap-multiple",
-    "title": "Multiple Face Swap",
-    "jtbd": "Given a group photo, mark every face in it so the visitor can pick which one to replace, and for paid accounts replace several picked faces in one run from a list of replacement portraits.",
-    "inputs": [
-      {
-        "id": "egroup",
-        "kind": "file",
-        "label": "Group photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a 12 MP phone JPEG of 3-6 people, 3-6 MB"
-        }
-      },
-      {
-        "id": "eportraits",
-        "kind": "file",
-        "label": "Replacement portraits",
-        "required": true,
-        "multiple": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "one phone portrait per face to replace, 2-5 MB each"
-        }
-      },
-      {
-        "id": "epaid",
-        "kind": "select",
-        "label": "Faces to replace in one run",
-        "options": [
+  "routeCompositions": {
+    "/multiple-face-swap/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "one",
-            "label": "One face (free)"
+            "type": "nav"
           },
           {
-            "value": "many",
-            "label": "Up to 5 faces (Pro)"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Swapped group photo",
-      "description": "Every face in the group photo is marked with a numbered landmark ring; the visitor clicks the ones to replace and matches each to a portrait. Result: before/after split at 50% with a draggable seam an"
-    },
-    "acceptance": [
-      {
-        "id": "pick-one",
-        "given": {
-          "epaid": "one"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "a[href='#face-swap'].load-sample"
+            "type": "hero",
+            "emphasis": "lead"
           },
           {
-            "do": "wait-for",
-            "target": "[data-faces]",
-            "attr": "data-count",
-            "value": "2",
-            "timeoutMs": 8000
+            "type": "tool",
+            "label": "Multiple face swap",
+            "capability": "face-swap-multiple"
           },
           {
-            "do": "click",
-            "target": "[data-face-pick]",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": ".ss-tool",
-            "attr": "data-state",
-            "value": "done",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "Download result"
-          }
-        ]
-      },
-      {
-        "id": "many-need-pro",
-        "given": {
-          "epaid": "one"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "a[href='#face-swap'].load-sample"
-          },
-          {
-            "do": "click",
-            "target": "[data-face-pick]",
-            "nth": [
-              0,
-              1
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "picking-the-best-photo"
+                  }
+                ]
+              }
             ]
           },
           {
-            "do": "assert-text",
-            "target": ".ss-tool",
-            "contains": "Pro"
+            "type": "cards",
+            "source": "results-that-hold-up"
+          },
+          {
+            "type": "prose",
+            "source": "free-and-paid"
+          },
+          {
+            "type": "actions",
+            "label": "Swap a group photo now"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "how-a-result-is-made"
+          },
+          {
+            "type": "cards",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "on-your-device"
+          },
+          {
+            "type": "prose",
+            "source": "account"
+          },
+          {
+            "type": "prose",
+            "source": "payments"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "the-tool"
+          },
+          {
+            "type": "prose",
+            "source": "your-photos"
+          },
+          {
+            "type": "prose",
+            "source": "not-allowed"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "changes-and-contact"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "free-tool"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-and-payment"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "before-the-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "label": "Face swap",
+            "capability": "face-swap-single"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "clean-result"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-you-can-make"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "on-your-device"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "limitations"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "face-swap-single",
+      "title": "Face Swap",
+      "jtbd": "Given an original photo and a photo containing a replacement face, swap the face in the browser and show it with a before/after slider and a download.",
+      "inputs": [
+        {
+          "id": "esrc",
+          "kind": "file",
+          "label": "Original photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG, 2-6 MB, one clear front-facing face"
+          }
+        },
+        {
+          "id": "etgt",
+          "kind": "file",
+          "label": "Replacement face",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a phone portrait JPEG, 2-5 MB, one face looking at the camera"
+          }
+        },
+        {
+          "id": "epaid",
+          "kind": "select",
+          "label": "Replace several faces in one run",
+          "options": [
+            {
+              "value": "one",
+              "label": "One face (free)"
+            },
+            {
+              "value": "many",
+              "label": "Up to 5 faces (Pro)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Swapped photo",
+        "description": "The original with the replacement face blended in, shown as a before/after split at 50% with a draggable seam (input[type=range] 0-100), and a Download result button saving a PNG up to 1024 px. Workin"
+      },
+      "acceptance": [
+        {
+          "id": "sample-swap",
+          "given": {
+            "epaid": "one"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "a[href='#face-swap'].load-sample"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-slot=eSrc]",
+              "attr": "data-faces",
+              "value": "2",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Download result"
+            },
+            {
+              "do": "download",
+              "target": "Download result",
+              "type": "png"
+            }
+          ]
+        },
+        {
+          "id": "no-face",
+          "given": {
+            "epaid": "one"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No face found"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            }
+          ],
+          "files": {
+            "esrc": {
+              "name": "red.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            },
+            "etgt": {
+              "name": "blue.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Photos never leave the visitor's device. Only a face-landmark model file (about 3 MB, MediaPipe, Apache-2.0) is downloaded from a public CDN the first time the tool runs; the page says so before it lo"
+    },
+    {
+      "id": "face-swap-multiple",
+      "title": "Multiple Face Swap",
+      "jtbd": "Given a group photo, mark every face in it so the visitor can pick which one to replace, and for paid accounts replace several picked faces in one run from a list of replacement portraits.",
+      "inputs": [
+        {
+          "id": "egroup",
+          "kind": "file",
+          "label": "Group photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG of 3-6 people, 3-6 MB"
+          }
+        },
+        {
+          "id": "eportraits",
+          "kind": "file",
+          "label": "Replacement portraits",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "one phone portrait per face to replace, 2-5 MB each"
+          }
+        },
+        {
+          "id": "epaid",
+          "kind": "select",
+          "label": "Faces to replace in one run",
+          "options": [
+            {
+              "value": "one",
+              "label": "One face (free)"
+            },
+            {
+              "value": "many",
+              "label": "Up to 5 faces (Pro)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Swapped group photo",
+        "description": "Every face in the group photo is marked with a numbered landmark ring; the visitor clicks the ones to replace and matches each to a portrait. Result: before/after split at 50% with a draggable seam an"
+      },
+      "acceptance": [
+        {
+          "id": "pick-one",
+          "given": {
+            "epaid": "one"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "a[href='#face-swap'].load-sample"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-faces]",
+              "attr": "data-count",
+              "value": "2",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-face-pick]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Download result"
+            }
+          ]
+        },
+        {
+          "id": "many-need-pro",
+          "given": {
+            "epaid": "one"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "a[href='#face-swap'].load-sample"
+            },
+            {
+              "do": "click",
+              "target": "[data-face-pick]",
+              "nth": [
+                0,
+                1
+              ]
+            },
+            {
+              "do": "assert-text",
+              "target": ".ss-tool",
+              "contains": "Pro"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Group photo and portraits never leave the visitor's device; the same landmark model file is reused."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given an original photo and a photo containing a replacement face, swap the face in the browser and show it with a before/after slider and a download.",
+      "Given a group photo, mark every face in it so the visitor can pick which one to replace, and for paid accounts replace several picked faces in one run from a list of replacement portraits."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Group photo and portraits never leave the visitor's device; the same landmark model file is reused."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given an original photo and a photo containing a replacement face, swap the face in the browser and show the result with a before/after slider and a downloadable image.","Given a group photo, mark every face in it so the visitor can pick which one to replace, and for paid accounts replace several picked faces in one run from a list of replacement portraits."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1081e2c8c3adbd0594f74d029bd9057ca415b0be41c75adc5f014280ecb0ced0",
   "assetPlan": [
-  {
-    "path": "/images/group-photo-friends.png",
-    "subject": "A group of friends outdoors in even daylight, faces turned to the camera",
-    "purpose": "",
-    "alt": "Four friends standing close together in daylight, all looking at the camera",
-    "source": "https://images.pexels.com/photos/8556492/pexels-photo-8556492.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/young-women-embracing-and-men-shaking-hands-in-the-background-8556492/",
-    "license": "pexels-license",
-    "attribution": "Edmond Dantès via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "clean-result",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set to its column width in a 20px rounded warm-white frame with three marigold landmark dots drawn over one face in code; one short caption below in muted text.",
-    "caption": "Faces turned to the camera in even light give the cleanest swap."
-  },
-  {
-    "path": "/images/well-lit-portrait.jpg",
-    "subject": "A person photographed straight on in soft daylight",
-    "purpose": "",
-    "alt": "One person looking straight at the camera in soft daylight",
-    "source": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/closeup-photo-of-woman-with-brown-coat-and-gray-top-733872/",
-    "license": "pexels-license",
-    "attribution": "Andrea Piacquadio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/multiple-face-swap/",
-    "sectionId": "picking-the-best-photo",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Column width in the same rounded warm frame, a landmark ring drawn over the face in code, one caption.",
-    "caption": "One face, eyes open, good light: the portrait to use as the replacement."
-  },
-  {
-    "path": "/images/entities/faces-replaced-in-one-run.svg",
-    "subject": "Faces replaced in one run",
-    "purpose": "",
-    "alt": "Faces replaced in one run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Faces replaced in one run",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/group-photos-per-run.svg",
-    "subject": "Group photos per run",
-    "purpose": "",
-    "alt": "Group photos per run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Group photos per run",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/swaps-a-month.svg",
-    "subject": "Swaps a month",
-    "purpose": "",
-    "alt": "Swaps a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Swaps a month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/longest-export-side.svg",
-    "subject": "Longest export side",
-    "purpose": "",
-    "alt": "Longest export side",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Longest export side",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/photos-per-batch-run.svg",
-    "subject": "Photos per batch run",
-    "purpose": "",
-    "alt": "Photos per batch run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Photos per batch run",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/swaps-per-month.svg",
-    "subject": "Swaps per month",
-    "purpose": "",
-    "alt": "Swaps per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Swaps per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in-needed.svg",
-    "subject": "Sign-in needed",
-    "purpose": "",
-    "alt": "Sign-in needed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in needed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/first-month-offer.svg",
-    "subject": "First-month offer",
-    "purpose": "",
-    "alt": "First-month offer",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "First-month offer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/sample-people.jpg",
+      "subject": "A group of friends outdoors in even daylight, faces turned to the camera",
+      "purpose": "",
+      "alt": "Four friends standing close together in daylight, all looking at the camera",
+      "source": "https://images.pexels.com/photos/8556492/pexels-photo-8556492.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/young-women-embracing-and-men-shaking-hands-in-the-background-8556492/",
+      "license": "pexels-license",
+      "attribution": "Edmond Dantès via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "clean-result",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set to its column width in a 20px rounded warm-white frame with three marigold landmark dots drawn over one face in code; one short caption below in muted text.",
+      "caption": "Faces turned to the camera in even light give the cleanest swap."
+    },
+    {
+      "path": "/images/well-lit-portrait.jpg",
+      "subject": "A person photographed straight on in soft daylight",
+      "purpose": "",
+      "alt": "One person looking straight at the camera in soft daylight",
+      "source": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/closeup-photo-of-woman-with-brown-coat-and-gray-top-733872/",
+      "license": "pexels-license",
+      "attribution": "Andrea Piacquadio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/multiple-face-swap/",
+      "sectionId": "picking-the-best-photo",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Column width in the same rounded warm frame, a landmark ring drawn over the face in code, one caption.",
+      "caption": "One face, eyes open, good light: the portrait to use as the replacement."
+    },
+    {
+      "path": "/images/entities/faces-replaced-in-one-run.svg",
+      "subject": "Faces replaced in one run",
+      "purpose": "",
+      "alt": "Faces replaced in one run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Faces replaced in one run",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/group-photos-per-run.svg",
+      "subject": "Group photos per run",
+      "purpose": "",
+      "alt": "Group photos per run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Group photos per run",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/swaps-a-month.svg",
+      "subject": "Swaps a month",
+      "purpose": "",
+      "alt": "Swaps a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Swaps a month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/longest-export-side.svg",
+      "subject": "Longest export side",
+      "purpose": "",
+      "alt": "Longest export side",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Longest export side",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/photos-per-batch-run.svg",
+      "subject": "Photos per batch run",
+      "purpose": "",
+      "alt": "Photos per batch run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Photos per batch run",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/swaps-per-month.svg",
+      "subject": "Swaps per month",
+      "purpose": "",
+      "alt": "Swaps per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Swaps per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in-needed.svg",
+      "subject": "Sign-in needed",
+      "purpose": "",
+      "alt": "Sign-in needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in needed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/first-month-offer.svg",
+      "subject": "First-month offer",
+      "purpose": "",
+      "alt": "First-month offer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "First-month offer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#B3123A;--surface:#FFF8F3;--surface-alt:#F7E6E6;--text:#1B1014;--muted:#5A3A44;--accent:#FFD23F;--on-accent:#1B1014;--on-field:#FFF8F3;--error:#B00020;--line:#1B1014;--radius:20px;--heading-font:\"Baloo 2\",\"Nunito Sans\",sans-serif;--body-font:\"Nunito Sans\",system-ui,sans-serif}\nhtml{background:var(--background)}\nbody{margin:0;color:var(--text);background:var(--background);font-family:var(--body-font);font-size:17px;line-height:1.55}\nh1,h2,h3{font-family:var(--heading-font);font-weight:700;margin:0;text-wrap:balance}\np{text-wrap:pretty}\na{color:inherit}\n.ss-header,.ss-hero{background:var(--background);color:var(--on-field)}\n.ss-hero-lead{color:var(--on-field)}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:24px;text-align:left}\n.slots{display:grid;grid-template-columns:1fr 1fr;gap:16px}\n.slot{border:2px solid var(--line);border-radius:14px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;transition:background-color .2s}\n.slot:hover{background:var(--surface-alt)}\n.slot.drag{box-shadow:inset 0 0 0 4px var(--accent)}\n.slot.filled{min-height:84px;flex-direction:row;align-items:center;gap:12px}\n.slot.filled img{width:60px;height:60px;object-fit:cover;border-radius:10px;flex:none}\n.slot.filled div{min-width:0}\n.slot.filled .n{font-weight:700;overflow-wrap:anywhere}\n.slot .c{color:var(--muted);font-size:14px}\n.slot.err{border-color:var(--error)}\n.landmark{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--text);margin-right:3px}\n.err{color:var(--error);font-weight:700}\n.bar{height:8px;background:var(--surface-alt);border-radius:4px;overflow:hidden}\n.bar i{display:block;height:100%;background:var(--text)}\n.chips{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}\n.chips li{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;color:var(--muted)}\n.chips li.on{background:var(--accent);color:var(--on-accent)}\n.compare{position:relative;border-radius:14px;overflow:hidden;max-height:340px;aspect-ratio:3/2;background:#2A1A20}\n.compare img{width:100%;height:100%;object-fit:cover;display:block}\n.compare .after{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}\n.compare .seam{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:var(--accent)}\n.compare .ring{position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:4px solid var(--accent);background:rgba(27,16,20,.6)}\n.compare .tag{position:absolute;bottom:10px;font-size:14px;font-weight:700;background:rgba(27,16,20,.7);color:#FFF8F3;padding:2px 8px;border-radius:6px}\n.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;transition:background-color .2s,transform .15s}\n.btn:hover{background:var(--surface-alt)}\n.btn:active{background:var(--text);color:var(--surface);transform:scale(.98)}\n.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}\n.ss-primary{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:10px 28px;border:2px solid var(--line);border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:background-color .2s,transform .15s}\n.ss-primary:hover{background:#FFDD66}\n.ss-primary:active{background:#E6B800;transform:scale(.98)}\n.ss-primary[aria-disabled=true],.ss-primary:disabled{opacity:.55;cursor:not-allowed;background:var(--accent);color:var(--on-accent)}\n.ss-primary[aria-disabled=true]:hover{background:var(--accent)}\ninput[type=text],input[type=email],textarea,select{font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}\nselect{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--line) 50%),linear-gradient(135deg,var(--line) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}\ninput:hover,textarea:hover,select:hover{background-color:var(--surface-alt)}\ninput:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n[aria-invalid=true]{border-color:var(--error)}\ninput[type=range]{appearance:none;height:6px;background:var(--line);border-radius:3px;padding:0}\ninput[type=range]::-webkit-slider-thumb,input[type=range]::-moz-range-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--text);cursor:pointer}\ninput[type=range]:active::-webkit-slider-thumb{width:28px;height:28px}\ninput[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:6px}\n.link{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 2px;display:inline-block;border-radius:6px;transition:background-color .2s}\n.link:hover{background:var(--surface-alt)}\na:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "face-swap-single",
-    "face-swap-multiple"
+    "executableCapabilityIds": [
+      "face-swap-single",
+      "face-swap-multiple"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"],
-  "ogImage": "/images/group-photo-friends.png",
+  "ogImage": "/images/sample-people.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Face Swap",
-        "href": "/"
-      },
-      {
-        "label": "Multiple Face Swap",
-        "href": "/multiple-face-swap/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds and Cancellations",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
-  "footerNote": "Easyfaceswap is an independent site run by its owner and is not affiliated with any other face swap tool. Swap only photos of people who agree. Questions: support@easyfaceswap.com"
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Face Swap",
+          "href": "/"
+        },
+        {
+          "label": "Multiple Face Swap",
+          "href": "/multiple-face-swap/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds and Cancellations",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Easyfaceswap is an independent site run by its owner and is not affiliated with any other face swap tool. Swap only photos of people who agree. Questions: support@easyfaceswap.com",
+  "toolPromises": []
 }

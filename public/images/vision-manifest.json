@@ -2,40 +2,6 @@
   "version": 1,
   "updatedAt": "2026-12-10T18:50:35.451Z",
   "assets": {
-    "/images/group-photo-friends.png": {
-      "path": "/images/group-photo-friends.png",
-      "width": 867,
-      "height": 1300,
-      "orientation": "portrait",
-      "dominantColors": [
-        "#acb26b",
-        "#a6a463",
-        "#b4b979",
-        "#b7c4ab",
-        "#b5ba9b"
-      ],
-      "contentDescription": "Four young adults on a wooden boardwalk with trees behind; two women hug while two men greet each other in the background.",
-      "subjectTags": [
-        "people",
-        "friends",
-        "outdoors",
-        "group",
-        "daylight",
-        "park"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 82,
-      "suitableRoles": [
-        "hero-subject",
-        "section-media",
-        "gallery-media"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-10T18:50:35.451Z",
-      "sourceEtag": "5ef6430cb7100f355c4321ac00d497f8"
-    },
     "/images/well-lit-portrait.jpg": {
       "path": "/images/well-lit-portrait.jpg",
       "width": 1880,
@@ -69,6 +35,38 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-10T18:50:35.451Z",
       "sourceEtag": "3f1b28b4c3b0bcb3821c5cc11e828636"
+    },
+    "/images/sample-people.jpg": {
+      "path": "/images/sample-people.jpg",
+      "width": 1600,
+      "height": 1063,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#6b5a4a",
+        "#8a7a68",
+        "#b8ada0",
+        "#3a3028",
+        "#d9d2c8"
+      ],
+      "contentDescription": "An older couple sitting close together outdoors in daylight, both looking at the camera.",
+      "subjectTags": [
+        "people",
+        "couple",
+        "portraits",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T18:50:35.451Z",
+      "sourceEtag": "5ef6430cb7100f355c4321ac00d497f8"
     }
   },
   "vision": {
