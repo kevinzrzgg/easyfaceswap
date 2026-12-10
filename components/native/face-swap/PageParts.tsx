@@ -59,9 +59,9 @@ export function Faq({ items }: { items: NonNullable<PageContent["faq"]> }) {
 }
 
 /** The page's last block: one action that says the tool's own verb and returns to the tool on this page. */
-export function ToolClosing({ title, text, tool, label }: { title: string; text: ReactNode; tool: string; label: string }) {
+export function ToolClosing({ id, title, text, tool, label }: { id: string; title: string; text: ReactNode; tool: string; label: string }) {
   return (
-    <section className="fs-closing">
+    <section className="fs-closing" id={id}>
       <div className="ss-container">
         <h2>{title}</h2>
         <p>{text}</p>

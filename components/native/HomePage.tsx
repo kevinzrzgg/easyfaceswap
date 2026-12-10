@@ -31,7 +31,7 @@ export default function HomePage({ content }: HomePageProps) {
           <CopySection key={section.id} section={section} tool={TOOL} />
         ))}
         <Faq items={content.faq ?? []} />
-        {closing ? <ToolClosing title={closing.title} text={closing.body} tool={TOOL} label={ui.btnSwap} /> : null}
+        {closing ? <ToolClosing id={closing.id} title={closing.title} text={closing.body} tool={TOOL} label={ui.btnSwap} /> : null}
       </main>
       <SiteFooter config={config} />
     </>

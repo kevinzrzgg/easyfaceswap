@@ -20,7 +20,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </header>
         <div className="ss-container ip-grid">
           <div className="ip-col">
-            <section className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
+            <section id={plans?.id ?? "plans"} className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
               {plans?.items?.map((p, i) => (
                 <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
                   <h2>{p.title}</h2>
