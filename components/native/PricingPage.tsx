@@ -18,9 +18,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PageLead text={c.heroText ?? c.description} />
           </div>
         </header>
-        <div className="ss-container ip-grid">
-          <div className="ip-col">
-            <section id={plans.id} className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
+        <div className="ss-container ip-plans-full">
+            <section id={plans.id} className="ip-plans" aria-label={ui.pricingPlans}>
               {plans?.items?.map((p, i) => (
                 <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
                   <h2>{p.title}</h2>
@@ -28,11 +27,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
                   ) : (
-                    <p className="ip-plan-note">{ui.pricingNotOnSale}</p>
+                    <p className="ip-plan-note">{ui.pricingComingSoon}</p>
                   )}
                 </article>
               ))}
+              <p className="ip-plans-note">{ui.pricingNotOnSale}</p>
             </section>
+          </div>
+        <div className="ss-container ip-grid">
+          <div className="ip-col">
             <Sections sections={c.sections} skip={["plans"]} />
             <Faq faq={c.faq} heading={ui.faqHeading} />
             <BackToTool href="/#face-swap" label={ui.pricingStartFree} note={rich(c.sections.find((s) => s.id === "closing")?.body ?? "")} />

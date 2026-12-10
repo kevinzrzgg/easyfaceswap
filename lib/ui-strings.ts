@@ -81,6 +81,7 @@ const en = {
 const pageEn = {
   pricingPlans: "Plans",
   pricingStartFree: "Start swapping free",
+  pricingComingSoon: "Coming soon",
   pricingNotOnSale: "Paid plans are not on sale yet. The free plan is complete on its own; this page will carry the checkout when they open.",
   faqHeading: "Questions",
   pageContents: "On this page",
