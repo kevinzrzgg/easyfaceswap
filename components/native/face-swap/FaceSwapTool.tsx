@@ -376,7 +376,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         <p className="fs-err fs-run-error" role="alert">{error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
       ) : null}
       <p className="fs-free">{ui.freeLine}</p>
-      <a className="fs-link fs-sample load-sample" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
+      <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
     </div>
   );
 
@@ -405,7 +405,11 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   ) : null;
 
   return (
-    <ToolFrame id={id} label={ui.toolLabel} state={phase as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+    // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
+    // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
+    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
+      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+    </div>
   );
 }
 

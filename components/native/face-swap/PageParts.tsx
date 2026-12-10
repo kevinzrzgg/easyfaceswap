@@ -36,7 +36,7 @@ export function CopySection({ section, tool }: { section: PageSection; tool: str
           {section.image.caption ? <figcaption>{rich(section.image.caption)}</figcaption> : null}
         </figure>
       ) : null}
-      {section.id === "limitations" ? <p className="fs-figure-link"><a href={tool}>{section.image?.sourceUrl ? "Try it with your own photo" : "Try it with your own photo"}</a></p> : null}
+      {section.id === "limitations" ? <p className="fs-figure-link"><a href={`#${tool}`}>Try it with your own photo</a></p> : null}
     </Section>
   );
 }
