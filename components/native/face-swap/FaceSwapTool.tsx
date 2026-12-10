@@ -369,7 +369,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ol>
         </div>
       ) : null}
-      <PrimaryAction className="fs-primary" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
+      <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
         {label}
       </PrimaryAction>
       {error && error.code !== "noface" ? (
