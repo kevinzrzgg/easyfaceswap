@@ -7,7 +7,7 @@ import { PageLead, Sections, Faq, BackToTool, type Page } from "@/components/nat
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config?.language);
   const c = content as unknown as Page;
-  const plans = c.sections.find((s) => s.id === "plans");
+  const plans = c.sections.find((s) => s.id === "plans") ?? { id: "plans", items: [] };
   return (
     <>
       <SiteHeader config={config} />
@@ -20,7 +20,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </header>
         <div className="ss-container ip-grid">
           <div className="ip-col">
-            <section id={plans?.id ?? "plans"} className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
+            <section id={plans.id} className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
               {plans?.items?.map((p, i) => (
                 <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
                   <h2>{p.title}</h2>
