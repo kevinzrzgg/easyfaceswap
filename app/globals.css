@@ -285,4 +285,4 @@
 .ss-hero { column-gap: 0; }
 
 /* The tool's own root: the capability marker QA and the platform's tool events read; it adds no box of its own. */
-.fs-tool-root { display: contents; }
+.fs-tool-root { display: block; }

@@ -448,8 +448,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
-    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
-      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={(phase === "done" ? "success" : phase) as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+    <div className="fs-tool-root ss-tool" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-state={phase} data-error={phase === "error" ? error?.code : undefined} data-tool-output-state={phase}>
+      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase === "done" ? "success" : phase} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );
 }
