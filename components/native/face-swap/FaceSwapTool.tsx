@@ -161,7 +161,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const togglePick = (index: number) => {
     setError(null); if (phase === "error") setPhase("idle");
-    const next = picks.includes(index) ? picks.filter((i) => i !== index) : [...picks, index].sort((a, b) => a - b);
+    const next = picks.includes(index)
+      ? (picks.length === 1 ? picks : picks.filter((i) => i !== index))
+      : [...picks, index].sort((a, b) => a - b);
     setPicks(next); setMany(next.length > 1);
   };
 
@@ -271,7 +273,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const showRings = filled && (key !== "face" || single);
     return (
       <div className="fs-slot" data-slot={slotMark[key]} data-status={s.status} data-faces={filled ? filled.faces.length : undefined} {...dragProps(key)}>
-        <input id={slotId[key]} name={slotId[key]} data-tool-input={key === "group" ? "egroup" : key === "original" ? "esrc" : "etgt"} data-input={slotId[key]} className="fs-visually-hidden" type="file" accept={ACCEPT} tabIndex={-1} aria-hidden="true" onChange={onInput(key)} />
+        <input id={slotId[key]} name={slotId[key]} data-tool-input={key === "group" ? "egroup" : key === "original" ? "esrc" : "etgt"} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />
         <Dropzone over={over === key}>
           {filled ? (
             <div className="fs-filled">
@@ -303,7 +305,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const portraitsSlot = (
     <div className="fs-slot fs-slot-list" data-slot="eportraits" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
-      <input id="eportraits" name="eportraits" data-tool-input="eportraits" data-input="eportraits" className="fs-visually-hidden" type="file" accept={ACCEPT} multiple tabIndex={-1} aria-hidden="true" onChange={onInput("portraits")} />
+      <input id="eportraits" name="eportraits" data-tool-input="eportraits" data-input="eportraits" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />
       <Dropzone over={over === "portraits"}>
         {portraits.length ? (
           <ul className="fs-portraits">
