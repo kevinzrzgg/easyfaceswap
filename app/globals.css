@@ -111,6 +111,10 @@
 .fs-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .fs-note a { color: var(--text); font-weight: 700; text-underline-offset: 3px; }
 .fs-pro { background: var(--surface-alt); border-radius: var(--radius-inner, 12px); padding: 10px 14px; color: var(--text); }
+.fs-offer-proof { display: block; margin: 8px 0 0; font-size: 14px; line-height: 1.45; font-weight: 500; }
+.fs-offer-refund { font-weight: 600; }
+.fs-offer-count { color: var(--text-muted, var(--text)); font-weight: 500; }
+.fs-offer-refund, .fs-offer-count { display: block; }
 .fs-progress { display: grid; gap: 10px; }
 .fs-progress-bar { height: 12px; border-radius: 999px; background: var(--surface-alt); border: 2px solid var(--line); overflow: hidden; }
 .fs-progress-bar span { display: block; height: 100%; background: var(--text); border-radius: 999px; transition: width .4s ease; }
@@ -252,6 +256,10 @@
 .ip-plan p { margin: 0; font-size: 17px; line-height: 1.45; max-width: none; }
 .ip-plan a { margin-top: 6px; }
 .ip-plan-note { font-size: 14px; }
+.ip-plan-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 0; }
+.ip-plan-offer .ss-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 16px; text-decoration: none; }
+.ip-plan-soon { font-size: 14px; font-weight: 700; }
+.ip-plan .fs-offer-proof { margin-top: 4px; }
 .ip-contact { display: grid; gap: 40px; padding-top: 32px; }
 @media (min-width: 960px) { .ip-contact { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; } }
 .ip-form { background: var(--surface-alt); border-radius: var(--radius); padding: 28px; display: grid; gap: 8px; align-content: start; }

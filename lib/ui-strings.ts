@@ -47,10 +47,12 @@ const en = {
   pickHint: "Face 1 is selected. Tap another numbered face to replace it instead, or add a second portrait for more faces.",
   manyFaces: "This photo holds {n} faces. The ring shows the one being replaced; tap another to change it.",
   proManyTitle: "Several faces in one run is a Pro option.",
-  proMany: "On the free plan, swap one face per run.",
-  proLine: "See plans",
+  proMany: "Free is one face per run and 30 swaps a month. Pro is 5 faces, 300 swaps a month and 10 photos at a time.",
+  proLine: "Get Pro — $1 first month, then $9/month",
   limitTitle: "{n} free swaps used this month.",
-  limitLine: "The monthly allowance renews on the first of the next month.",
+  limitLine: "Free is 30 swaps a month. Pro is 300 swaps a month, 5 faces per run and 10 photos at a time.",
+  offerRefund: "Cancel anytime. A paid plan keeps working until the end of the period you already paid for. A charge from the last 14 days that was not used for paid features is refunded.",
+  pricingComingSoon: "Coming soon",
   progressLabel: "{stage}",
   stageDetect: "Finding faces",
   stageBlend: "Blending the new face",
@@ -122,6 +124,11 @@ const pageEn = {
   refundStep2: "Send the account email and the charge date through the contact page. A charge from the last 14 days that was not used for paid features is refunded.",
   refundStep3T: "3. What happens next",
   refundStep3: "The refund goes back to the card you paid with within 5 to 10 days. The full rule is in the terms below.",
+  studioLine: "Get Pro — $1 first month, then $9/month. Studio is $19/month after that.",
+  proLine: "Get Pro — $1 first month, then $9/month",
+  offerRefund: "Cancel anytime. A paid plan keeps working until the end of the period you already paid for. A charge from the last 14 days that was not used for paid features is refunded.",
+  offerProofEmpty: "Results finished in the last 7 days: 0.",
+  offerProofCount: "Results finished in the last 7 days: {n}.",
 };
 
 export type UiStrings = typeof en & typeof pageEn;
