@@ -98,7 +98,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const paired = picks.length > 0 && picks.length <= portraits.length;
   const ready = single ? original.status === "ok" && facePhoto.status === "ok" : group.status === "ok" && paired;
   const blocked = many;
-  const primaryDisabled = !ready || limit || blocked;
+  // A photo with no face is still a finished read. The primary stays pressable so
+  // the visitor (and the no-face sample) gets the error instead of a dead button.
+  const reported = single
+    ? original.status === "noface" || facePhoto.status === "noface"
+    : group.status === "noface";
+  const primaryDisabled = (!ready && !reported) || limit || blocked;
   const mainPhoto = (single ? original : group).photo ?? null;
 
   const failure = (e: unknown): Slot => {
