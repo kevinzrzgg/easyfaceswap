@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { rich } from "@/lib/rich";
+import OfferProof from "@/components/OfferProof";
 import { PageLead, Sections, Faq, BackToTool, type Page } from "@/components/native/face-swap/InnerParts";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
@@ -23,12 +24,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <section id={plans.id} className="ip-sec" aria-label={ui.pricingPlans}>
               <div className="ip-plans">
               {plans?.items?.map((p, i) => (
-                <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
+                <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")} {...(i > 0 ? { "data-shipsite-paywall": "", "data-shipsite-tier": i === 3 || i === 4 ? "studio" : "pro" } : {})}>
                   <h2>{p.title}</h2>
                   <p>{rich(p.body)}</p>
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : null}
+                  ) : (
+                    <>
+                      <p className="ip-plan-offer">
+                        <span className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={i === 3 || i === 4 ? "studio-monthly" : "pro-monthly"} data-shipsite-tier={i === 3 || i === 4 ? "studio" : "pro"} aria-disabled="true">{i === 3 || i === 4 ? ui.studioLine : ui.proLine}</span>
+                        <span className="ip-plan-soon">{ui.pricingComingSoon}</span>
+                      </p>
+                      <OfferProof refund={ui.offerRefund} empty={ui.offerProofEmpty} countLabel={ui.offerProofCount} />
+                    </>
+                  )}
                 </article>
               ))}
               </div>

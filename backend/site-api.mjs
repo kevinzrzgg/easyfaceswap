@@ -343,18 +343,89 @@ async function contact(request, env) {
   return json(200, { ok: true });
 }
 
+const REVENUE_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
 async function events(request, env) {
   let body = null;
-  try { body = await request.json(); } catch { body = null; }
+  try { body = JSON.parse(await request.text()); } catch { body = null; }
   const name = text(body?.name, 80);
-  if (!name || !env.DB) return noContent();
-  try {
-    await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(`evt_${hex(8)}`, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), JSON.stringify(body?.props ?? {}).slice(0, 8000), new Date().toISOString()).run();
-  } catch (error) {
-    console.error(`event-store-failed:${error?.message ?? error}`);
-  }
+  if (!name) return json(400, { error: "bad_event" });
+  // Revenue is recorded only by the signed webhook. A client event of that name stores nothing.
+  if (REVENUE_EVENTS.has(name)) return json(400, { error: "revenue_event" });
+  if (!env.DB) return noContent();
+  const id = `evt_${hex(16)}`;
+  const at = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), JSON.stringify(body?.props ?? {}).slice(0, 8000), at).run();
   return noContent();
+}
+
+// Real finished results from the last 7 days. A start is not a result. Zero stays zero.
+// GET /api/conversion-proof is the contract route; /api/_site/results is the same count.
+function proofSwitches(env) {
+  const raw = env.CONVERSION_PROOF;
+  let parsed = null;
+  if (typeof raw === "string" && raw.trim()) {
+    try { parsed = JSON.parse(raw); } catch { parsed = null; }
+  } else if (raw && typeof raw === "object") parsed = raw;
+  const flag = (key) => (parsed && parsed[key] === "live" ? "live" : "off");
+  const hidden = Array.isArray(parsed?.hidden_outputs)
+    ? parsed.hidden_outputs.map((id) => text(id, 80)).filter(Boolean)
+    : [];
+  return { usage: flag("usage"), testimonials: flag("testimonials"), showcase: flag("showcase"), hidden_outputs: hidden };
+}
+
+function proofBody(switches, usage, testimonials, showcase) {
+  return {
+    proof: { usage: switches.usage, testimonials: switches.testimonials, showcase: switches.showcase },
+    hidden_outputs: switches.hidden_outputs,
+    usage,
+    testimonials,
+    showcase,
+  };
+}
+
+// GET /api/conversion-proof: switches plus only the live blocks. A count is a
+// real task_complete row from the last 7 days. Zero stays zero. No reviews
+// are written here. /api/_site/results is the same response.
+async function resultsCount(env) {
+  const switches = proofSwitches(env);
+  const emptyUsage = { results_7d: 0, window_days: 7 };
+  if (!env.DB) return json(200, proofBody(switches, emptyUsage, [], []));
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const hidden = new Set(switches.hidden_outputs);
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ? AND created_at >= ?",
+    ).bind("task_complete", since).first();
+    const n = Number(row?.n ?? 0);
+    const usage = { results_7d: Number.isFinite(n) && n >= 0 ? n : 0, window_days: 7 };
+    let testimonials = [];
+    let showcase = [];
+    if (switches.testimonials === "live" || switches.showcase === "live") {
+      const rows = await env.DB.prepare(
+        "SELECT id, name, props, created_at FROM shipsite_events WHERE name = ? ORDER BY created_at DESC LIMIT 40",
+      ).bind("output_showcase").all();
+      for (const item of rows?.results ?? []) {
+        if (hidden.has(item.id)) continue;
+        let props = {};
+        try { props = JSON.parse(item.props || "{}"); } catch { props = {}; }
+        if (props.consent !== true && props.consent !== "true") continue;
+        const entry = {
+          id: item.id,
+          at: item.created_at,
+          comment: typeof props.comment === "string" ? props.comment.slice(0, 280) : "",
+          name: typeof props.name === "string" ? props.name.slice(0, 80) : "",
+        };
+        if (switches.testimonials === "live" && entry.comment) testimonials.push(entry);
+        if (switches.showcase === "live") showcase.push({ id: entry.id, at: entry.at });
+      }
+    }
+    return json(200, proofBody(switches, usage, testimonials.slice(0, 12), showcase.slice(0, 12)));
+  } catch (error) {
+    console.error(`results-count-failed:${error?.message ?? error}`);
+    return json(200, proofBody(switches, emptyUsage, [], []));
+  }
 }
 
 // ---- Router ------------------------------------------------------------------
@@ -390,6 +461,7 @@ export async function handleApi(request, env, config) {
       response = json(200, { keysBound: Boolean(key), mode: /^r?[sk]_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
     } else if (path === "/api/_site/contact" && method === "POST") response = await contact(request, env);
     else if (path === "/api/_site/events" && method === "POST") response = await events(request, env);
+    else if ((path === "/api/conversion-proof" || path === "/api/_site/results") && method === "GET") response = await resultsCount(env);
     else response = json(404, { error: "not_found" });
   } catch (error) {
     console.error(`api-failed:${path}: ${error?.message ?? error}`);
