@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import Link from "next/link";
 import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
@@ -86,8 +86,6 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const resultRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => { setUsed(readCount()); }, []);
-  const frameRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     if (phase !== "done" || !resultRef.current) return;
     const box = resultRef.current.getBoundingClientRect();
@@ -100,9 +98,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const paired = picks.length > 0 && picks.length <= portraits.length;
   const ready = single ? original.status === "ok" && facePhoto.status === "ok" : group.status === "ok" && paired;
   const blocked = many;
-  // A no-face photo is a real input the tool can read. The primary stays pressable so the visitor sees the error beside the slot.
-  const noFaceLoaded = [original, facePhoto, group].some((slot) => slot.status === "noface");
-  const primaryDisabled = busy ? false : noFaceLoaded ? false : !ready || limit || blocked;
+  const primaryDisabled = !ready || limit || blocked;
   const mainPhoto = (single ? original : group).photo ?? null;
 
   const failure = (e: unknown): Slot => {
@@ -121,12 +117,6 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     set({ status: "reading" });
     try {
       const photo = await loadPhoto(file, (text) => set((s) => ({ ...s, status: "model", note: text })), ui);
-      if (!photo.faces.length) {
-        set({ status: "noface", message: noFaceText(key) });
-        setPhase("error");
-        setError({ code: "no_face", message: noFaceText(key) });
-        return;
-      }
       set({ status: "ok", photo });
       if (key === "original") setReplace(photo.faces[0].index);
       if (key === "face") setUse(photo.faces[0].index);
@@ -183,22 +173,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     setError(null); if (phase === "error") setPhase("idle");
     try {
       const [groupFile, portraitFile] = await Promise.all(SAMPLES.map(sampleFile));
-      if (single) {
-        const [target, source] = await Promise.all([loadPhoto(groupFile, (text) => setOriginal({ status: "model", note: text }), ui), loadPhoto(portraitFile, (text) => setFacePhoto({ status: "model", note: text }), ui)]);
-        setOriginal({ status: "ok", photo: target });
-        setFacePhoto({ status: "ok", photo: source });
-        await runPair(target, source);
-      } else {
-        const [target, source] = await Promise.all([loadPhoto(groupFile, (text) => setGroup({ status: "model", note: text }), ui), loadPhoto(portraitFile, () => undefined, ui)]);
-        setGroup({ status: "ok", photo: target });
-        setPortraits([source]);
-        setReplace(target.faces[0].index);
-        await runPair(target, source);
-      }
-    } catch (reason) {
-      const code = reason instanceof Error ? reason.message : "read";
-      setError({ where: "run", code: code === "noface" || code === "model" ? code : "generic" });
-    }
+      if (single) { await Promise.all([take("original", groupFile), take("face", portraitFile)]); }
+      else { await Promise.all([take("group", groupFile), addPortraits([portraitFile])]); }
+    } catch { setError({ where: "run", code: "generic" }); }
   };
 
   const label = busy ? ui.btnCancel
@@ -222,29 +199,6 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     el?.focus(); el?.scrollIntoView({ block: "center", behavior: "smooth" });
     setNudge(first);
     window.setTimeout(() => setNudge(null), 1200);
-  };
-
-  const runPair = async (target: Photo, source: Photo) => {
-    cancelled.current = false;
-    noteToolUsed(single ? "face-swap-single" : "face-swap-multiple");
-    setPhase("working"); setError(null); setProgress(8); setStage(1);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 120));
-      if (cancelled.current) { setPhase("idle"); return; }
-      setProgress(35); setStage(2);
-      const canvas = swapFaces(target.lm, [{ source: source.lm, sourceFace: source.face, targetFace: target.face }], (done, total) => setProgress(35 + Math.round(55 * done / total)));
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
-      canvasRef.current = canvas;
-      const [before, after] = await Promise.all([toBlob(target.lm.canvas), toBlob(canvas)]);
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
-      setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
-      setProgress(100); setStage(3); setPhase("done");
-      const n = readCount() + 1; setUsed(n);
-      try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
-    } catch (e) {
-      setPhase("error");
-      setError({ where: "run", code: e instanceof Error && e.message === "noface" ? "noface" : "generic" });
-    }
   };
 
   const run = async () => {
@@ -470,7 +424,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
-    <div ref={frameRef} className="fs-tool-root ss-tool" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase} data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
       <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase === "done" ? "success" : phase} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );
