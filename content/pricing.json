@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month, then $9 a month. New customers only, once. Replace up to 5 faces in one run, 300 swaps a month, batch of 10 photos, 2048 px exports."
+          "body": "$1 for your first month, then $9 a month. New customers only, once. Five faces in a run, 300 swaps a month, ten photos at a time, exports up to 2048 px."
         },
         {
           "title": "Pro, billed yearly",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Studio",
-          "body": "$19 a month. For albums and client work: 10 faces in one run, 2000 swaps a month, batch of 50 photos, exports up to 4096 px."
+          "body": "$19 a month. Ten faces in a run, 2000 swaps a month, fifty photos at a time, exports up to 4096 px."
         },
         {
           "title": "Studio, billed yearly",
@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare plans",
-      "body": "What changes from one plan to the next.",
+      "body": "What changes from one plan to the next. Paid checkout is not open yet; the free tool needs no account.",
       "table": {
         "caption": "Plan limits side by side",
         "columns": [

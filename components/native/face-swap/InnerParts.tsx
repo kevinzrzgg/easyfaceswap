@@ -67,7 +67,7 @@ export function Sections({ sections, skip = [] as string[] }: { sections: Sec[];
                 <tbody>
                   {s.table.rows.map((r, i) => (
                     <tr key={i}>
-                      {r.cells.map((cell, j) => (j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>))}
+                      {r.cells.map((cell, j) => (j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j} data-plan={s.table?.columns?.[j] ?? ""}>{cell}</td>))}
                     </tr>
                   ))}
                 </tbody>

@@ -18,20 +18,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PageLead text={c.heroText ?? c.description} />
           </div>
         </header>
-        <div className="ss-container ip-grid">
+        <div className="ss-container ip-grid ip-grid-wide">
           <div className="ip-col">
-            <section id={plans.id} className="ip-sec ip-plans" aria-label={ui.pricingPlans}>
+            <section id={plans.id} className="ip-sec" aria-label={ui.pricingPlans}>
+              <div className="ip-plans">
               {plans?.items?.map((p, i) => (
                 <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
                   <h2>{p.title}</h2>
                   <p>{rich(p.body)}</p>
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : (
-                    <p className="ip-plan-note">{ui.pricingNotOnSale}</p>
-                  )}
+                  ) : null}
                 </article>
               ))}
+              </div>
             </section>
             <Sections sections={c.sections} skip={["plans"]} />
             <Faq faq={c.faq} heading={ui.faqHeading} />
@@ -46,5 +46,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 }
 
 function ContentsAside() {
-  return <aside className="ip-aside" aria-label="Plan facts" />;
+  return (
+    <aside className="ip-aside ip-toc" aria-label="Plan facts">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#comparison">Compare plans</a></li>
+        <li><a href="#faq">Billing questions</a></li>
+      </ol>
+    </aside>
+  );
 }

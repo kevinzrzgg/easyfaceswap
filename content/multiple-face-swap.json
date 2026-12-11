@@ -92,6 +92,7 @@
       "table": {
         "caption": "What each plan adds to a group-photo swap",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -101,7 +102,8 @@
             "cells": [
               "Faces replaced in one run",
               "1",
-              "5"
+              "5",
+              "10"
             ],
             "status": "working"
           },
@@ -109,15 +111,17 @@
             "cells": [
               "Group photos per run",
               "1",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Swaps a month",
-              "Free to use",
-              "300"
+              "30",
+              "300",
+              "2000"
             ],
             "status": "working"
           },
@@ -125,7 +129,8 @@
             "cells": [
               "Longest export side",
               "1024 px",
-              "2048 px"
+              "2048 px",
+              "4096 px"
             ],
             "status": "working"
           }

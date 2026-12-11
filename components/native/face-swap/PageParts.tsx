@@ -26,7 +26,7 @@ export function CopySection({ section, tool }: { section: PageSection; tool: str
           <table className="fs-table">
             <caption>{section.title}</caption>
             <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-            <tbody>{section.table.rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, i) => i === 0 ? <th key={i} scope="row">{rich(cell)}</th> : <td key={i}>{rich(cell)}</td>)}</tr>)}</tbody>
+            <tbody>{section.table.rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, i) => i === 0 ? <th key={i} scope="row">{rich(cell)}</th> : <td key={i} data-plan={section.table?.columns[i] ?? ""}>{rich(cell)}</td>)}</tr>)}</tbody>
           </table>
         </div>
       ) : null}
