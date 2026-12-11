@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "r
 import Link from "next/link";
 import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
-  EXPORT_SIDE, FREE_LIMIT, WORK_SIDE,
+  EXPORT_SIDE, FREE_BATCH, FREE_FACES, FREE_LIMIT, PRO_BATCH, PRO_EXPORT_SIDE, PRO_FACES, PRO_LIMIT, WORK_SIDE,
   exportCanvas, facesBySize, findFaces, getLandmarker, readAsImageSource, swapFaces, toBlob, toCanvas,
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
 import { fill, type UiStrings } from "@/lib/ui-strings";
+import { UpgradeNote } from "@/components/native/face-swap/UpgradeNote";
+import { track } from "@/lib/shipsite-events";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const STORE = "easyfaceswap.free";
@@ -76,6 +78,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const [result, setResult] = useState<Result | null>(null);
   const [pos, setPos] = useState(50);
   const [used, setUsed] = useState(0);
+  const [upgrade, setUpgrade] = useState<string | null>(null);
+  const [batchAsk, setBatchAsk] = useState(false);
+  const [exportAsk, setExportAsk] = useState(false);
   const [over, setOver] = useState<Key | "portraits" | null>(null);
   const [nudge, setNudge] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -92,6 +97,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const busy = phase === "working";
   const limit = used >= FREE_LIMIT;
+  const offer = (reason: string) => { setUpgrade(reason); track("limit_hit", { reason, limit: reason }); };
   const slots: Record<Key, Slot> = { original, face: facePhoto, group };
   const paired = picks.length > 0 && picks.length <= portraits.length;
   const ready = single ? original.status === "ok" && facePhoto.status === "ok" : group.status === "ok" && paired;
@@ -138,7 +144,14 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     }
     setPortraitBusy(false);
     setPortraitNote(notes.length ? notes.join(" ") : null);
-    if (next.length) setPortraits((list) => [...list, ...next].slice(0, 5));
+    if (next.length) {
+      setPortraits((list) => {
+        const room = FREE_BATCH - list.length;
+        if (room < 1 || next.length > room) offer("batch");
+        if (room < 1) return list;
+        return [...list, ...next.slice(0, room)];
+      });
+    }
   };
 
   const onInput = (key: Key | "portraits") => (event: ChangeEvent<HTMLInputElement>) => {
@@ -161,6 +174,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const togglePick = (index: number) => {
     setError(null); if (phase === "error") setPhase("idle");
+    if (!picks.includes(index) && picks.length >= FREE_FACES) { offer("faces"); return; }
     const next = picks.includes(index)
       ? (picks.length === 1 ? picks : picks.filter((i) => i !== index))
       : [...picks, index].sort((a, b) => a - b);
@@ -186,8 +200,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const press = () => {
     if (busy) { cancelled.current = true; return; }
-    if (ready && !limit && !blocked) { void run(); return; }
-    if (limit || blocked) return;
+    if (limit) { offer("usage"); return; }
+    if (blocked) { offer("faces"); return; }
+    if (ready) { void run(); return; }
     const noFace = (Object.keys(slots) as Key[]).find((key) => slots[key].status === "noface");
     if (noFace) { setPhase("error"); setError({ where: noFace, code: "noface" }); return; }
     const first = !single
@@ -205,6 +220,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       ? original.photo && facePhoto.photo ? [{ source: facePhoto.photo.lm, sourceFace: use, targetFace: replace }] : []
       : picks.map((targetFace, i) => portraits[i] ? { source: portraits[i].lm, sourceFace: portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
     if (!target || !items.length) return;
+    if (used >= FREE_LIMIT) { offer("usage"); return; }
     cancelled.current = false;
     setPhase("working"); setError(null); setProgress(8); setStage(1);
     try {
@@ -219,7 +235,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
       setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
       setProgress(100); setStage(3); setPhase("done");
+      track("tool_used", { mode: single ? "single" : "group" });
       const n = used + 1; setUsed(n);
+      if (n >= FREE_LIMIT) offer("usage");
       try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
     } catch (e) {
       setPhase("error");
@@ -230,6 +248,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const download = async () => {
     const canvas = canvasRef.current;
     if (!canvas) { setResult(null); setPhase("error"); setError({ where: "result", code: "gone" }); return; }
+    offer("export");
     const blob = await toBlob(exportCanvas(canvas, EXPORT_SIDE, MARK, true));
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -361,8 +380,15 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
             : original.photo && original.photo.faces.length > 1 ? fill(ui.manyFaces, { n: original.photo.faces.length }) : ""}
         </p>
       </div>
-      {many ? <p className="fs-note fs-pro"><strong>{ui.proManyTitle}</strong> {ui.proMany} <Link href="/pricing/">{ui.proLine}</Link></p> : null}
-      {limit ? <p className="fs-note fs-pro"><strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine} <Link href="/pricing/">{ui.proLine}</Link></p> : null}
+      {upgrade ? (
+        <UpgradeNote
+          reason={upgrade}
+          title={upgrade === "faces" ? fill(ui.upgradeFacesTitle, { free: FREE_FACES, pro: PRO_FACES }) : upgrade === "batch" ? fill(ui.upgradeBatchTitle, { free: FREE_BATCH, pro: PRO_BATCH }) : upgrade === "export" ? fill(ui.upgradeExportTitle, { free: EXPORT_SIDE, pro: PRO_EXPORT_SIDE }) : fill(ui.upgradeUsageTitle, { free: FREE_LIMIT, pro: PRO_LIMIT })}
+          line={upgrade === "faces" ? fill(ui.upgradeFacesLine, { free: FREE_FACES, pro: PRO_FACES }) : upgrade === "batch" ? fill(ui.upgradeBatchLine, { free: FREE_BATCH, pro: PRO_BATCH }) : upgrade === "export" ? fill(ui.upgradeExportLine, { free: EXPORT_SIDE, pro: PRO_EXPORT_SIDE }) : fill(ui.upgradeUsageLine, { free: FREE_LIMIT, pro: PRO_LIMIT })}
+          cta={ui.upgradeCta}
+          refund={ui.upgradeRefund}
+        />
+      ) : null}
       {busy ? (
         <div className="fs-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={stageNames[stage - 1]}>
           <div className="fs-progress-bar"><span style={{ width: `${progress}%` }} /></div>

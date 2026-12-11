@@ -1,11 +1,20 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import { rich } from "@/lib/rich";
 import { PageLead, Sections, Faq, BackToTool, type Page } from "@/components/native/face-swap/InnerParts";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config?.language);
+  const [week, setWeek] = useState<number | null>(null);
+  useEffect(() => {
+    fetch("/api/results-week").then((r) => r.json()).then((d: { results?: number }) => setWeek(Number(d.results ?? 0))).catch(() => setWeek(0));
+    track("paywall_shown", { moment: "page", offer_id: "pro", reason: "coming_soon" });
+  }, []);
   const c = content as unknown as Page;
   const plans = c.sections.find((s) => s.id === "plans") ?? { id: "plans", items: [] };
   return (
@@ -28,7 +37,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p>{rich(p.body)}</p>
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : null}
+                  ) : (
+                    <aside className="ip-plan-soon" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer="pro" role="status">
+                      <p className="fs-pro-title">{ui.pricingEntry}</p>
+                      <p>{ui.pricingRefund}</p>
+                      <p>{week === null ? "" : ui.pricingWeek.replace("{n}", String(week))}</p>
+                    </aside>
+                  )}
                 </article>
               ))}
               </div>

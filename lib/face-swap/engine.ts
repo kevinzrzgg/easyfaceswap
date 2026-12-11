@@ -15,8 +15,14 @@ export type DetectedFace = { index: number; box: { x: number; y: number; w: numb
 export type LandmarkedImage = { canvas: HTMLCanvasElement; width: number; height: number; faces: FaceLandmarkerResult["faceLandmarks"] };
 
 export const FREE_LIMIT = 30;
+export const PRO_LIMIT = 300;
+export const FREE_FACES = 1;
+export const PRO_FACES = 5;
+export const FREE_BATCH = 1;
+export const PRO_BATCH = 10;
 export const WORK_SIDE = 1280;
 export const EXPORT_SIDE = 1024;
+export const PRO_EXPORT_SIDE = 2048;
 const MODEL_PATH = "/mediapipe/face_landmarker.task";
 const WASM_PATH = "/mediapipe/wasm";
 const MAX_FILE = 25 * 1024 * 1024;

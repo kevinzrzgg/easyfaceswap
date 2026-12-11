@@ -249,6 +249,21 @@ async function keepOrder(env, session) {
   await env.DB.prepare("INSERT OR IGNORE INTO shipsite_orders (id, user_id, tier, period, status, created_at) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(session.id, meta.user_id ?? session.client_reference_id ?? "", meta.tier ?? "", session.mode ?? "", "paid", Math.floor(Date.now() / 1000)).run();
 }
+
+/** A checkout is complete only when Stripe says the session is paid. The event id is the session id, so a repeat webhook or return does not count twice, and a deferred or unpaid checkout never invents one. */
+async function recordCheckoutCompleted(env, session) {
+  if (!env.DB || !session?.id || session.payment_status !== "paid") return;
+  const meta = session.metadata ?? {};
+  const props = {
+    session_id: session.id,
+    tier: meta.tier ?? "",
+    mode: session.mode ?? "",
+    payment_status: "paid",
+    amount_usd: Number(session.amount_total ?? 0) / 100,
+  };
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(`evs_${crypto.createHash("sha256").update(String(session.id)).digest("hex").slice(0, 16)}`, text(meta.user_id ?? session.client_reference_id, 80), "checkout_completed", "/pricing/", JSON.stringify(props).slice(0, 8000), new Date().toISOString()).run();
+}
 async function keepSubscription(env, subscriptionId, fallback = {}) {
   if (!env.DB || !subscriptionId) return;
   const { status, body } = await stripe(env, "GET", `subscriptions/${encodeURIComponent(subscriptionId)}`);
@@ -277,7 +292,10 @@ async function webhook(request, env) {
   const data = event.data?.object ?? {};
   try {
     if (type === "checkout.session.completed") {
-      await keepOrder(env, data);
+      if (data.payment_status === "paid") {
+        await keepOrder(env, data);
+        await recordCheckoutCompleted(env, data);
+      }
       if (data.subscription) await keepSubscription(env, data.subscription, { user_id: data.metadata?.user_id, tier: data.metadata?.tier });
     } else if (type === "customer.subscription.updated") {
       await keepSubscription(env, data.id);
@@ -301,8 +319,9 @@ async function payReturn(request, env) {
   if (!sessionId) return json(400, { error: "missing session_id" });
   if (stripeKey(env)) {
     const { status, body } = await stripe(env, "GET", `checkout/sessions/${encodeURIComponent(sessionId)}`);
-    if (status < 400) {
+    if (status < 400 && body.payment_status === "paid") {
       await keepOrder(env, body);
+      await recordCheckoutCompleted(env, body);
       if (body.subscription) await keepSubscription(env, body.subscription, { user_id: body.metadata?.user_id, tier: body.metadata?.tier });
     }
   }
@@ -343,14 +362,29 @@ async function contact(request, env) {
   return json(200, { ok: true });
 }
 
+async function weekResults(env) {
+  if (!env.DB) return json(200, { results: 0 });
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'tool_used' AND created_at >= ?").bind(since).first();
+    return json(200, { results: Number(row?.n ?? 0) });
+  } catch {
+    return json(200, { results: 0 });
+  }
+}
+
+const SERVER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
 async function events(request, env) {
   let body = null;
   try { body = await request.json(); } catch { body = null; }
   const name = text(body?.name, 80);
-  if (!name || !env.DB) return noContent();
+  if (!name || !/^[a-z][a-z0-9_]{1,39}$/.test(name)) return noContent();
+  if (SERVER_ONLY.has(name)) return json(400, { error: "server_only" });
+  if (!env.DB) return noContent();
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(`evt_${hex(8)}`, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), JSON.stringify(body?.props ?? {}).slice(0, 8000), new Date().toISOString()).run();
+      .bind(`evs_${hex(8)}`, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), JSON.stringify(body?.props ?? {}).slice(0, 8000), new Date().toISOString()).run();
   } catch (error) {
     console.error(`event-store-failed:${error?.message ?? error}`);
   }
@@ -390,6 +424,7 @@ export async function handleApi(request, env, config) {
       response = json(200, { keysBound: Boolean(key), mode: /^r?[sk]_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
     } else if (path === "/api/_site/contact" && method === "POST") response = await contact(request, env);
     else if (path === "/api/_site/events" && method === "POST") response = await events(request, env);
+    else if (path === "/api/results-week" && method === "GET") response = weekResults(env);
     else response = json(404, { error: "not_found" });
   } catch (error) {
     console.error(`api-failed:${path}: ${error?.message ?? error}`);
