@@ -135,9 +135,11 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-07-16",
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "dateModified": "2026-07-16",
         "@id": "https://site.example/#app",
         "name": "Easyfaceswap",
         "url": "https://site.example/",

@@ -349,8 +349,14 @@ async function events(request, env) {
   const name = text(body?.name, 80);
   if (!name || !env.DB) return noContent();
   try {
-    await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(`evt_${hex(8)}`, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), JSON.stringify(body?.props ?? {}).slice(0, 8000), new Date().toISOString()).run();
+    const at = new Date().toISOString();
+    const props = JSON.stringify(body?.props ?? {}).slice(0, 8000);
+    const row = [`evt_${hex(8)}`, text(body?.sid, 80), name, safeReturnTo(body?.path ?? "/"), props, at];
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(...row, at).run();
+    } catch {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, sid, name, path, props, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(...row).run();
+    }
   } catch (error) {
     console.error(`event-store-failed:${error?.message ?? error}`);
   }

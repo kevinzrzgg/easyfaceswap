@@ -117,7 +117,14 @@
 .fs-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .fs-steps li[data-current], .fs-steps li[aria-current="step"] { color: var(--text); font-weight: 800; }
 .fs-steps li[data-done] { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
-.fs-primary { width: 100%; }
+.fs-primary { width: auto; max-width: 22rem; align-self: flex-start; flex: 0 0 auto; }
+.fs-tool .ss-action,
+.ss-hero-tool .fs-tool .ss-action { align-items: flex-start; align-self: start; width: auto; max-width: 22rem; text-align: start; }
+.fs-intro { padding: 0; margin: 0; }
+/* The intro sits in the feature column, the same left edge the other page blocks share. */
+.fs-intro > .ss-container { grid-column: feature; padding-inline: 0; }
+.ss-skip { position: absolute; left: 8px; top: 8px; z-index: 20; transform: translateY(-160%); }
+.ss-skip:focus { transform: none; background: var(--accent); color: var(--on-accent, #fff); padding: 8px 14px; border-radius: 8px; font-weight: 700; }
 .fs-primary[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .fs-primary[aria-busy="true"] { opacity: 1; cursor: progress; }
 .fs-free { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }

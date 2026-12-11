@@ -50,6 +50,7 @@ export function SiteHeader({ config, currentPath, language = "en" }: ChromeProps
   const links = navLinks.filter((link) => link.href !== "/");
   return (
     <header className="ss-header site-header" data-chrome="site">
+      <a className="ss-skip" href="#main">{ui.skipToContent || "Skip to main content"}</a>
       <div className="ss-container site-header-row">
         <Brand config={config} />
         <nav className="site-nav" aria-label={ui.siteMenu}>

@@ -22,8 +22,9 @@ export default function HomePage({ content }: HomePageProps) {
         <HeroTool id={TOOL} title={content.h1} lead="Swap a face between two photos right here. No sign-up, and your pictures never leave your device.">
           <FaceSwapTool ui={pick(ui, "")} mode="single" id={TOOL} />
         </HeroTool>
-        <section className="fs-intro">
-          <div className="ss-container">
+        <section className="ss-section fs-intro">
+          <div className="ss-container ss-feature">
+            <p className="ss-updated"><time dateTime="2026-07-16">Updated 16 July 2026</time></p>
             <p>{rich(content.heroText)}</p>
           </div>
         </section>

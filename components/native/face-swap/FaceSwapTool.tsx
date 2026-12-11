@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import Link from "next/link";
 import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { track } from "@/lib/shipsite-events";
 import {
   EXPORT_SIDE, FREE_LIMIT, WORK_SIDE,
   exportCanvas, facesBySize, findFaces, getLandmarker, readAsImageSource, swapFaces, toBlob, toCanvas,
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
-import { track } from "@/lib/shipsite-events";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
@@ -254,6 +254,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
       setProgress(100); setStage(3); setPhase("done");
       recordSwapResult(true);
+      track("task_complete", { format: "png" });
       const n = used + 1; setUsed(n);
       try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
     } catch (e) {
@@ -272,6 +273,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const a = document.createElement("a");
     a.href = url; a.download = "easy-face-swap.png";
     document.body.appendChild(a); a.click(); a.remove();
+    track("export", { format: "png" });
     window.setTimeout(() => URL.revokeObjectURL(url), 5000);
   };
 
@@ -435,7 +437,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           <output htmlFor="fs-range">{pos}% {ui.before.toLowerCase()}</output>
         </label>
         <div className="fs-result-actions">
-          <button type="button" className="fs-download" data-download="" data-shipsite-export="" onClick={() => void download()}>{ui.download}</button>
+          <a className="fs-download" data-download="" data-shipsite-export="png" href={result.after} download="face-swap.png" onClick={(event) => { event.preventDefault(); void download(); }}>{ui.download}</a>
           <button type="button" className="fs-link" onClick={again}>{ui.btnAgain}</button>
         </div>
         <p className="fs-note">{fill(ui.resultLine, { w: Math.round(result.width * EXPORT_SIDE / Math.max(result.width, result.height)), h: Math.round(result.height * EXPORT_SIDE / Math.max(result.width, result.height)) })}</p>
@@ -447,7 +449,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
     <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
-      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={(phase === "done" ? "success" : phase) as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );
 }
