@@ -8,10 +8,12 @@ import {
   exportCanvas, facesBySize, findFaces, getLandmarker, readAsImageSource, swapFaces, toBlob, toCanvas,
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
+import { track } from "@/lib/shipsite-events";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const STORE = "easyfaceswap.free";
+const RUN = "easyfaceswap.run";
 const MARK = "easyfaceswap.com";
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const SAMPLES = ["/images/sample-people.jpg", "/images/well-lit-portrait.jpg"];
@@ -30,6 +32,24 @@ const empty = (): Slot => ({ status: "empty" });
 const mb = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MB`;
 const month = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth()}`; };
 const readCount = () => { try { const d = JSON.parse(localStorage.getItem(STORE) || "null") as { month?: string; n?: number } | null; return d && d.month === month() ? Number(d.n) || 0 : 0; } catch { return 0; } };
+
+/** A short failure code the events route will keep (noface, cancelled, generic). */
+function resultReason(code: string): string {
+  const word = code.trim().toLowerCase();
+  return /^[a-z][a-z0-9_]{1,39}$/.test(word) ? word : "generic";
+}
+
+/**
+ * Whether this face-swap run produced a result. task_complete only says the run ended; this says if a picture came back.
+ * A run that did not carries a short reason (noface, cancelled, generic).
+ */
+function recordSwapResult(produced: boolean, reason?: string) {
+  const id = (() => { try { return sessionStorage.getItem(RUN) || ""; } catch { return ""; } })() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  try { sessionStorage.setItem(RUN, id); } catch { /* storage off: the run id is only on this event */ }
+  const props: Record<string, string> = { step: "got_a_result", result: produced ? "produced" : "none", run: id };
+  if (!produced && reason) props.reason = resultReason(reason);
+  track("tool_result", props);
+}
 
 /** Reads one file, finds its faces and returns it with a small thumbnail. Throws Error("type" | "large" | "read" | "model" | "noface"). */
 async function loadPhoto(file: File, onModel: (text: string) => void, ui: Record<string, string>): Promise<Photo> {
@@ -206,24 +226,28 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       : picks.map((targetFace, i) => portraits[i] ? { source: portraits[i].lm, sourceFace: portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
     if (!target || !items.length) return;
     cancelled.current = false;
+    try { sessionStorage.removeItem(RUN); } catch { /* a new run id is issued with the result */ }
     setPhase("working"); setError(null); setProgress(8); setStage(1);
     try {
       await new Promise((resolve) => setTimeout(resolve, 120));
-      if (cancelled.current) { setPhase("idle"); return; }
+      if (cancelled.current) { setPhase("idle"); recordSwapResult(false, "cancelled"); return; }
       setProgress(35); setStage(2);
       await new Promise((resolve) => setTimeout(resolve, 60));
       const canvas = swapFaces(target, items, (done, total) => setProgress(35 + Math.round(55 * done / total)));
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
       canvasRef.current = canvas;
       const [before, after] = await Promise.all([toBlob(target.canvas), toBlob(canvas)]);
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
       setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
       setProgress(100); setStage(3); setPhase("done");
+      recordSwapResult(true);
       const n = used + 1; setUsed(n);
       try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
     } catch (e) {
+      const code = e instanceof Error && e.message === "noface" ? "noface" : "generic";
       setPhase("error");
-      setError({ where: "run", code: e instanceof Error && e.message === "noface" ? "noface" : "generic" });
+      setError({ where: "run", code });
+      recordSwapResult(false, code);
     }
   };
 
