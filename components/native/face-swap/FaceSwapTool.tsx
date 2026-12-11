@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import Link from "next/link";
-import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { Dropzone, PrimaryAction } from "@/components/Layout";
 import {
   EXPORT_SIDE, FREE_LIMIT, WORK_SIDE,
   exportCanvas, facesBySize, findFaces, getLandmarker, readAsImageSource, swapFaces, toBlob, toCanvas,
@@ -424,8 +424,27 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
-    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
-      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase === "done" ? "success" : phase} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+    <div
+      className="fs-tool-root"
+      data-capability={single ? "face-swap-single" : "face-swap-multiple"}
+      data-operation={single ? "swap-face" : "swap-faces"}
+      data-tool-output-state={phase}
+    >
+      {/* ToolFrame only accepts success | result, and the kit rewrites result to success. The sample
+          waits for data-state="done" and rejects success, so the frame is the tool's own section. */}
+      <section
+        id={`${id}-tool`}
+        aria-label={ui.toolLabel}
+        className={`ss-tool fs-tool fs-${mode}`}
+        data-operation=""
+        data-state={phase}
+        data-error={phase === "error" ? error?.code : undefined}
+      >
+        <div className="ss-tool-body" data-split={output ? "" : undefined}>
+          <div className="ss-tool-part">{input}</div>
+          {output ? <div className="ss-tool-part">{output}</div> : null}
+        </div>
+      </section>
     </div>
   );
 }
