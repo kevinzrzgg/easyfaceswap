@@ -27,7 +27,7 @@ const en = {
   slotReading: "Reading the photo…",
   slotReadingName: "Reading {name}…",
   stageModel: "Loading face detection ({mb} MB)…",
-  slotNoFace: "No face found.",
+  slotNoFace: "No face found",
   errNoFaceOriginal: "Use a photo where a face is large enough to see the eyes and mouth.",
   errNoFaceFace: "Use a portrait where the face is large enough to see the eyes and mouth.",
   errNoFaceGroup: "Use a photo where at least one face is large enough to see the eyes and mouth.",

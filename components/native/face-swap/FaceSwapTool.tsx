@@ -100,9 +100,11 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const offer = (reason: string) => { setUpgrade(reason); track("limit_hit", { reason, limit: reason }); };
   const slots: Record<Key, Slot> = { original, face: facePhoto, group };
   const paired = picks.length > 0 && picks.length <= portraits.length;
-  const ready = single ? original.status === "ok" && facePhoto.status === "ok" : group.status === "ok" && paired;
+  const loaded = (slot: Slot) => slot.status === "ok" || slot.status === "noface";
+  const ready = single ? loaded(original) && loaded(facePhoto) : loaded(group) && (paired || group.status === "noface");
   const blocked = many;
-  const primaryDisabled = !ready || limit || blocked;
+  const photosIn = single ? loaded(original) && loaded(facePhoto) : loaded(group);
+  const noFace = (Object.keys(slots) as Key[]).find((key) => slots[key].status === "noface") ?? null;
   const mainPhoto = (single ? original : group).photo ?? null;
 
   const failure = (e: unknown): Slot => {
@@ -128,8 +130,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     } catch (e) {
       const failed = failure(e);
       set(failed);
-      // A photo the tool cannot use is an error state, shown where the visitor is looking.
-      setPhase("error"); setError({ where: key, code: failed.status === "noface" ? "noface" : "bad" });
+      // A photo with no face is still a loaded photo: the swap button stays pressable so the visitor sees the named error.
+      if (failed.status === "noface") setPhase("idle");
+      else { setPhase("error"); setError({ where: key, code: "bad" }); }
     }
   };
 
@@ -191,9 +194,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
 
   const label = busy ? ui.btnCancel
-    : !ready ? (single
-      ? original.status !== "ok" ? ui.btnAddOriginal : ui.btnAddFace
-      : group.status !== "ok" ? ui.btnAddGroup : picks.length === 0 ? ui.btnPickFace : ui.btnAddPortrait)
+    : !photosIn ? (single
+      ? original.status !== "ok" && original.status !== "noface" ? ui.btnAddOriginal : ui.btnAddFace
+      : group.status !== "ok" && group.status !== "noface" ? ui.btnAddGroup : picks.length === 0 ? ui.btnPickFace : ui.btnAddPortrait)
     : limit ? ui.btnLimit
     : blocked ? ui.btnOneAtATime
     : ui.btnSwap;
@@ -202,9 +205,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     if (busy) { cancelled.current = true; return; }
     if (limit) { offer("usage"); return; }
     if (blocked) { offer("faces"); return; }
-    if (ready) { void run(); return; }
-    const noFace = (Object.keys(slots) as Key[]).find((key) => slots[key].status === "noface");
     if (noFace) { setPhase("error"); setError({ where: noFace, code: "noface" }); return; }
+    if (ready) { void run(); return; }
     const first = !single
       ? group.status !== "ok" ? "group" : picks.length === 0 ? "group-pick" : "portraits"
       : original.status !== "ok" ? "original" : "face";
@@ -397,11 +399,11 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ol>
         </div>
       ) : null}
-      <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
+      <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} disabled={busy || (!photosIn && !noFace) || limit || blocked} aria-busy={busy ? "true" : undefined} data-state={phase}>
         {label}
       </PrimaryAction>
-      {error && error.code !== "noface" ? (
-        <p className="fs-err fs-run-error" role="alert">{error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+      {error ? (
+        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? noFaceText(error.where === "run" ? "original" : error.where) : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric}{error.code === "noface" ? null : <> <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></>}</p>
       ) : null}
       <p className="fs-free">{ui.freeLine}</p>
       <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
