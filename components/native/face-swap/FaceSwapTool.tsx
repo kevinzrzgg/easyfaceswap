@@ -403,7 +403,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         {label}
       </PrimaryAction>
       {error ? (
-        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? noFaceText(error.where === "run" ? "original" : error.where) : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric}{error.code === "noface" ? null : <> <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></>}</p>
+        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? noFaceText(error.where === "face" || error.where === "group" ? error.where : "original") : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric}{error.code === "noface" ? null : <> <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></>}</p>
       ) : null}
       <p className="fs-free">{ui.freeLine}</p>
       <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
