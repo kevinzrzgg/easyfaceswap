@@ -8,10 +8,12 @@ import {
   exportCanvas, facesBySize, findFaces, getLandmarker, readAsImageSource, swapFaces, toBlob, toCanvas,
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
+import { track } from "@/lib/shipsite-events";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const STORE = "easyfaceswap.free";
+const RUN = "easyfaceswap.run";
 const MARK = "easyfaceswap.com";
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const SAMPLES = ["/images/sample-people.jpg", "/images/well-lit-portrait.jpg"];
@@ -31,7 +33,25 @@ const mb = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MB`;
 const month = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth()}`; };
 const readCount = () => { try { const d = JSON.parse(localStorage.getItem(STORE) || "null") as { month?: string; n?: number } | null; return d && d.month === month() ? Number(d.n) || 0 : 0; } catch { return 0; } };
 
-/** Reads one file, finds its faces and returns it with a small thumbnail. Throws Error("type" | "large" | "read" | "model" | "noface"). */
+/** A short failure code the events route will keep (noface, cancelled, generic). */
+function resultReason(code: string): string {
+  const word = code.trim().toLowerCase();
+  return /^[a-z][a-z0-9_]{1,39}$/.test(word) ? word : "generic";
+}
+
+/**
+ * Whether this face-swap run produced a result. task_complete only says the run ended; this says if a picture came back.
+ * A run that did not carries a short reason (noface, cancelled, generic).
+ */
+function recordSwapResult(produced: boolean, reason?: string) {
+  const id = (() => { try { return sessionStorage.getItem(RUN) || ""; } catch { return ""; } })() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  try { sessionStorage.setItem(RUN, id); } catch { /* storage off: the run id is only on this event */ }
+  const props: Record<string, string> = { step: "got_a_result", result: produced ? "produced" : "none", run: id };
+  if (!produced && reason) props.reason = resultReason(reason);
+  track("tool_result", props);
+}
+
+/** Reads one file, finds its faces and returns it with a small thumbnail. Throws Error("type" | "large" | "read" | "model"). A readable photo with no face is still returned so the visitor can press Swap and see why it cannot run. */
 async function loadPhoto(file: File, onModel: (text: string) => void, ui: Record<string, string>): Promise<Photo> {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("type");
   if (file.size > MAX_INPUT_BYTES) throw new Error("large");
@@ -44,11 +64,10 @@ async function loadPhoto(file: File, onModel: (text: string) => void, ui: Record
   catch { throw new Error("model"); }
   const lm = await findFaces(landmarker, canvas);
   const faces = facesBySize(lm);
-  if (!faces.length) throw new Error("noface");
   const thumb = document.createElement("canvas");
   thumb.width = 320; thumb.height = Math.max(1, Math.round(320 * lm.height / lm.width));
   thumb.getContext("2d")?.drawImage(canvas, 0, 0, thumb.width, thumb.height);
-  return { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, name: file.name, bytes: file.size, thumb: thumb.toDataURL("image/jpeg", 0.82), lm, faces, face: faces[0].index };
+  return { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, name: file.name, bytes: file.size, thumb: thumb.toDataURL("image/jpeg", 0.82), lm, faces, face: faces[0]?.index ?? 0 };
 }
 
 const sampleFile = async (url: string): Promise<File> => {
@@ -94,7 +113,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const limit = used >= FREE_LIMIT;
   const slots: Record<Key, Slot> = { original, face: facePhoto, group };
   const paired = picks.length > 0 && picks.length <= portraits.length;
-  const ready = single ? original.status === "ok" && facePhoto.status === "ok" : group.status === "ok" && paired;
+  const photoReady = (slot: Slot) => slot.status === "ok" || slot.status === "noface";
+  const ready = single ? photoReady(original) && photoReady(facePhoto) : photoReady(group) && paired;
   const blocked = many;
   const primaryDisabled = !ready || limit || blocked;
   const mainPhoto = (single ? original : group).photo ?? null;
@@ -115,10 +135,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     set({ status: "reading" });
     try {
       const photo = await loadPhoto(file, (text) => set((s) => ({ ...s, status: "model", note: text })), ui);
-      set({ status: "ok", photo });
-      if (key === "original") setReplace(photo.faces[0].index);
-      if (key === "face") setUse(photo.faces[0].index);
-      if (key === "group") { setPicks([photo.faces[0].index]); setMany(false); }
+      set(photo.faces.length ? { status: "ok", photo } : { status: "noface", photo });
+      if (photo.faces.length) {
+        if (key === "original") setReplace(photo.faces[0].index);
+        if (key === "face") setUse(photo.faces[0].index);
+        if (key === "group") { setPicks([photo.faces[0].index]); setMany(false); }
+      }
     } catch (e) {
       const failed = failure(e);
       set(failed);
@@ -133,8 +155,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const notes: string[] = [];
     for (const file of files) {
       setPortraitNote(fill(ui.slotReadingName, { name: file.name }));
-      try { next.push(await loadPhoto(file, (text) => setPortraitNote(text), ui)); }
-      catch (e) { const s = failure(e); notes.push(`${file.name}: ${s.status === "noface" ? ui.slotNoFace : s.note}`); }
+      try {
+        const photo = await loadPhoto(file, (text) => setPortraitNote(text), ui);
+        next.push(photo);
+        if (!photo.faces.length) notes.push(`${file.name}: ${ui.slotNoFace}`);
+      }
+      catch (e) { notes.push(`${file.name}: ${failure(e).note}`); }
     }
     setPortraitBusy(false);
     setPortraitNote(notes.length ? notes.join(" ") : null);
@@ -176,10 +202,11 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     } catch { setError({ where: "run", code: "generic" }); }
   };
 
+  const filled = (slot: Slot) => slot.status === "ok" || slot.status === "noface" || slot.status === "model";
   const label = busy ? ui.btnCancel
     : !ready ? (single
-      ? original.status !== "ok" ? ui.btnAddOriginal : ui.btnAddFace
-      : group.status !== "ok" ? ui.btnAddGroup : picks.length === 0 ? ui.btnPickFace : ui.btnAddPortrait)
+      ? !filled(original) ? ui.btnAddOriginal : ui.btnAddFace
+      : !filled(group) ? ui.btnAddGroup : picks.length === 0 ? ui.btnPickFace : ui.btnAddPortrait)
     : limit ? ui.btnLimit
     : blocked ? ui.btnOneAtATime
     : ui.btnSwap;
@@ -188,11 +215,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     if (busy) { cancelled.current = true; return; }
     if (ready && !limit && !blocked) { void run(); return; }
     if (limit || blocked) return;
-    const noFace = (Object.keys(slots) as Key[]).find((key) => slots[key].status === "noface");
-    if (noFace) { setPhase("error"); setError({ where: noFace, code: "noface" }); return; }
     const first = !single
-      ? group.status !== "ok" ? "group" : picks.length === 0 ? "group-pick" : "portraits"
-      : original.status !== "ok" ? "original" : "face";
+      ? !filled(group) ? "group" : picks.length === 0 ? "group-pick" : "portraits"
+      : !filled(original) ? "original" : "face";
     const el = chooseButtons.current[first];
     el?.focus(); el?.scrollIntoView({ block: "center", behavior: "smooth" });
     setNudge(first);
@@ -201,29 +226,41 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const run = async () => {
     const target = mainPhoto?.lm;
+    const missingFace = single
+      ? original.status === "noface" || facePhoto.status === "noface" || original.status === "model" || facePhoto.status === "model" || !original.photo?.faces.length || !facePhoto.photo?.faces.length
+      : group.status === "noface" || group.status === "model" || !group.photo?.faces.length || portraits.some((photo) => !photo.faces.length);
     const items: SwapItem[] = single
       ? original.photo && facePhoto.photo ? [{ source: facePhoto.photo.lm, sourceFace: use, targetFace: replace }] : []
       : picks.map((targetFace, i) => portraits[i] ? { source: portraits[i].lm, sourceFace: portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
-    if (!target || !items.length) return;
+    if (!target || !items.length || missingFace) {
+      setPhase("error");
+      setError({ where: "run", code: "noface" });
+      recordSwapResult(false, "noface");
+      return;
+    }
     cancelled.current = false;
+    try { sessionStorage.removeItem(RUN); } catch { /* a new run id is issued with the result */ }
     setPhase("working"); setError(null); setProgress(8); setStage(1);
     try {
       await new Promise((resolve) => setTimeout(resolve, 120));
-      if (cancelled.current) { setPhase("idle"); return; }
+      if (cancelled.current) { setPhase("idle"); recordSwapResult(false, "cancelled"); return; }
       setProgress(35); setStage(2);
       await new Promise((resolve) => setTimeout(resolve, 60));
       const canvas = swapFaces(target, items, (done, total) => setProgress(35 + Math.round(55 * done / total)));
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
       canvasRef.current = canvas;
       const [before, after] = await Promise.all([toBlob(target.canvas), toBlob(canvas)]);
-      if (cancelled.current) { setPhase("idle"); setProgress(0); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
       setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
       setProgress(100); setStage(3); setPhase("done");
+      recordSwapResult(true);
       const n = used + 1; setUsed(n);
       try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
     } catch (e) {
+      const code = e instanceof Error && e.message === "noface" ? "noface" : "generic";
       setPhase("error");
-      setError({ where: "run", code: e instanceof Error && e.message === "noface" ? "noface" : "generic" });
+      setError({ where: "run", code });
+      recordSwapResult(false, code);
     }
   };
 
@@ -374,8 +411,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
         {label}
       </PrimaryAction>
-      {error && error.code !== "noface" ? (
-        <p className="fs-err fs-run-error" role="alert">{error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+      {error && error.where === "run" ? (
+        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
       ) : null}
       <p className="fs-free">{ui.freeLine}</p>
       <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
