@@ -1,4 +1,3 @@
-import { rich } from '@/lib/rich';
 import { HeroTool } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import FaceSwapTool from "@/components/native/face-swap/FaceSwapTool";
@@ -19,14 +18,9 @@ export default function MultipleFaceSwapPage({ content }: MultipleFaceSwapPagePr
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id={TOOL} title={content.h1} lead="Swap every face in a group photo. Pick the photo, pick the faces to bring in, run it on your device.">
+        <HeroTool id={TOOL} title={content.h1} intro={content.heroText}>
           <FaceSwapTool ui={pick(ui, "")} mode="multiple" id={TOOL} />
         </HeroTool>
-        <section className="fs-intro">
-          <div className="ss-container">
-            <p>{rich(content.heroText)}</p>
-          </div>
-        </section>
         {content.sections.filter((section) => section.id !== "closing").map((section) => (
           <CopySection key={section.id} section={section} tool={TOOL} />
         ))}
