@@ -343,6 +343,46 @@ async function contact(request, env) {
   return json(200, { ok: true });
 }
 
+// Live proof only. Counts come from consented output_showcase rows in the last 7 days;
+// a missing table or an empty window is an honest zero, never a typed number.
+async function conversionProof(request, env, config) {
+  if (limited(`proof:${visitor(request)}`, 60, 60_000)) return json(429, { error: "rate_limited" });
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  let results = 0;
+  let reviews = 0;
+  if (env.DB) {
+    try {
+      const rows = await env.DB.prepare(
+        "SELECT props FROM shipsite_events WHERE name = ? AND created_at >= ? ORDER BY created_at DESC LIMIT 200",
+      ).bind("output_showcase", since).all();
+      for (const row of rows?.results ?? []) {
+        let props = {};
+        try { props = JSON.parse(row.props || "{}"); } catch { props = {}; }
+        if (String(props.consent ?? "") !== "yes") continue;
+        results += 1;
+        if (typeof props.comment === "string" && props.comment.trim()) reviews += 1;
+      }
+    } catch (error) {
+      console.error(`proof-read-failed:${error?.message ?? error}`);
+    }
+  }
+  // Reviews and showcase stay off. The 7-day count is live only when the switch says so.
+  const proof = config?.conversion?.proof ?? {};
+  const usageLive = proof.usage === "live";
+  return json(200, {
+    proof: {
+      usage: usageLive ? "live" : "off",
+      testimonials: proof.testimonials === "live" ? "live" : "off",
+      showcase: proof.showcase === "live" ? "live" : "off",
+    },
+    usage: usageLive ? { results_7d: results, consented_outputs_7d: results } : null,
+    testimonials: [],
+    showcase: [],
+    hidden_outputs: reviews,
+    refund_url: "/refund/",
+  });
+}
+
 async function events(request, env) {
   let body = null;
   try { body = await request.json(); } catch { body = null; }
@@ -390,6 +430,7 @@ export async function handleApi(request, env, config) {
       response = json(200, { keysBound: Boolean(key), mode: /^r?[sk]_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
     } else if (path === "/api/_site/contact" && method === "POST") response = await contact(request, env);
     else if (path === "/api/_site/events" && method === "POST") response = await events(request, env);
+    else if (path === "/api/conversion-proof" && method === "GET") response = await conversionProof(request, env, config);
     else response = json(404, { error: "not_found" });
   } catch (error) {
     console.error(`api-failed:${path}: ${error?.message ?? error}`);
