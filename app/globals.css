@@ -47,7 +47,8 @@
 
 /* ---- Site chrome (header, footer) ---- */
 :root{--text-muted:var(--muted);--on-accent:#1B1014;--line:#E6D3D6}
-.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);color:var(--text)}
+.ss-header{background:var(--text);color:var(--on-field)}
 .site-header .ss-container{width:100%}
 .site-header-row{display:flex;align-items:center;gap:24px;min-height:64px;padding-top:10px;padding-bottom:10px}
 .site-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--heading-font);font-weight:700;font-size:1.25rem;color:var(--text);text-decoration:none;white-space:nowrap}

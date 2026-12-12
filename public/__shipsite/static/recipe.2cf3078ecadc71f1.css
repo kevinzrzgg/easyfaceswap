@@ -4,7 +4,6 @@ body{margin:0;color:var(--text);background:var(--background);font-family:var(--b
 h1,h2,h3{font-family:var(--heading-font);font-weight:700;margin:0;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit}
-.ss-header,
 .ss-hero-lead{color:var(--on-field)}
 .ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:24px;text-align:left}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
