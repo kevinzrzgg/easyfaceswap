@@ -194,6 +194,7 @@
 .ip-grid-wide .ip-plans { max-width: none; }
 .ip-col { min-width: 0; }
 .ip-sec { margin-top: 0; padding-block: var(--ss-section) 0; }
+.ip-grid > .ip-col > .ip-sec:first-child { padding-block-start: 0; }
 .fs-faq, .fs-closing { padding-block: var(--ss-section); }
 .fs-faq + .fs-closing, .ss-section + .fs-faq { padding-block-start: 0; }
 .ip-sec h2 { font-family: var(--font-display); font-size: 26px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
@@ -253,7 +254,7 @@
 .ip-plan p { margin: 0; font-size: 17px; line-height: 1.45; max-width: none; }
 .ip-plan a { margin-top: 6px; }
 .ip-plan-note { font-size: 14px; }
-.ip-contact { display: grid; gap: 40px; padding-top: 32px; }
+.ip-contact { display: grid; gap: 40px; padding-top: var(--ss-section); }
 @media (min-width: 960px) { .ip-contact { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; } }
 .ip-form { background: var(--surface-alt); border-radius: var(--radius); padding: 28px; display: grid; gap: 8px; align-content: start; }
 .ip-form h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 26px; }
