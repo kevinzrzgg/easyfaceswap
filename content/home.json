@@ -10,7 +10,7 @@
     {
       "id": "two-photos",
       "title": "Two photos, one face",
-      "body": "An easy face swap starts with two photos and ends with one download. The target is the picture you want to keep: the pose, the room, the clothes. The source is a clear portrait of the face that should appear there. Easy face swap AI pastes that face into the target and leaves everything else alone. Free face swap on this page means one face in one photo, with nothing to install and no account to open. A free run exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month."
+      "body": "An easy face swap starts with two photos and ends with one download. The target keeps the pose, the room and the clothes. The source is the face that should appear there. Free face swap on this page is one face in one photo, with nothing to install. A free run exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month."
     },
     {
       "id": "three-steps",
@@ -25,7 +25,7 @@
     {
       "id": "single-photo",
       "title": "A cleaner single portrait",
-      "body": "A single face swap looks cleaner when one face fills the frame, the eyes are open and the light is even. Hair over an eye, a hand on the chin, sunglasses or a shadow across the cheek is what usually leaves a seam. Match the source angle to the target, and use a sharp shot: a blurred source stays blurred. The result is a playful edit, not a retouch that passes for an untouched photo. How the result is made, and what to do when it looks wrong, is on the [about page](/about/)."
+      "body": "A single face swap looks cleaner when one face fills the frame, the eyes are open and the light is even. Hair over an eye, a hand on the chin, sunglasses or a shadow across the cheek is what usually leaves a seam. Match the source angle to the target. How the result is made, and what to do when it looks wrong, is on the [about page](/about/)."
     },
     {
       "id": "group-link",
@@ -43,16 +43,14 @@
       "body": "An easy face swap here is built for fun and small repairs, not for studio work.",
       "items": [
         { "title": "A meme", "body": "Put a friend's face on a painting, a poster or a film still and send it to the group chat." },
-        { "title": "A fixed closed eye", "body": "Someone blinked in an otherwise good shot? Take their open-eyed face from the next photo and put it on this one. A group of several people is the [group photo face swap](/multiple-face-swap/)." },
+        { "title": "A fixed closed eye", "body": "Someone blinked? Take their open-eyed face from the next photo and put it on this one." },
         { "title": "A new profile picture", "body": "Step into a character's costume or an old portrait and use the result as your avatar." }
       ]
     }
   ],
   "faq": [
-    { "question": "Is this face swap free?", "answer": "Yes. Easy face swap free on this page needs no account and no sign-up. A free run swaps one face in one photo and exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month. Plans that swap several faces in one photo are on the [pricing page](/pricing/)." },
-    { "question": "Do I need an account?", "answer": "No. Free face swap runs as soon as both photos are added. There is no sign-up step and no sign-in." },
-    { "question": "Do my photos get uploaded?", "answer": "No. Easy face swap AI reads both photos in your browser and writes the result on this device. The photos are not sent to a server, and closing the tab clears them." },
-    { "question": "What if the photo has more than one face?", "answer": "This page swaps one face. For a group photo, use the [group photo face swap](/multiple-face-swap/), which marks each face so you can pick the one to replace." },
+    { "question": "Is this face swap free?", "answer": "Yes. No account and no sign-up. Limits and what a paid run adds are on the [pricing page](/pricing/)." },
+    { "question": "What if the photo has more than one face?", "answer": "This page swaps one face. For a group photo, use the [group photo face swap](/multiple-face-swap/)." },
     { "question": "The tool found no face. What now?", "answer": "Crop closer around the head, or use a photo where the face looks at the camera, then run the swap again. JPEG, PNG and WebP work; video and GIF do not." },
     { "question": "Can I post a picture I made here?", "answer": "Yes, as long as every person in the picture agreed to the swap. Tell people it is an edit when you share it. Publishing a swap of someone who never agreed breaks the site's rules, which the [terms of use](/terms/) set out." },
     { "question": "Who runs Easyfaceswap?", "answer": "An independent site run by its owner, with no company or team behind the name. The [about page](/about/) explains how the tool works and what it leaves out." }
