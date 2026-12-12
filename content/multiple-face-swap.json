@@ -10,15 +10,15 @@
     {
       "id": "on-this-page",
       "title": "Group face swap, on this page",
-      "body": "A group face swap starts with the photo that has several people in it. Upload the group shot, mark every face the tool can see, then click the face you want to replace and add a portrait for it. Face swap group photo work stays in the browser: the group shot and the portrait are read on this device, and the download is a PNG you can compare against the original before you keep it. One portrait and one face, with no group to mark, is the [easy face swap](/) on the home page."
+      "body": "A group face swap starts with the photo that has several people in it. Upload the group shot, mark every face the tool can see, then click the face you want to replace and add a portrait for it. Face swap group photo work stays in the browser: the group shot and the portrait are read on this device, and the download is a PNG you can compare against the original before you keep it. A free run replaces one marked face, exports up to 1024 pixels on the longest side, adds no watermark, and you get 30 of those a month. One portrait and one face, with no group to mark, is the [easy face swap](/) on the home page."
     },
     {
       "id": "mark-and-pick",
       "title": "Mark the faces, then pick one",
-      "body": "Multiple face swap is two choices, not a batch. First the tool outlines every face it can find. Then you click the outline of the person who should change. Everyone you do not click stays as they were.",
+      "body": "Multiple face swap is two choices, not a batch. First the tool outlines every face it can find. Then you click the outline of the person who should change. Everyone you do not click stays as they were. A shot with three to ten faces and even lighting marks most cleanly.",
       "steps": [
-        { "title": "Upload the group photo", "body": "JPEG, PNG or WebP. A shot where each face is large enough to see is the one that marks cleanly." },
-        { "title": "Mark every face", "body": "Each face the tool can see gets an outline. A face that is too small, turned away, or hidden behind someone else may not mark." },
+        { "title": "Upload the group photo", "body": "JPEG, PNG or WebP. A shot where each face is large enough to see is the one that marks cleanly. Faces turned away or hidden behind someone are skipped, so nothing is swapped onto them by mistake." },
+        { "title": "Mark every face", "body": "Each face the tool can see gets an outline with a number. Hover or tap a marker to see which person it belongs to before you commit. A face that is too small, turned away, or hidden may not mark." },
         { "title": "Click the face to replace", "body": "One click selects that person. Click another outline if you meant someone else. The rest of the group is left alone." },
         { "title": "Add the portrait and download", "body": "The portrait is the face that should appear on the person you picked. Swap, compare with the slider, and download a PNG. Nothing is uploaded." }
       ]
@@ -26,12 +26,12 @@
     {
       "id": "which-groups",
       "title": "Which group photos mark fully",
-      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view. A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps. If a face does not mark, crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels."
+      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view. A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps. A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels. Group photos of ten or more faces finish faster on a desktop browser, because the swap happens on the device itself; a phone's browser still runs the same tool."
     },
     {
       "id": "source-portrait",
       "title": "Which portrait to use as the replacement",
-      "body": "The replacement portrait should be one face, well lit, looking toward the camera, with the face large in the frame. Match the angle to the person you picked: a front-facing portrait on a front-facing group member is the cleanest group face swap. A portrait with hair over one eye, a hand on the chin, or a hard shadow will carry that problem into the group shot. JPEG, PNG and WebP all work, and the portrait is read on this device like the group photo."
+      "body": "The replacement portrait should be one face, well lit, looking toward the camera, with the face large in the frame. Match the angle to the person you picked: a front-facing portrait on a front-facing group member is the cleanest group face swap. A portrait with hair over one eye, a hand on the chin, or a hard shadow will carry that problem into the group shot. A photo with several people makes the tool guess which face you meant, so crop it to a single head first. JPEG, PNG and WebP all work, and the portrait is read on this device like the group photo."
     },
     {
       "id": "hairline-skin-occlusion",
@@ -46,11 +46,12 @@
   ],
   "faq": [
     { "question": "How do I swap one face in a group photo?", "answer": "Upload the group photo, wait for every face to be marked, click the outline of the person you want to change, add a portrait, and download. Multiple face swap replaces only the face you clicked." },
-    { "question": "What if a face in the group is not marked?", "answer": "A face that is too small, turned away, or covered usually will not mark. Crop closer so that face is larger, or use a clearer shot of the same moment. The tool cannot invent a face it cannot see." },
+    { "question": "What if a face in the group is not marked?", "answer": "Face detection finds faces that are large enough and turned toward the camera. A profile view, a face in deep shadow or a head partly hidden behind another person may not be marked. Try a sharper or brighter copy, or crop closer so that face is larger. The tool cannot invent a face it cannot see." },
     { "question": "Does the background change?", "answer": "No. Face swap group photo work changes only the marked face you picked. The room and everyone you did not click stay as they were." },
     { "question": "Do the photos get uploaded?", "answer": "No. The group photo and the portrait are read in your browser. Closing the tab clears both, and the download is a PNG on this device." },
     { "question": "Is a group face swap allowed?", "answer": "When you have consent. Every adult whose face is in either photo should agree to the swap, and the result must not be presented as a real photograph of something that did not happen. The [terms of use](/terms/) set out the full rules." },
-    { "question": "Can I swap every face in the group at once?", "answer": "Not on the free tool. A free run replaces one marked face in one group photo. Plans that replace several faces in one run are on the [pricing page](/pricing/)." }
+    { "question": "Can I swap every face in the group at once?", "answer": "Not on the free tool. A free run replaces one marked face in one group photo, up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month. Plans that replace several marked faces in one run, each from its own portrait, are on the [pricing page](/pricing/)." },
+    { "question": "Does it work on a phone?", "answer": "The free tool runs in your phone's browser, so Android and iPhone both work with the latest Chrome or Safari. Group photos of ten or more faces finish faster on a desktop browser because the swap happens on the device itself." }
   ],
   "schema": {
     "@context": "https://schema.org",
