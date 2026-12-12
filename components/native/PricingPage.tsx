@@ -29,13 +29,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p>{rich(p.body)}</p>
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : (
+                  ) : i === 1 ? (
                     <p className="ip-soon" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer="pro_monthly" data-plan-status="coming-soon">
                       <a href="/pricing/#plans" data-shipsite-cta="" data-shipsite-offer="pro_monthly" data-shipsite-moment="page">{ui.proOffer}</a>
                       {" — "}{ui.comingSoon}
                       {" "}
                       <a href="/refund/">{ui.refundLine}</a>
                     </p>
+                  ) : (
+                    <p className="ip-soon" data-plan-status="coming-soon">{ui.comingSoon}</p>
                   )}
                 </article>
               ))}

@@ -1,6 +1,6 @@
 {
   "title": "Easyfaceswap Pricing: Free Face Swap and Paid Plans",
-  "description": "Free single face swaps with no sign-up. Pro from $1 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
+  "description": "Free single face swaps with no sign-up. Pro for several faces per run, with a first-month offer for new customers. Studio for albums at 4096 px. Cancel anytime.",
   "h1": "Easyfaceswap pricing",
   "heroText": "The face swap tool is free for one face at a time, with no sign-up. Plans are for people who swap several faces in one photo or work through an album: each paid plan raises how many faces a run replaces and how many photos it takes at once.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Start free, upgrade when you need more than one face per photo.",
+      "body": "Start free, upgrade when you need more than one face per photo. Prices are on each plan.",
       "items": [
         {
           "title": "Free",
@@ -54,9 +54,9 @@
           {
             "cells": [
               "Price",
-              "$0",
-              "$9 a month or $79 a year",
-              "$19 a month or $179 a year"
+              "On the Free card",
+              "On the Pro card",
+              "On the Studio cards"
             ],
             "status": "working"
           },
@@ -109,7 +109,7 @@
             "cells": [
               "First-month offer",
               "None",
-              "$1, once for new customers",
+              "On the Pro card, once for new customers",
               "None"
             ],
             "status": "working"
@@ -138,8 +138,8 @@
       "answer": "The swaps you have not used stay available until the paid period ends. After that the account falls back to the free tool: one face per photo, on your device."
     },
     {
-      "question": "How does the $1 first month work?",
-      "answer": "Pro costs $1 for your first month and $9 a month from the second. It applies once, to new customers only, and only on the monthly plan; the yearly plan is billed at its full price from the start."
+      "question": "How does the first month work?",
+      "answer": "The first-month offer is the price on the Pro card. It applies once, to new customers only, and only on the monthly plan."
     },
     {
       "question": "Do I get a refund?",

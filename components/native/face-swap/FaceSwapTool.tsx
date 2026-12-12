@@ -327,8 +327,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const showRings = filled && (key !== "face" || single);
     return (
       <div className="fs-slot" data-slot={slotMark[key]} data-status={s.status} data-faces={filled ? filled.faces.length : undefined} {...dragProps(key)}>
-        <input id={slotId[key]} name={slotId[key]} data-tool-input={key === "group" ? "egroup" : key === "original" ? "esrc" : "etgt"} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />
-        <Dropzone over={over === key}>
+        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotId[key]} data-tool-input={key === "group" ? "egroup" : key === "original" ? "esrc" : "etgt"} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
           {filled ? (
             <div className="fs-filled">
               <div className="fs-filled-photo">
@@ -360,8 +359,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const portraitsSlot = (
     <div className="fs-slot fs-slot-list" data-slot="eportraits" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
-      <input id="eportraits" name="eportraits" data-tool-input="eportraits" data-input="eportraits" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />
-      <Dropzone over={over === "portraits"}>
+      <Dropzone over={over === "portraits"} file={<input id="eportraits" name="eportraits" data-tool-input="eportraits" data-input="eportraits" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
         {portraits.length ? (
           <ul className="fs-portraits">
             {portraits.map((photo, order) => (
