@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { rich } from "@/lib/rich";
 import { PageLead, Sections, Faq, BackToTool, type Page } from "@/components/native/face-swap/InnerParts";
+import { OfferProof } from "@/components/native/face-swap/OfferProof";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config?.language);
@@ -28,7 +29,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p>{rich(p.body)}</p>
                   {i === 0 ? (
                     <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : null}
+                  ) : (
+                    <p className="ip-soon" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer="pro_monthly" data-plan-status="coming-soon">
+                      <a href="/pricing/#plans" data-shipsite-cta="" data-shipsite-offer="pro_monthly" data-shipsite-moment="page">{ui.proOffer}</a>
+                      {" — "}{ui.comingSoon}
+                      {" "}
+                      <a href="/refund/">{ui.refundLine}</a>
+                    </p>
+                  )}
                 </article>
               ))}
               </div>
@@ -36,6 +44,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <Sections sections={c.sections} skip={["plans"]} />
             <Faq faq={c.faq} heading={ui.faqHeading} />
             <BackToTool href="/#face-swap" label={ui.pricingStartFree} note={rich(c.sections.find((s) => s.id === "closing")?.body ?? "")} />
+            <OfferProof />
           </div>
           <ContentsAside />
         </div>

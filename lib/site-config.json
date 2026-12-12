@@ -4,6 +4,7 @@
   "brandName": "Easyfaceswap",
   "domain": "easyfaceswap.shipsite-preview.dev",
   "language": "en",
+  "conversion": { "proof": { "usage": "live", "testimonials": "off", "showcase": "off" } },
   "locales": [],
   "routes": [
     {

@@ -9,6 +9,7 @@ import {
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
 import { track } from "@/lib/shipsite-events";
+import { OfferProof } from "@/components/native/face-swap/OfferProof";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
@@ -43,6 +44,22 @@ function resultReason(code: string): string {
  * Whether this face-swap run produced a result. task_complete only says the run ended; this says if a picture came back.
  * A run that did not carries a short reason (noface, cancelled, generic).
  */
+/**
+ * Whether this face-swap run produced a result. task_complete only says the run ended; this says if a picture came back.
+ * A run that did not carries a short reason (noface, cancelled, generic).
+ */
+/**
+ * "Used the tool": the visitor started the core action. The kit already sends task_start
+ * from the tool frame; this is the conversion step the funnel counts under its own name.
+ */
+function recordUsedTool() {
+  track("tool_used", { step: "used the tool" });
+  try {
+    const state = (window as Window & { __shipsiteFunnel?: { events: { name: string; props: Record<string, string>; at: string }[] } }).__shipsiteFunnel;
+    state?.events.push({ name: "tool_used", props: { step: "used the tool" }, at: new Date().toISOString() });
+  } catch { /* the posted event is the record; the window list is only for this page load */ }
+}
+
 function recordSwapResult(produced: boolean, reason?: string) {
   const id = (() => { try { return sessionStorage.getItem(RUN) || ""; } catch { return ""; } })() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   try { sessionStorage.setItem(RUN, id); } catch { /* storage off: the run id is only on this event */ }
@@ -101,7 +118,6 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const cancelled = useRef(false);
   const chooseButtons = useRef<Record<string, HTMLButtonElement | null>>({});
   const resultRef = useRef<HTMLElement | null>(null);
-
   useEffect(() => { setUsed(readCount()); }, []);
   useEffect(() => {
     if (phase !== "done" || !resultRef.current) return;
@@ -241,6 +257,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     cancelled.current = false;
     try { sessionStorage.removeItem(RUN); } catch { /* a new run id is issued with the result */ }
     setPhase("working"); setError(null); setProgress(8); setStage(1);
+    recordUsedTool();
     try {
       await new Promise((resolve) => setTimeout(resolve, 120));
       if (cancelled.current) { setPhase("idle"); recordSwapResult(false, "cancelled"); return; }
@@ -398,8 +415,20 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
             : original.photo && original.photo.faces.length > 1 ? fill(ui.manyFaces, { n: original.photo.faces.length }) : ""}
         </p>
       </div>
-      {many ? <p className="fs-note fs-pro"><strong>{ui.proManyTitle}</strong> {ui.proMany} <Link href="/pricing/">{ui.proLine}</Link></p> : null}
-      {limit ? <p className="fs-note fs-pro"><strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine} <Link href="/pricing/">{ui.proLine}</Link></p> : null}
+      {many ? (
+        <p className="fs-note fs-pro" data-shipsite-paywall="" data-shipsite-moment="limit" data-shipsite-offer="pro_monthly">
+          <strong>{ui.proManyTitle}</strong> {ui.proMany}{" "}
+          <Link href="/pricing/" data-shipsite-cta="" data-shipsite-offer="pro_monthly">{ui.proOffer}</Link>
+          {" "}<Link href="/refund/">{ui.refundLine}</Link>
+        </p>
+      ) : null}
+      {limit ? (
+        <p className="fs-note fs-pro" data-shipsite-paywall="" data-shipsite-moment="limit" data-shipsite-offer="pro_monthly">
+          <strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine}{" "}
+          <Link href="/pricing/" data-shipsite-cta="" data-shipsite-offer="pro_monthly">{ui.proOffer}</Link>
+          {" "}<Link href="/refund/">{ui.refundLine}</Link>
+        </p>
+      ) : null}
       {busy ? (
         <div className="fs-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={stageNames[stage - 1]}>
           <div className="fs-progress-bar"><span style={{ width: `${progress}%` }} /></div>
@@ -415,6 +444,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
       ) : null}
       <p className="fs-free">{ui.freeLine}</p>
+      <OfferProof />
       <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
     </div>
   );
@@ -447,7 +477,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
     <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
-      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={phase as "idle"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={(phase === "done" ? "done" : phase) as "idle" | "working" | "success" | "error"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );
 }
