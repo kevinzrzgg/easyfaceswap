@@ -338,14 +338,15 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
               <div className="fs-filled-meta">
                 <p className="fs-name">{filled.name}</p>
                 <p className="fs-meta">{mb(filled.bytes)} · {fill(ui.slotFaceCount, { n: filled.faces.length })}</p>
-                <button type="button" className="fs-btn" ref={(el) => pick(el, key)} onClick={() => document.getElementById(slotId[key])?.click()}>{ui.slotChange}</button>
+
               </div>
             </div>
           ) : (
             <>
-              <p className="fs-slot-title">{slotTitle[key]}</p>
-              <p className="fs-slot-note" role="status">{s.status === "model" ? s.note : s.status === "reading" ? ui.slotReading : ui.slotHint}</p>
-              <button type="button" className="fs-btn" ref={(el) => pick(el, key)} data-nudge={nudge === key ? "" : undefined} onClick={() => document.getElementById(slotId[key])?.click()}>{ui.slotChoose}</button>
+              <label className="fs-drop-label" htmlFor={slotId[key]} data-nudge={nudge === key ? "" : undefined}>
+                <span className="fs-slot-title">{slotTitle[key]}</span>
+                <span className="fs-slot-note" role="status">{s.status === "model" ? s.note : s.status === "reading" ? ui.slotReading : ui.slotHint}</span>
+              </label>
             </>
           )}
         </Dropzone>
@@ -384,12 +385,14 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ul>
         ) : (
           <>
-            <p className="fs-slot-title">{ui.slotPortraitsTitle}</p>
-            <p className="fs-slot-note" role="status">{portraitBusy ? ui.slotReading : ui.slotHint}</p>
+            <label className="fs-drop-label" htmlFor="eportraits" data-nudge={nudge === "portraits" ? "" : undefined}>
+              <span className="fs-slot-title">{ui.slotPortraitsTitle}</span>
+              <span className="fs-slot-note" role="status">{portraitBusy ? ui.slotReading : ui.slotHint}</span>
+            </label>
           </>
         )}
       </Dropzone>
-      <button type="button" className="fs-btn" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("eportraits")?.click()}>{ui.slotAddFace}</button>
+      {portraits.length ? <button type="button" className="fs-link" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("eportraits")?.click()}>{ui.slotAddFace}</button> : null}
       {portraitNote ? <p className="fs-err" role="status">{portraitNote}</p> : null}
     </div>
   );
