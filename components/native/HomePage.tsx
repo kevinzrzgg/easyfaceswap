@@ -1,5 +1,4 @@
-import { rich } from '@/lib/rich';
-import { Container, HeroTool } from "@/components/Layout";
+import { HeroTool } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import FaceSwapTool from "@/components/native/face-swap/FaceSwapTool";
 import { CopySection, Faq, ToolClosing } from "@/components/native/face-swap/PageParts";
@@ -19,14 +18,9 @@ export default function HomePage({ content }: HomePageProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id={TOOL} title={content.h1} lead="Swap a face between two photos right here. No sign-up, and your pictures never leave your device.">
+        <HeroTool id={TOOL} title={content.h1} intro={content.heroText}>
           <FaceSwapTool ui={pick(ui, "")} mode="single" id={TOOL} />
         </HeroTool>
-        <section className="fs-intro">
-          <div className="ss-container">
-            <p>{rich(content.heroText)}</p>
-          </div>
-        </section>
         {content.sections.filter((section) => section.id !== "closing").map((section) => (
           <CopySection key={section.id} section={section} tool={TOOL} />
         ))}

@@ -64,7 +64,7 @@ export function ToolClosing({ id, title, text, tool, label }: { id: string; titl
     <section className="fs-closing" id={id}>
       <div className="ss-container">
         <h2>{title}</h2>
-        <p>{text}</p>
+        <p>{typeof text === "string" ? rich(text) : text}</p>
         <a className="ss-primary" href={`#${tool}`}>{label}</a>
       </div>
     </section>
