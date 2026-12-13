@@ -9,8 +9,18 @@ export type ContentProps = { content: PageContent; ui: Record<string, string> };
 
 /** One section of approved copy: its lead, then its steps, items, table and picture. */
 export function CopySection({ section, tool }: { section: PageSection; tool: string }) {
+  const aside = section.aside?.rows?.length ? (
+    <div className="fs-facts">
+      {section.aside.title ? <h3>{section.aside.title}</h3> : null}
+      <dl>
+        {section.aside.rows.map((row) => (
+          <div key={row.term}><dt>{row.term}</dt><dd>{rich(row.text)}</dd></div>
+        ))}
+      </dl>
+    </div>
+  ) : null;
   return (
-    <Section id={section.id} title={section.title} lead={rich(section.body)} className="fs-copy">
+    <Section id={section.id} title={section.title} lead={rich(section.body)} className="fs-copy" aside={aside}>
       {section.steps?.length ? (
         <ol className="fs-steps-copy">
           {section.steps.map((step, index) => (

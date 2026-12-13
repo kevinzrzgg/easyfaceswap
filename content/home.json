@@ -27,6 +27,15 @@
       "id": "three-steps",
       "title": "Target, source, then download",
       "body": "The free face swap on this page is three moves. You stay on the same screen the whole time, and the result is ready moments after you start.",
+      "aside": {
+        "title": "The free run, in numbers",
+        "rows": [
+          { "term": "Photos per run", "text": "One target, one source face" },
+          { "term": "Export", "text": "PNG, up to 1024 pixels on the longest side" },
+          { "term": "Runs a month", "text": "30 free, with no watermark" },
+          { "term": "Upload", "text": "None — the swap runs on this device" }
+        ]
+      },
       "steps": [
         {
           "title": "Add the target photo",
@@ -60,7 +69,16 @@
     {
       "id": "on-your-device",
       "title": "Nothing leaves your device",
-      "body": "The swap is worked out in your browser: the face model is [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), run locally in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), so the photos never leave the device. What little the site does keep is in the [privacy policy](/privacy/)."
+      "body": "The swap is worked out in your browser: the face model is [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), run locally in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), so the photos never leave the device. What little the site does keep is in the [privacy policy](/privacy/).",
+      "aside": {
+        "title": "Where each photo goes",
+        "rows": [
+          { "term": "Target and source", "text": "Read in this browser, in WebAssembly" },
+          { "term": "Uploaded", "text": "Nothing — the face model runs locally" },
+          { "term": "The result", "text": "Saved by you, on this device" },
+          { "term": "What the site keeps", "text": "Only what the privacy policy lists" }
+        ]
+      }
     },
     {
       "id": "what-you-can-make",

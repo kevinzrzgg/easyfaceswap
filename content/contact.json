@@ -12,19 +12,36 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Attach the original photo and the face photo you used, and describe what you expected instead: a seam at the jaw, the wrong tone, or a face that was skipped. Say whether it was one face or a group photo."
+          "body": "Attach the photos and say what you expected instead.",
+          "include": [
+            "The original photo and the face photo you used",
+            "What you expected: a seam at the jaw, the wrong tone, or a face that was skipped",
+            "Whether it was one face or a group photo"
+          ]
         },
         {
           "title": "A feature you need",
-          "body": "Describe the job, not the button: for example, swapping three faces in a wedding photo or exporting a poster-size image. Say how often you would use it."
+          "body": "Describe the job, not the button.",
+          "include": [
+            "For example, swapping three faces in a wedding photo or exporting a poster-size image",
+            "How often you would use it"
+          ]
         },
         {
           "title": "A plan or billing question",
-          "body": "Name the plan on your receipt and the date of the charge. For a refund request, add the reason in one line."
+          "body": "Tell us which charge it was.",
+          "include": [
+            "The plan named on your receipt and the date of the charge",
+            "For a refund request, the reason in one line"
+          ]
         },
         {
           "title": "A privacy request",
-          "body": "Ask for your account or your photos to be deleted, or for a copy of what is stored. Write from the address you signed in with so the request can be matched."
+          "body": "Say what you want done.",
+          "include": [
+            "Your account or your photos deleted, or a copy of what is stored",
+            "The address you signed in with, so the request can be matched"
+          ]
         }
       ]
     },
