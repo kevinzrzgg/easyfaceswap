@@ -283,9 +283,11 @@
 .fs-tool-root { display: contents; }
 
 /* The copy page's step list (ol.fs-steps-copy, CopySection): no list markers (the step title carries
-   its number), and room between steps so each reads as its own point (post-launch finding). */
+   its number), and room between steps so each reads as its own point (post-launch finding):
+   0.4em between the steps, and between each step's title and its body (both from the spacing scale). */
 ol.fs-steps-copy { list-style: none; margin: 0; padding: 0; }
 ol.fs-steps-copy li + li { margin-block-start: 0.6em; }
+ol.fs-steps-copy .fs-step-title { margin-block-end: 0.4em; }
 
 /* Copy pages (CopySection, class fs-copy): keep the reading measure inside the kit's
    45-75ch floor -- the kit's own variables -- and take the three-item card grid to two
