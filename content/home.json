@@ -14,7 +14,14 @@
     {
       "id": "two-photos",
       "title": "Two photos, one face",
-      "body": "An easy face swap starts with two photos and ends with one download. The target keeps the pose, the room and the clothes. The source is the face that should appear there. Free face swap on this page is one face in one photo, with nothing to install. A free run exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month."
+      "body": "An easy face swap starts with two photos and ends with one download. The target keeps the pose, the room and the clothes. The source is the face that should appear there. Free face swap on this page is one face in one photo, with nothing to install. A free run exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month.",
+      "table": {
+        "columns": ["Photo", "What it gives the result", "What makes a good one"],
+        "rows": [
+          { "cells": ["Target photo", "The pose, the room and the clothes", "Front-facing, one clear face; JPEG, PNG or WebP, straight from the camera roll"] },
+          { "cells": ["Source face", "The face that appears on the target", "Well lit, looking at the camera, with the face large in the frame"] }
+        ]
+      }
     },
     {
       "id": "three-steps",
@@ -43,12 +50,17 @@
     {
       "id": "group-link",
       "title": "A group photo is a different job",
-      "body": "A photo with more than one face belongs on the [multiple face swap](/multiple-face-swap/). That page marks each face so you can pick the one to replace. This page swaps one face in one photo."
+      "body": "A photo with more than one face belongs on the [multiple face swap](/multiple-face-swap/). That page marks each face so you can pick the one to replace. This page swaps one face in one photo.",
+      "image": {
+        "src": "/images/sample-people.jpg",
+        "alt": "Four friends standing close together in daylight, all looking at the camera",
+        "caption": "Faces turned to the camera in even light give the cleanest swap."
+      }
     },
     {
       "id": "on-your-device",
       "title": "Nothing leaves your device",
-      "body": "The swap is worked out in your browser, which is safer because the photos never leave the device. What little the site does keep is in the [privacy policy](/privacy/)."
+      "body": "The swap is worked out in your browser: the face model is [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), run locally in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), so the photos never leave the device. What little the site does keep is in the [privacy policy](/privacy/)."
     },
     {
       "id": "what-you-can-make",

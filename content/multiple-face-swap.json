@@ -26,12 +26,26 @@
     {
       "id": "which-groups",
       "title": "Which group photos mark fully",
-      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view. A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps. A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels."
+      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view.",
+      "items": [
+        { "title": "The usual misses", "body": "A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps." },
+        { "title": "Face size", "body": "A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels." }
+      ]
     },
     {
       "id": "source-portrait",
       "title": "Which portrait to use as the replacement",
-      "body": "The replacement portrait should be one face, well lit, looking toward the camera, with the face large in the frame. Match the angle to the person you picked: a front-facing portrait on a front-facing group member is the cleanest group face swap. A portrait with hair over one eye, a hand on the chin, or a hard shadow will carry that problem into the group shot. A photo with several people makes the tool guess which face you meant, so crop it to a single head first. JPEG, PNG and WebP all work, and the portrait is read on this device like the group photo."
+      "body": "The replacement portrait should be one face, well lit, looking toward the camera, with the face large in the frame. Match the angle to the person you picked: a front-facing portrait on a front-facing group member is the cleanest group face swap.",
+      "image": {
+        "src": "/images/well-lit-portrait.jpg",
+        "alt": "One person looking straight at the camera in soft daylight",
+        "caption": "One face, eyes open, good light: the portrait to use as the replacement."
+      },
+      "items": [
+        { "title": "What carries over", "body": "A portrait with hair over one eye, a hand on the chin, or a hard shadow will carry that problem into the group shot." },
+        { "title": "Crop to one head", "body": "A photo with several people makes the tool guess which face you meant, so crop it to a single head first." },
+        { "title": "Formats and privacy", "body": "JPEG, PNG and WebP all work, and the portrait is read on this device like the group photo." }
+      ]
     },
     {
       "id": "hairline-skin-occlusion",
