@@ -4,7 +4,11 @@
   "h1": "Easy face swap",
   "heroText": "Easy face swap free, in your browser. Add the target photo, add the face you want on it, and download the result. Face swap AI runs on this device, so the photos never leave it.",
   "ctas": [
-    { "label": "Swap a face now", "href": "/#face-swap", "primary": true }
+    {
+      "label": "Swap a face now",
+      "href": "/#face-swap",
+      "primary": true
+    }
   ],
   "sections": [
     {
@@ -17,9 +21,18 @@
       "title": "Target, source, then download",
       "body": "The free face swap on this page is three moves. You stay on the same screen the whole time, and the result is ready moments after you start.",
       "steps": [
-        { "title": "Add the target photo", "body": "This is the picture that stays. A front-facing shot with one clear face works best. JPEG, PNG or WebP. Photos can come straight from a phone's camera roll." },
-        { "title": "Add the source face", "body": "A well-lit portrait, looking at the camera, with the face large in the frame. Easy face swap AI reads this face and places it on the target." },
-        { "title": "Compare and download", "body": "Swap faces, then use the slider to check the result against the original. Download saves a PNG on this device. Nothing is uploaded." }
+        {
+          "title": "Add the target photo",
+          "body": "This is the picture that stays. A front-facing shot with one clear face works best. JPEG, PNG or WebP. Photos can come straight from a phone's camera roll."
+        },
+        {
+          "title": "Add the source face",
+          "body": "A well-lit portrait, looking at the camera, with the face large in the frame. Easy face swap AI reads this face and places it on the target."
+        },
+        {
+          "title": "Compare and download",
+          "body": "Swap faces, then use the slider to check the result against the original. Download saves a PNG on this device. Nothing is uploaded."
+        }
       ]
     },
     {
@@ -30,7 +43,7 @@
     {
       "id": "group-link",
       "title": "A group photo is a different job",
-      "body": "A photo with more than one face belongs on the [group photo face swap](/multiple-face-swap/). That page marks each face so you can pick the one to replace. This page swaps one face in one photo."
+      "body": "A photo with more than one face belongs on the [multiple face swap](/multiple-face-swap/). That page marks each face so you can pick the one to replace. This page swaps one face in one photo."
     },
     {
       "id": "on-your-device",
@@ -42,18 +55,42 @@
       "title": "What people make with it",
       "body": "An easy face swap here is built for fun and small repairs, not for studio work.",
       "items": [
-        { "title": "A meme", "body": "Put a friend's face on a painting, a poster or a film still and send it to the group chat." },
-        { "title": "A fixed closed eye", "body": "Someone blinked? Take their open-eyed face from the next photo and put it on this one." },
-        { "title": "A new profile picture", "body": "Step into a character's costume or an old portrait and use the result as your avatar." }
+        {
+          "title": "A meme",
+          "body": "Put a friend's face on a painting, a poster or a film still and send it to the group chat."
+        },
+        {
+          "title": "A fixed closed eye",
+          "body": "Someone blinked? Take their open-eyed face from the next photo and put it on this one."
+        },
+        {
+          "title": "A new profile picture",
+          "body": "Step into a character's costume or an old portrait and use the result as your avatar."
+        }
       ]
     }
   ],
   "faq": [
-    { "question": "Is this face swap free?", "answer": "Yes. No account and no sign-up. Limits and what a paid run adds are on the [pricing page](/pricing/)." },
-    { "question": "What if the photo has more than one face?", "answer": "This page swaps one face. For a group photo, use the [group photo face swap](/multiple-face-swap/)." },
-    { "question": "The tool found no face. What now?", "answer": "Crop closer around the head, or use a photo where the face looks at the camera, then run the swap again. JPEG, PNG and WebP work; video and GIF do not." },
-    { "question": "Can I post a picture I made here?", "answer": "Yes, as long as every person in the picture agreed to the swap. Tell people it is an edit when you share it. Publishing a swap of someone who never agreed breaks the site's rules, which the [terms of use](/terms/) set out." },
-    { "question": "Who runs Easyfaceswap?", "answer": "An independent site run by its owner, with no company or team behind the name. The [about page](/about/) explains how the tool works and what it leaves out." }
+    {
+      "question": "Is this face swap free?",
+      "answer": "Yes. No account and no sign-up. Limits and what a paid run adds are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "What if the photo has more than one face?",
+      "answer": "This page swaps one face. For a group photo, use the [group photo face swap](/multiple-face-swap/)."
+    },
+    {
+      "question": "The tool found no face. What now?",
+      "answer": "Crop closer around the head, or use a photo where the face looks at the camera, then run the swap again. JPEG, PNG and WebP work; video and GIF do not."
+    },
+    {
+      "question": "Can I post a picture I made here?",
+      "answer": "Yes, as long as every person in the picture agreed to the swap. Tell people it is an edit when you share it. Publishing a swap of someone who never agreed breaks the site's rules, which the [terms of use](/terms/) set out."
+    },
+    {
+      "question": "Who runs Easyfaceswap?",
+      "answer": "An independent site run by its owner, with no company or team behind the name. The [about page](/about/) explains how the tool works and what it leaves out."
+    }
   ],
   "schema": {
     "@context": "https://schema.org",
@@ -61,7 +98,14 @@
     "name": "Easyfaceswap",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web browser",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "Easyfaceswap" }
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    }
   }
 }
