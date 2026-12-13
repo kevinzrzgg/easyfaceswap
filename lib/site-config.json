@@ -1360,6 +1360,7 @@
   ],
   "footerNote": "Easyfaceswap is an independent site run by its owner and is not affiliated with any other face swap tool. Swap only photos of people who agree. Questions: support@easyfaceswap.com",
   "toolPromises": [],
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1367,7 +1368,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-N7KCNLQKV8"
   }

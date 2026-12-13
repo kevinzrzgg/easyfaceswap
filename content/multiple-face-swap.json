@@ -10,7 +10,7 @@
     {
       "id": "on-this-page",
       "title": "Group face swap, on this page",
-      "body": "A group face swap starts with the photo that has several people in it. Upload the group shot, mark every face the tool can see, then click the face you want to replace and add a portrait for it. Face swap group photo work stays in the browser: the group shot and the portrait are read on this device, and the download is a PNG you can compare against the original before you keep it. A free run replaces one marked face, exports up to 1024 pixels on the longest side, adds no watermark, and you get 30 of those a month. One portrait and one face, with no group to mark, is the [easy face swap](/) on the home page."
+      "body": "A group face swap starts with the photo that has several people in it. Upload the group shot, mark every face the tool can see, then click the face you want to replace and add a portrait for it. Face swap group photo work stays in the browser: the group shot and the portrait are read on this device, and the download is a PNG you can compare against the original before you keep it. One portrait and one face, with no group to mark, is the [easy face swap](/) on the home page."
     },
     {
       "id": "mark-and-pick",
@@ -26,7 +26,7 @@
     {
       "id": "which-groups",
       "title": "Which group photos mark fully",
-      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view. A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps. A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels. Group photos of ten or more faces finish faster on a desktop browser, because the swap happens on the device itself; a phone's browser still runs the same tool."
+      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view. A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps. A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels."
     },
     {
       "id": "source-portrait",
