@@ -6,7 +6,7 @@ export type Sec = {
   id: string;
   title?: string;
   body: string;
-  items?: { title?: string; body: string }[];
+  items?: { title?: string; body: string; include?: string[] }[];
   steps?: { title?: string; body: string }[];
   table?: { columns?: string[]; rows?: { cells: string[]; status?: string }[] };
 };
@@ -47,7 +47,14 @@ export function Sections({ sections, skip = [] as string[] }: { sections: Sec[];
               {s.items.map((it, i) => (
                 <li key={i}>
                   {it.title && <h3>{it.title}</h3>}
-                  <p>{rich(it.body)}</p>
+                  {it.body && <p>{rich(it.body)}</p>}
+                  {it.include?.length ? (
+                    <ul className="ip-include">
+                      {it.include.map((line, j) => (
+                        <li key={j}>{rich(line)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ul>

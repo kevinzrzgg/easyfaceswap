@@ -15,13 +15,16 @@
     {
       "id": "mark-and-pick",
       "title": "Mark the faces, then pick one",
-      "body": "Multiple face swap is two choices, not a batch. First the tool outlines every face it can find. Then you click the outline of the person who should change. Everyone you do not click stays as they were. A shot with three to ten faces and even lighting marks most cleanly.",
-      "steps": [
-        { "title": "Upload the group photo", "body": "The group photo is the target. A shot where each face is large enough to see marks cleanly; faces turned away or hidden behind someone are skipped, so nothing is swapped onto them by mistake." },
-        { "title": "Mark every face", "body": "Each face the tool can see gets an outline with a number. Hover or tap a marker to see which person it belongs to before you commit. A face that is too small, turned away, or hidden may not mark." },
-        { "title": "Click the face to replace", "body": "One click selects that person. Click another outline if you meant someone else. The rest of the group is left alone." },
-        { "title": "Add the portrait and download", "body": "The portrait is the face that should appear on the person you picked. Swap, compare with the slider, and download a PNG." }
-      ]
+      "body": "Multiple face swap is two choices, not a batch. First the tool outlines every face it can find — it uses [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), the same on-device face model as the easy face swap. Then you click the outline of the person who should change. Everyone you do not click stays as they were. A shot with three to ten faces and even lighting marks most cleanly.",
+      "table": {
+        "columns": ["Step", "What you do", "What the tool does"],
+        "rows": [
+          { "cells": ["Upload the group photo", "The group photo is the target; pick a shot where each face is large enough to see", "Faces turned away or hidden behind someone are skipped, so nothing is swapped onto them by mistake"] },
+          { "cells": ["Mark every face", "Check each outline; hover or tap a marker to see which person it belongs to before you commit", "Each visible face gets a numbered outline; one that is too small, turned away, or hidden may not mark"] },
+          { "cells": ["Click the face to replace", "One click selects that person; click another outline if you meant someone else", "The rest of the group is left alone"] },
+          { "cells": ["Add the portrait and download", "Add the portrait — the face that should appear on the person you picked", "Swap, compare with the slider, and download a PNG"] }
+        ]
+      }
     },
     {
       "id": "which-groups",
@@ -50,12 +53,17 @@
     {
       "id": "hairline-skin-occlusion",
       "title": "Hairline, skin tone and occlusion",
-      "body": "A group face swap holds up when the hairline, the skin tone and anything covering the face are close between the two photos. A fringe that crosses the eyebrow, a hat brim, or a hand near the cheek is occlusion: the tool can only replace the face it can see, so the covering stays and can leave a seam. Skin tone that is much warmer or cooler than the group shot is the other common tell. Pick a portrait taken in similar light, and check the hairline in the comparison slider before you download."
+      "body": "A group face swap holds up when the hairline, the skin tone and anything covering the face are close between the two photos.",
+      "items": [
+        { "title": "Occlusion", "body": "A fringe that crosses the eyebrow, a hat brim, or a hand near the cheek is occlusion: the tool can only replace the face it can see, so the covering stays and can leave a seam." },
+        { "title": "Skin tone", "body": "Skin tone that is much warmer or cooler than the group shot is the other common tell. Pick a portrait taken in similar light." },
+        { "title": "Before you download", "body": "Check the hairline in the comparison slider before you download." }
+      ]
     },
     {
       "id": "background",
       "title": "The background stays still",
-      "body": "Only the face you picked changes. The room, the chairs, the other people and anything behind the group stay where they were. A multiple face swap that moves the background, or that changes a person you did not click, is a failed one: undo it and pick the outline again. Compare the result with the slider before you download so you can see that the rest of the photo did not move. The group photo and the portrait are read in this browser and never uploaded; closing the tab clears both."
+      "body": "Only the face you picked changes. The room, the chairs, the other people and anything behind the group stay where they were. A multiple face swap that moves the background, or that changes a person you did not click, is a failed one: undo it and pick the outline again. Compare the result with the slider before you download so you can see that the rest of the photo did not move. The group photo and the portrait are read in this browser, in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), and never uploaded; closing the tab clears both."
     }
   ],
   "faq": [

@@ -237,6 +237,7 @@
 .ip-table thead th, .fs-table thead th { font-family: var(--font-display); font-size: 17px; background: var(--brand); color: #fff; }
 @media (max-width: 640px) {
   .ip-table, .fs-table { display: block; }
+  .ip-table caption, .fs-table caption { display: block; width: 100%; }
   .ip-table thead, .fs-table thead { display: none; }
   .ip-table tbody, .fs-table tbody, .ip-table tr, .fs-table tr { display: block; }
   .ip-table tr, .fs-table tr { border-bottom: 1px solid var(--line, var(--surface-alt)); }
@@ -294,3 +295,14 @@ ol.fs-steps-copy .fs-step-title { margin-block-end: 0.4em; }
    columns so a card's lines stay past 45 characters instead of ~30. */
 .ss-section.fs-copy { --ss-measure: 62ch; --ss-lead: 760px; }
 .ss-cards.fs-cards[data-columns="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Post-launch finding: one measure across the page. The hero intro paragraph (the kit's
+   80ch ≈ 864px) and the uncapped FAQ and closing blocks join the copy column's 760px, so
+   heading and body right edges align from block to block instead of jumping. */
+.ss-hero-intro > * { max-inline-size: min(760px, 100%); }
+.fs-faq h2, .fs-faq details, .fs-closing h2, .fs-closing p { max-inline-size: 760px; }
+
+/* Post-launch finding: four 34-word items under a bold phrase read as a wall. Each item
+   keeps its title and opens with one short line, then the details as a small list. */
+.ip-include { margin: 8px 0 0; padding: 0 0 0 20px; display: grid; gap: 4px; }
+.ip-include li { font-size: 15px; line-height: 1.5; text-wrap: pretty; }
