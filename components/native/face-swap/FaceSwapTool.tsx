@@ -9,7 +9,6 @@ import {
   type DetectedFace, type LandmarkedImage, type SwapItem,
 } from "@/lib/face-swap/engine";
 import { track } from "@/lib/shipsite-events";
-import { OfferProof } from "@/components/native/face-swap/OfferProof";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
@@ -108,7 +107,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const [phase, setPhase] = useState<Phase>("idle");
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<{ where: string; code: string } | null>(null);
+  const [error, setError] = useState<{ where: string; code: string; text?: string } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [pos, setPos] = useState(50);
   const [used, setUsed] = useState(0);
@@ -145,27 +144,34 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
   const noFaceText = (key: Key) => (key === "face" ? ui.errNoFaceFace : key === "group" ? ui.errNoFaceGroup : ui.errNoFaceOriginal);
 
-  const take = async (key: Key, file: File) => {
+  const take = async (key: Key, file: File): Promise<Slot> => {
     const set = key === "original" ? setOriginal : key === "face" ? setFacePhoto : setGroup;
     setPhase("idle"); setError(null); setNudge(null);
     set({ status: "reading" });
     try {
       const photo = await loadPhoto(file, (text) => set((s) => ({ ...s, status: "model", note: text })), ui);
-      set(photo.faces.length ? { status: "ok", photo } : { status: "noface", photo });
+      const next: Slot = photo.faces.length ? { status: "ok", photo } : { status: "noface", photo };
+      set(next);
       if (photo.faces.length) {
         if (key === "original") setReplace(photo.faces[0].index);
         if (key === "face") setUse(photo.faces[0].index);
         if (key === "group") { setPicks([photo.faces[0].index]); setMany(false); }
+      } else {
+        // A readable photo with no face cannot run, so it is an error state at once: the visitor sees why without
+        // pressing anything (the group upload on /multiple-face-swap/ errors on its own).
+        setPhase("error"); setError({ where: key, code: "noface" });
       }
+      return next;
     } catch (e) {
       const failed = failure(e);
       set(failed);
       // A photo the tool cannot use is an error state, shown where the visitor is looking.
-      setPhase("error"); setError({ where: key, code: failed.status === "noface" ? "noface" : "bad" });
+      setPhase("error"); setError({ where: key, code: failed.status === "noface" ? "noface" : "bad", text: failed.note ?? undefined });
+      return failed;
     }
   };
 
-  const addPortraits = async (files: File[]) => {
+  const addPortraits = async (files: File[]): Promise<Photo[]> => {
     setPhase("idle"); setError(null); setNudge(null); setPortraitBusy(true);
     const next: Photo[] = [];
     const notes: string[] = [];
@@ -181,6 +187,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     setPortraitBusy(false);
     setPortraitNote(notes.length ? notes.join(" ") : null);
     if (next.length) setPortraits((list) => [...list, ...next].slice(0, 5));
+    return next;
   };
 
   const onInput = (key: Key | "portraits") => (event: ChangeEvent<HTMLInputElement>) => {
@@ -209,19 +216,27 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     setPicks(next); setMany(next.length > 1);
   };
 
+  // Try a sample: load the site's own two photos into the slots, then run the swap on them at once. The run uses the
+  // returned slots (not the just-set state) so nothing depends on render timing, and it is marked fromSample so a
+  // sample never counts as a visitor's job.
   const loadSample = async () => {
     setError(null); if (phase === "error") setPhase("idle");
     try {
       const [groupFile, portraitFile] = await Promise.all(SAMPLES.map(sampleFile));
-      if (single) { await Promise.all([take("original", groupFile), take("face", portraitFile)]); }
-      else { await Promise.all([take("group", groupFile), addPortraits([portraitFile])]); }
+      if (single) {
+        const [src, face] = await Promise.all([take("original", groupFile), take("face", portraitFile)]);
+        await runSwap({ single: true, original: src, face, group: { status: "empty" }, portraits: [], picks: [], replace: src.photo?.faces[0]?.index ?? 0, use: face.photo?.faces[0]?.index ?? 0, fromSample: true });
+      } else {
+        const [g, added] = await Promise.all([take("group", groupFile), addPortraits([portraitFile])]);
+        await runSwap({ single: false, original: { status: "empty" }, face: { status: "empty" }, group: g, portraits: added, picks: g.photo?.faces.length ? [g.photo.faces[0].index] : [], replace: 0, use: 0, fromSample: true });
+      }
     } catch { setError({ where: "run", code: "generic" }); }
   };
 
   const filled = (slot: Slot) => slot.status === "ok" || slot.status === "noface" || slot.status === "model";
   const label = busy ? ui.btnCancel
     : !ready ? (single
-      ? !filled(original) ? ui.btnAddOriginal : ui.btnAddFace
+      ? !filled(original) && !filled(facePhoto) ? ui.btnAddBoth : !filled(original) ? ui.btnAddOriginal : ui.btnAddFace
       : !filled(group) ? ui.btnAddGroup : picks.length === 0 ? ui.btnPickFace : ui.btnAddPortrait)
     : limit ? ui.btnLimit
     : blocked ? ui.btnOneAtATime
@@ -240,36 +255,42 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     window.setTimeout(() => setNudge(null), 1200);
   };
 
-  const run = async () => {
-    const target = mainPhoto?.lm;
-    const missingFace = single
-      ? original.status === "noface" || facePhoto.status === "noface" || original.status === "model" || facePhoto.status === "model" || !original.photo?.faces.length || !facePhoto.photo?.faces.length
-      : group.status === "noface" || group.status === "model" || !group.photo?.faces.length || portraits.some((photo) => !photo.faces.length);
-    const items: SwapItem[] = single
-      ? original.photo && facePhoto.photo ? [{ source: facePhoto.photo.lm, sourceFace: use, targetFace: replace }] : []
-      : picks.map((targetFace, i) => portraits[i] ? { source: portraits[i].lm, sourceFace: portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
+  type SwapContext = { single: boolean; original: Slot; face: Slot; group: Slot; portraits: Photo[]; picks: number[]; replace: number; use: number; fromSample?: boolean };
+
+  // One run, from any context: the live state (a visitor pressing Swap) or the sample's own slots (Try a sample,
+  // which loads its two photos and runs them in place). A sample run is not a visitor's job: it records no funnel
+  // event and never moves the free counter.
+  const runSwap = async (ctx: SwapContext) => {
+    const target = (ctx.single ? ctx.original.photo : ctx.group.photo)?.lm;
+    const missingFace = ctx.single
+      ? ctx.original.status === "noface" || ctx.face.status === "noface" || ctx.original.status === "model" || ctx.face.status === "model" || !ctx.original.photo?.faces.length || !ctx.face.photo?.faces.length
+      : ctx.group.status === "noface" || ctx.group.status === "model" || !ctx.group.photo?.faces.length || ctx.portraits.some((photo) => !photo.faces.length);
+    const items: SwapItem[] = ctx.single
+      ? ctx.original.photo && ctx.face.photo ? [{ source: ctx.face.photo.lm, sourceFace: ctx.use, targetFace: ctx.replace }] : []
+      : ctx.picks.map((targetFace, i) => ctx.portraits[i] ? { source: ctx.portraits[i].lm, sourceFace: ctx.portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
     if (!target || !items.length || missingFace) {
       setPhase("error");
       setError({ where: "run", code: "noface" });
-      recordSwapResult(false, "noface");
+      if (!ctx.fromSample) recordSwapResult(false, "noface");
       return;
     }
     cancelled.current = false;
     try { sessionStorage.removeItem(RUN); } catch { /* a new run id is issued with the result */ }
     setPhase("working"); setError(null); setProgress(8); setStage(1);
-    recordUsedTool();
+    if (!ctx.fromSample) recordUsedTool();
     try {
       await new Promise((resolve) => setTimeout(resolve, 120));
-      if (cancelled.current) { setPhase("idle"); recordSwapResult(false, "cancelled"); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); if (!ctx.fromSample) recordSwapResult(false, "cancelled"); return; }
       setProgress(35); setStage(2);
       await new Promise((resolve) => setTimeout(resolve, 60));
       const canvas = swapFaces(target, items, (done, total) => setProgress(35 + Math.round(55 * done / total)));
-      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); if (!ctx.fromSample) recordSwapResult(false, "cancelled"); return; }
       canvasRef.current = canvas;
       const [before, after] = await Promise.all([toBlob(target.canvas), toBlob(canvas)]);
-      if (cancelled.current) { setPhase("idle"); setProgress(0); recordSwapResult(false, "cancelled"); return; }
+      if (cancelled.current) { setPhase("idle"); setProgress(0); if (!ctx.fromSample) recordSwapResult(false, "cancelled"); return; }
       setResult({ before: URL.createObjectURL(before), after: URL.createObjectURL(after), width: canvas.width, height: canvas.height });
       setProgress(100); setStage(3); setPhase("done");
+      if (ctx.fromSample) return;
       recordSwapResult(true);
       const n = used + 1; setUsed(n);
       try { localStorage.setItem(STORE, JSON.stringify({ month: month(), n })); } catch { /* storage off: the counter is not kept */ }
@@ -277,9 +298,11 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       const code = e instanceof Error && e.message === "noface" ? "noface" : "generic";
       setPhase("error");
       setError({ where: "run", code });
-      recordSwapResult(false, code);
+      if (!ctx.fromSample) recordSwapResult(false, code);
     }
   };
+
+  const run = () => runSwap({ single, original, face: facePhoto, group, portraits, picks, replace, use });
 
   const download = async () => {
     const canvas = canvasRef.current;
@@ -298,7 +321,10 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
 
   const stageNames = [ui.stageDetect, ui.stageBlend, ui.stageDone];
-  const slotId = { original: "esrc", face: "etgt", group: "egroup" } as const;
+  // Slot file inputs carry the ids and names the tool contract names (efsrc/eftgt for the single tool; the group
+  // upload on /multiple-face-swap/ shares efTgt; portraits efport/efPort).
+  const slotId = { original: "efsrc", face: "eftgt", group: "eftgt" } as const;
+  const slotName = { original: "efSrc", face: "efTgt", group: "efTgt" } as const;
   const slotMark = { original: "eSrc", face: "etgt", group: "egroup" } as const;
   const slotTitle = { original: ui.slotOriginalTitle, face: ui.slotFaceTitle, group: ui.slotGroupTitle };
   const slotPick = { original: ui.slotOriginalPick, face: ui.slotFacePick, group: ui.slotGroupPick };
@@ -327,7 +353,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const showRings = filled && (key !== "face" || single);
     return (
       <div className="fs-slot" data-slot={slotMark[key]} data-status={s.status} data-faces={filled ? filled.faces.length : undefined} {...dragProps(key)}>
-        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotId[key]} data-tool-input={key === "group" ? "egroup" : key === "original" ? "esrc" : "etgt"} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
+        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotName[key]} data-tool-input={slotName[key]} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
           {filled ? (
             <div className="fs-filled">
               <div className="fs-filled-photo">
@@ -359,7 +385,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const portraitsSlot = (
     <div className="fs-slot fs-slot-list" data-slot="eportraits" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
-      <Dropzone over={over === "portraits"} file={<input id="eportraits" name="eportraits" data-tool-input="eportraits" data-input="eportraits" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
+      <Dropzone over={over === "portraits"} file={<input id="efport" name="efPort" data-tool-input="efPort" data-input="efport" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
         {portraits.length ? (
           <ul className="fs-portraits">
             {portraits.map((photo, order) => (
@@ -383,21 +409,21 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ul>
         ) : (
           <>
-            <label className="fs-drop-label" htmlFor="eportraits" data-nudge={nudge === "portraits" ? "" : undefined}>
+            <label className="fs-drop-label" htmlFor="efport" data-nudge={nudge === "portraits" ? "" : undefined}>
               <span className="fs-slot-title">{ui.slotPortraitsTitle}</span>
               <span className="fs-slot-note" role="status">{portraitBusy ? ui.slotReading : ui.slotHint}</span>
             </label>
           </>
         )}
       </Dropzone>
-      {portraits.length ? <button type="button" className="fs-link" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("eportraits")?.click()}>{ui.slotAddFace}</button> : null}
+      {portraits.length ? <button type="button" className="fs-link" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("efport")?.click()}>{ui.slotAddFace}</button> : null}
       {portraitNote ? <p className="fs-err" role="status">{portraitNote}</p> : null}
     </div>
   );
 
   const input = (
     <div className="fs-input">
-      <div className="fs-slots">
+      <div className="fs-slots" data-mode={single ? "single" : "group"}>
         {single ? slot("original") : slot("group")}
         {single ? slot("face") : portraitsSlot}
       </div>
@@ -417,17 +443,18 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         </p>
       </div>
       {many ? (
-        <p className="fs-note fs-pro" data-shipsite-paywall="" data-shipsite-moment="limit" data-shipsite-offer="pro_monthly">
+        // The free limit, stated where it is met. When the owner's payment contract goes live this moment becomes a
+        // LimitCard from @/components/Paywall with the contract's entry offer; the card needs a checkout href, so it
+        // stays off while checkout is dormant.
+        <p className="fs-note fs-pro">
           <strong>{ui.proManyTitle}</strong> {ui.proMany}{" "}
-          <Link href="/pricing/" data-shipsite-cta="" data-shipsite-offer="pro_monthly">{ui.proOffer}</Link>
-          {" "}<Link href="/refund/">{ui.refundLine}</Link>
+          <Link href="/pricing/">{ui.proLine}</Link>
         </p>
       ) : null}
       {limit ? (
-        <p className="fs-note fs-pro" data-shipsite-paywall="" data-shipsite-moment="limit" data-shipsite-offer="pro_monthly">
+        <p className="fs-note fs-pro">
           <strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine}{" "}
-          <Link href="/pricing/" data-shipsite-cta="" data-shipsite-offer="pro_monthly">{ui.proOffer}</Link>
-          {" "}<Link href="/refund/">{ui.refundLine}</Link>
+          <Link href="/pricing/">{ui.proLine}</Link>
         </p>
       ) : null}
       {busy ? (
@@ -438,17 +465,27 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ol>
         </div>
       ) : null}
-      <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
-        {label}
-      </PrimaryAction>
-      {error && error.where === "run" ? (
-        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
-      ) : null}
       <p className="fs-free">{ui.freeLine}</p>
-      <OfferProof />
-      <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
+      <div className="fs-run-row">
+        <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
+          {label}
+        </PrimaryAction>
+        <a className="fs-link fs-sample load-sample" data-shipsite-example="" href={`#${id}`} onClick={(event) => { event.preventDefault(); void loadSample(); }}>{ui.loadSample}</a>
+      </div>
     </div>
   );
+
+  // The error state is the output: it lands where the result lands, with the reason and (when a run failed) one
+  // retry that reruns in place. A finished swap is kept: a later failure never replaces a delivered result.
+  const fail = error && phase === "error" ? (
+    <figure className="fs-fail" data-tool-output="" ref={resultRef} data-state="error">
+      <div className="fs-fail-box" role="alert">
+        <p className="fs-fail-title">{error.code === "noface" ? ui.slotNoFace : error.text ?? (error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric)}</p>
+        {error.code === "noface" ? <p className="fs-fail-note">{error.where === "face" ? ui.errNoFaceFace : error.where === "group" ? ui.errNoFaceGroup : ui.errNoFaceOriginal}</p> : null}
+        {error.where === "run" || error.where === "result" ? <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button> : null}
+      </div>
+    </figure>
+  ) : null;
 
   const output = result ? (
     <figure className="fs-compare" data-tool-output="" ref={resultRef} data-state="done">
@@ -470,9 +507,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           <button type="button" className="fs-link" onClick={again}>{ui.btnAgain}</button>
         </div>
         <p className="fs-note">{fill(ui.resultLine, { w: Math.round(result.width * EXPORT_SIDE / Math.max(result.width, result.height)), h: Math.round(result.height * EXPORT_SIDE / Math.max(result.width, result.height)) })}</p>
+        {error && phase === "error" ? (
+          <p className="fs-err" role="alert">{error.code === "noface" ? ui.slotNoFace : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+        ) : null}
       </figcaption>
     </figure>
-  ) : null;
+  ) : fail;
 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability

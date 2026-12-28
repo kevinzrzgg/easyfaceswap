@@ -10,20 +10,9 @@
       "primary": true
     },
     {
-      "label": "Choose Pro",
+      "label": "See the plans",
       "href": "/pricing/#plans",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio",
-      "href": "/pricing/#plans",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [
@@ -33,24 +22,80 @@
       "body": "Start free, upgrade when you need more than one face per photo.",
       "items": [
         {
+          "id": "free",
           "title": "Free",
-          "body": "$0. One face per swap, in your browser, on your device, no sign-up. Exports up to 2048 px on the longest side."
+          "price": "$0",
+          "terms": "No account, no card, nothing to cancel.",
+          "features": [
+            "One face per swap, on your device, no sign-up",
+            "30 swaps a month, counted on your device",
+            "Export up to 1024 px, no watermark",
+            "Before/after slider and a download every time"
+          ],
+          "action": { "label": "Start swapping free", "href": "/" },
+          "primary": true
         },
         {
+          "id": "pro",
           "title": "Pro",
-          "body": "$1 for your first month, then $9 a month. New customers only, once. Replace up to 5 faces in one run, 300 swaps a month, batch of 10 photos, 2048 px exports."
+          "billing": "month",
+          "featured": true,
+          "price": "$1",
+          "wasPrice": "$9",
+          "period": "first month",
+          "terms": "then $9 a month. New customers only, once.",
+          "features": [
+            "Replace up to 5 faces in one run",
+            "Batch of 10 photos at once",
+            "300 swaps a month",
+            "Export up to 2048 px",
+            "Everything in Free, for more faces per photo"
+          ]
         },
         {
-          "title": "Pro, billed yearly",
-          "body": "$79 a year. $6.58 a month, save 27% against paying monthly. Billed yearly. The same 5 faces per run, 300 swaps a month and 2048 px exports as monthly Pro."
+          "id": "pro-annual",
+          "title": "Pro",
+          "billing": "year",
+          "price": "$6.58",
+          "period": "a month",
+          "terms": "Billed $79 yearly. Save 27% against paying monthly. The $1 first month applies to monthly Pro only.",
+          "features": [
+            "Replace up to 5 faces in one run",
+            "Batch of 10 photos at once",
+            "300 swaps a month",
+            "Export up to 2048 px",
+            "Everything in Free, for more faces per photo"
+          ]
         },
         {
+          "id": "studio",
           "title": "Studio",
-          "body": "$19 a month. For albums and client work: 10 faces in one run, 2000 swaps a month, batch of 50 photos, exports up to 4096 px."
+          "billing": "month",
+          "price": "$19",
+          "period": "a month",
+          "terms": "Renews monthly. Cancel anytime.",
+          "features": [
+            "Replace up to 10 faces in one run",
+            "Batch of 50 photos at once",
+            "2000 swaps a month",
+            "Export up to 4096 px",
+            "Everything in Pro"
+          ]
         },
         {
-          "title": "Studio, billed yearly",
-          "body": "$179 a year. $14.92 a month, save 21% against paying monthly. Billed yearly. The same 10 faces per run, 2000 swaps a month and 4096 px exports as monthly Studio."
+          "id": "studio-annual",
+          "title": "Studio",
+          "billing": "year",
+          "price": "$14.92",
+          "period": "a month",
+          "terms": "Billed $179 yearly. Save 21% against paying monthly.",
+          "features": [
+            "Replace up to 10 faces in one run",
+            "Batch of 50 photos at once",
+            "2000 swaps a month",
+            "Export up to 4096 px",
+            "Everything in Pro"
+          ]
         }
       ]
     },
@@ -61,6 +106,7 @@
       "table": {
         "caption": "Plan limits side by side",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -70,7 +116,8 @@
             "cells": [
               "Price",
               "$0",
-              "$9 a month or $79 a year"
+              "$9 a month or $79 a year",
+              "$19 a month or $179 a year"
             ],
             "status": "working"
           },
@@ -78,7 +125,8 @@
             "cells": [
               "Faces replaced in one run",
               "1",
-              "5"
+              "5",
+              "10"
             ],
             "status": "working"
           },
@@ -86,31 +134,26 @@
             "cells": [
               "Photos per batch run",
               "1",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "Swaps per month",
-              "Free to use",
-              "300"
+              "Swaps",
+              "30 a month, on your device",
+              "300 a month",
+              "2000 a month"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Longest export side",
+              "1024 px",
               "2048 px",
-              "2048 px"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Sign-in needed",
-              "No",
-              "Yes"
+              "4096 px"
             ],
             "status": "working"
           },
@@ -118,7 +161,18 @@
             "cells": [
               "First-month offer",
               "None",
-              "$1, once for new customers"
+              "$1, once for new customers",
+              "None",
+              "None"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-in needed",
+              "No",
+              "Yes",
+              "Yes"
             ],
             "status": "working"
           }
@@ -133,7 +187,7 @@
     {
       "id": "closing",
       "title": "Start with a free swap",
-      "body": "Secure checkout, cancel anytime. The full rules are in the [terms of use](/terms/), and the free tool is on the [home page](/)."
+      "body": "The free tool is live today, and paid plans will carry checkout when they open. The full rules are in the [terms of use](/terms/), refunds are on the [refunds page](/refund/), and anything else goes through the [contact page](/contact/)."
     }
   ],
   "faq": [
@@ -143,19 +197,19 @@
     },
     {
       "question": "What happens to my swaps if I cancel?",
-      "answer": "The swaps you have not used stay available until the paid period ends. After that the account falls back to the free tool: one face per photo, on your device."
+      "answer": "A subscription's unused allowance runs to the end of the period you paid for; after that the account falls back to the free tool: one face per photo, 30 swaps a month, on your device."
     },
     {
       "question": "How does the $1 first month work?",
       "answer": "Pro costs $1 for your first month and $9 a month from the second. It applies once, to new customers only, and only on the monthly plan; the yearly plan is billed at its full price from the start."
     },
     {
-      "question": "Do I get a refund?",
-      "answer": "If a plan did not give you what you paid for, write through the [contact page](/contact/) with the date of the charge, the email you signed in with and what went wrong. Each request is read by a person."
-    },
-    {
       "question": "Is the yearly plan a contract?",
       "answer": "No. It renews once a year unless you cancel before the renewal date, and cancelling takes effect at the end of the year you paid for."
+    },
+    {
+      "question": "Do I get a refund?",
+      "answer": "If a plan did not give you what you paid for, write through the [contact page](/contact/) with the date of the charge, the email you signed in with and what went wrong. Each request is read by a person."
     }
   ],
   "schema": {
@@ -169,14 +223,32 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "Pro",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro, billed monthly",
         "price": "9",
         "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
-        "name": "Studio",
+        "name": "Pro, billed yearly",
+        "price": "79",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio, billed monthly",
         "price": "19",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio, billed yearly",
+        "price": "179",
         "priceCurrency": "USD"
       }
     ]

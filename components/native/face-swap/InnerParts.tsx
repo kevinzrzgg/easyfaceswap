@@ -120,9 +120,9 @@ export function Contents({ sections, label }: { sections: Sec[]; label: string }
   );
 }
 
-export function BackToTool({ href, label, note }: { href: string; label: string; note: ReactNode }) {
+export function BackToTool({ href, label, note, id }: { href: string; label: string; note: ReactNode; id?: string }) {
   return (
-    <section className="ip-back">
+    <section className="ip-back" id={id}>
       <p>{note}</p>
       <a className="ss-primary" href={href}>{label}</a>
     </section>

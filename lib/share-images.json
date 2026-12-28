@@ -1,8 +1,8 @@
 {
-  "/images/sample-people.jpg": {
-    "src": "/images/derived/share/sample-people.eb344371.1200x630.jpg",
+  "/images/well-lit-portrait.jpg": {
+    "src": "/images/derived/share/well-lit-portrait.9cf0106d.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "eb344371d92dfca3b6e344840f6b5f696bb8e9cabad70aa453b0d3dc03e4829e"
+    "sha": "9cf0106db86a611c71ff5962be643c1a3dd389af4acc63f9b0b86a88b03d4be6"
   }
 }

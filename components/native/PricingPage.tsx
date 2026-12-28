@@ -2,13 +2,30 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { rich } from "@/lib/rich";
+import { Plans, PlanCard } from "@/components/Layout";
 import { PageLead, Sections, Faq, BackToTool, type Page } from "@/components/native/face-swap/InnerParts";
-import { OfferProof } from "@/components/native/face-swap/OfferProof";
 
+type PlanItem = {
+  id?: string;
+  title?: string;
+  body?: string;
+  price?: string;
+  wasPrice?: string;
+  period?: string;
+  terms?: string;
+  features?: string[];
+  billing?: "month" | "year";
+  featured?: boolean;
+  action?: { label: string; href: string };
+};
+
+/** The pricing page: billing toggle, the four tiers' cards, the comparison table, billing questions, back to the tool. */
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config?.language);
   const c = content as unknown as Page;
-  const plans = c.sections.find((s) => s.id === "plans") ?? { id: "plans", items: [] };
+  const plans = c.sections.find((s) => s.id === "plans");
+  const items = ((plans?.items ?? []) as unknown as PlanItem[]).filter((p) => p && p.title);
+  const closing = c.sections.find((s) => s.id === "closing");
   return (
     <>
       <SiteHeader config={config} />
@@ -19,52 +36,53 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PageLead text={c.heroText ?? c.description} />
           </div>
         </header>
-        <div className="ss-container ip-grid ip-grid-wide">
-          <div className="ip-col">
-            <section id={plans.id} className="ip-sec" aria-label={ui.pricingPlans}>
-              <div className="ip-plans">
-              {plans?.items?.map((p, i) => (
-                <article key={i} className={"ip-plan" + (i === 0 ? " ip-plan-free" : "")}>
-                  <h2>{p.title}</h2>
-                  <p>{rich(p.body)}</p>
-                  {i === 0 ? (
-                    <a className="ss-primary" href="/">{ui.pricingStartFree}</a>
-                  ) : i === 1 ? (
-                    <p className="ip-soon" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer="pro_monthly" data-plan-status="coming-soon">
-                      <a href="/pricing/#plans" data-shipsite-cta="" data-shipsite-offer="pro_monthly" data-shipsite-moment="page">{ui.proOffer}</a>
-                      {" — "}{ui.comingSoon}
-                      {" "}
-                      <a href="/refund/">{ui.refundLine}</a>
-                    </p>
-                  ) : (
-                    <p className="ip-soon" data-plan-status="coming-soon">{ui.comingSoon}</p>
-                  )}
-                </article>
+        <div className="ss-container ip-col ip-pricing">
+          <section id="plans" className="ip-sec ip-plans-sec" aria-label={ui.pricingPlans}>
+            {plans?.title ? <h2>{plans.title}</h2> : null}
+            {plans?.body ? <div className="ip-body ip-plans-lede">{rich(plans.body)}</div> : null}
+            <Plans periods={{ month: ui.billingMonthly, year: ui.billingYearly, label: ui.billingLabel }} defaultPeriod="month">
+              {items.map((p) => (
+                <PlanCard
+                  key={p.id ?? p.title}
+                  name={p.title ?? ""}
+                  billing={p.billing}
+                  featured={p.featured}
+                  price={
+                    p.wasPrice ? (
+                      <>
+                        <s className="ss-plan-was">{p.wasPrice}</s> {p.price}
+                      </>
+                    ) : (
+                      p.price ?? ""
+                    )
+                  }
+                  period={p.period}
+                  terms={p.terms ?? p.body}
+                  features={p.features}
+                  action={
+                    p.action ? (
+                      <a className="ss-primary" href={p.action.href}>
+                        {p.action.label}
+                      </a>
+                    ) : (
+                      <p className="ip-plan-note" data-plan-status="coming-soon">
+                        {ui.comingSoon}
+                      </p>
+                    )
+                  }
+                />
               ))}
-              </div>
-            </section>
-            <Sections sections={c.sections} skip={["plans"]} />
-            <Faq faq={c.faq} heading={ui.faqHeading} />
-            <BackToTool href="/#face-swap" label={ui.pricingStartFree} note={rich(c.sections.find((s) => s.id === "closing")?.body ?? "")} />
-            <OfferProof />
-          </div>
-          <ContentsAside />
+            </Plans>
+            <p className="ip-plan-note ip-notonsale" data-plan-status="coming-soon">
+              {ui.pricingNotOnSale}
+            </p>
+          </section>
+          <Sections sections={c.sections} skip={["plans", "faq", "closing"]} />
+          <Faq faq={c.faq} heading={ui.faqHeading} />
+          <BackToTool href="/#face-swap" label={ui.privacyBackTool} note={rich(closing?.body ?? "")} id={closing?.id} />
         </div>
       </main>
       <SiteFooter config={config} />
     </>
-  );
-}
-
-function ContentsAside() {
-  return (
-    <aside className="ip-aside ip-toc" aria-label="Plan facts">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#plans">Plans</a></li>
-        <li><a href="#comparison">Compare plans</a></li>
-        <li><a href="#faq">Billing questions</a></li>
-      </ol>
-    </aside>
   );
 }

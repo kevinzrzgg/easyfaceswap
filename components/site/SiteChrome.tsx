@@ -72,11 +72,11 @@ export function SiteHeader({ config, currentPath, language = "en" }: ChromeProps
 export function SiteFooter({ config, currentPath = "/", language = "en" }: ChromeProps) {
   const ui = uiStringsFor(language);
   const groups = (config.footerGroups ?? []).map((group) => ({ title: String(group.title ?? ""), links: (group.links ?? []) as NavLink[] }));
-  const mail = config.footerNote?.match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0];
+  const mail = config.footerNote?.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0];
   return (
     <footer className="ss-footer site-footer" data-chrome="site" aria-label={ui.footerMenu}>
       <div className="ss-container">
-        <div className="site-footer-grid">
+        <div className="site-footer-grid" style={{ "--footer-cols": Math.max(groups.length, 2) } as React.CSSProperties}>
           <div className="site-footer-brand">
             <Brand config={config} />
             <p>{ui.footerPitch}</p>

@@ -10,7 +10,7 @@
     "path": "/",
     "contentKey": "home",
     "title": "Easy Face Swap Online – Free, No Sign-Up | Easyfaceswap",
-    "description": "Easy face swap between two photos, online and free. It runs in your browser with no sign-up and no stated cap, and your photos never leave your device.",
+    "description": "Easy face swap between two photos, online and free. Up to 30 swaps a month, no sign-up, and your photos never leave your device.",
     "index": true,
     "canonical": "/",
     "navLabel": "Face Swap",
@@ -76,7 +76,7 @@
     "path": "/pricing/",
     "contentKey": "pricing",
     "title": "Easyfaceswap Pricing: Free Face Swap and Paid Plans",
-    "description": "Free single face swaps with no sign-up. Pro from $1 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
+    "description": "Free single face swaps with no sign-up. Pro from $2 for your first month, then $9 a month, for several faces per run. Studio for albums at 4096 px. Cancel anytime.",
     "index": true,
     "canonical": "/pricing/",
     "navLabel": "Pricing",
@@ -1167,7 +1167,7 @@
   "billingE2E": false,
   "backendMode": "WORKER_REQUIRED"
 },
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"],
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"],
   "ogImage": "/images/well-lit-portrait.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
