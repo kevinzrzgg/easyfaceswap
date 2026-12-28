@@ -117,7 +117,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const cancelled = useRef(false);
   const chooseButtons = useRef<Record<string, HTMLButtonElement | null>>({});
   const resultRef = useRef<HTMLElement | null>(null);
-  useEffect(() => { setUsed(readCount()); }, []);
+  useEffect(() => {
+    setUsed(readCount());
+    // Warm the face-landmark model as soon as the tool is on screen, so the
+    // first swap never spends its wait downloading it.
+    void getLandmarker().catch(() => {});
+  }, []);
   useEffect(() => {
     if (phase !== "done" || !resultRef.current) return;
     const box = resultRef.current.getBoundingClientRect();
@@ -192,7 +197,6 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const onInput = (key: Key | "portraits") => (event: ChangeEvent<HTMLInputElement>) => {
     const files = [...(event.target.files ?? [])];
-    event.target.value = "";
     if (!files.length) return;
     if (key === "portraits") void addPortraits(files); else void take(key, files[0]);
   };
@@ -321,10 +325,10 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
 
   const stageNames = [ui.stageDetect, ui.stageBlend, ui.stageDone];
-  // Slot file inputs carry the ids and names the tool contract names (efsrc/eftgt for the single tool; the group
-  // upload on /multiple-face-swap/ shares efTgt; portraits efport/efPort).
+  // Slot file inputs carry the ids the tool contract names (id/data-tool-input efsrc/eftgt/efport; the
+  // sample uplods by name, which stays camelCase efSrc/efTgt/efPort).
   const slotId = { original: "efsrc", face: "eftgt", group: "eftgt" } as const;
-  const slotName = { original: "efSrc", face: "efTgt", group: "efTgt" } as const;
+  const slotSampleTarget = { original: "[name=efSrc]", face: "[name=efTgt]", group: "[name=efTgt]" } as const;
   const slotMark = { original: "eSrc", face: "etgt", group: "egroup" } as const;
   const slotTitle = { original: ui.slotOriginalTitle, face: ui.slotFaceTitle, group: ui.slotGroupTitle };
   const slotPick = { original: ui.slotOriginalPick, face: ui.slotFacePick, group: ui.slotGroupPick };
@@ -353,7 +357,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const showRings = filled && (key !== "face" || single);
     return (
       <div className="fs-slot" data-slot={slotMark[key]} data-status={s.status} data-faces={filled ? filled.faces.length : undefined} {...dragProps(key)}>
-        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotName[key]} data-tool-input={slotName[key]} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
+        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotName[key]} data-tool-input={slotId[key]} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
           {filled ? (
             <div className="fs-filled">
               <div className="fs-filled-photo">
@@ -385,7 +389,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const portraitsSlot = (
     <div className="fs-slot fs-slot-list" data-slot="eportraits" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
-      <Dropzone over={over === "portraits"} file={<input id="efport" name="efPort" data-tool-input="efPort" data-input="efport" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
+      <Dropzone over={over === "portraits"} file={<input id="efport" name="efPort" data-tool-input="efport" data-input="efport" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
         {portraits.length ? (
           <ul className="fs-portraits">
             {portraits.map((photo, order) => (
