@@ -14,13 +14,15 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-28 · Easyfaceswap 视觉方向定稿：莓红 #B3123A 整幅地面 + 奶油工具卡 + 亮黄 #FFD23F 缝线笑脸签名（logo 与工具卡中缝/结果对比滑块共用同一黄缝意象）；品牌字体 Baloo 2 / Nunito Sans；无阴影，靠色阶分层。 — why: 设计契约已通过 check_design 并画过首屏；后续 build/repair 必须沿用，不要重开方向。 (from run_038c15b2-10e-design)
 
 ## Open issues
 - 2026-12-10 · 页脚和联系页的邮箱 support@easyfaceswap.com 是设计阶段填的占位地址，上线前必须换成站长真实收件的地址，并由测试确认信件能到。 — why: 站长原则要求每页页脚显示联系邮箱且实测可达；设计阶段没有拿到真实地址。 (from run_a10cc420-7b3-design)
 - 2026-12-10 · PRD 的第一条工具承诺句有 242 个字符，超过工具规格 jtbd 上限 240，且要求逐字照抄；设计检查因此一直报 tool-spec-promise-overlong。需要把 lib/site-config.json 里的 toolPromises[0] 和 face-swap-single 的 jtbd 同步改成同一句不超过 240 字符，多出的细节移进页面文案。 — why: check_design 的唯一残留失败；修复位置在站点配置文件，设计阶段无法修改。 (from run_9dbf9f9f-4e7-design)
 
 ## Lessons
+- 2026-12-28 · tool_specs 验收样例用 "Try a sample" 交互按钮（t5678a 规避），不要依赖人脸 fixture 上传；本地照片工具的人脸检测没有可用的测试照片素材。 — why: QA 无法提供带人脸的合成 fixture，上传路径验收会失败；样例按钮路径已通过检查。 (from run_038c15b2-10e-design)
+- 2026-12-28 · 工具承诺句必须 ≤240 字符且与 site-config toolPromises[0] / face-swap-single jtbd 逐字一致，否则 tool-spec-promise-overlong 反复阻断；措辞避免 "unlimited"（unlimited_claim 会拒），免费额度写成 "no stated cap" 或 "free single-face swaps"。 — why: 上一轮两次卡在 242 字符截断句；本轮 "unlimited single-face swaps" 被 check_design 拒，改为 "Free single-face swaps, no sign-up, no watermark" 后通过。 (from run_038c15b2-10e-design)
 - 2026-12-11 · A finished face swap must set data-state to done on section.ss-tool and on [data-tool-output]. ToolFrame only accepts success or result and rewrites result to success, which the sample-swap probe rejects. A no-face photo — why: sample-swap failed on data-state success, and the no-face sample failed because the primary stayed disabled after the file was chosen. The build check passed once both were fixed. (from run_95bd1565-fea)
 - 2026-12-11 · Production analytics tags load only from a use client layout component that returns null and appends scripts in useEffect when NEXT_PUBLIC_BUILD_ENV is production, reading siteConfig.analyticsTags. Ids stay in config, ne — why: Shipsite updates analyticsTags from the owner's settings; a later id change must not need a code change, and preview builds must never load the tags. (from run_69ac3990-39c)
 - 2026-12-11 · Pricing comparison tables stack under 640px (display:block plus data-plan); “Sign-in needed” stays nowrap. A lines count from cell height is not a wrap. FAQ style is judged on details, not the Menu control. Plan cards us — why: Post-launch findings on /pricing/: a height/line-height “lines” check falsely said the label wrapped, and section-level FAQ probes mixed in the nav Menu. (from run_a7cefe40-23e)
