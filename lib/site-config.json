@@ -1369,7 +1369,13 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-N7KCNLQKV8"
+    "ga4": "G-N7KCNLQKV8",
+    "clarity": "100e90yjjo3",
+    "gtm": "GTM-TCR47QC6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "easyfaceswap.org"
+    }
   },
   "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }
