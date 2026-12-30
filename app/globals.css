@@ -142,7 +142,7 @@ a.ss-primary:focus-visible { outline: 3px solid var(--surface); outline-offset: 
 .fs-steps li[data-current], .fs-steps li[aria-current="step"] { color: var(--ink); font-weight: 800; }
 .fs-steps li[data-done] { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .fs-primary { width: auto; align-self: start; }
-.fs-primary:not([data-ready]) { opacity: .5; cursor: not-allowed; }
+.fs-primary:not([data-ready]) { opacity: .5; cursor: pointer; }
 .fs-primary[aria-busy="true"] { opacity: 1; cursor: progress; }
 .fs-free { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .fs-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }

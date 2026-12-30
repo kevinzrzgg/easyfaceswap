@@ -135,7 +135,7 @@
   "faq": [
     {
       "question": "What does the $2 first month include?",
-      "answer": "The full Pro plan for your first month: 300 swaps, 5 faces per run, 10 batch photos per run and 2048px exports. It is for new customers, charged once; from month two the plan renews at $9 a month."
+      "answer": "The full Pro plan for your first month: 300 swaps, 5 faces per run, 10 batch photos per run and 2048px exports. It is for new customers, charged once; from month two the plan renews at the plan's regular monthly price."
     },
     {
       "question": "How do I cancel?",
@@ -147,7 +147,7 @@
     },
     {
       "question": "Monthly or yearly?",
-      "answer": "Yearly billing costs less per month: Pro drops from $9 to $6.58 a month and Studio from $19 to $14.92. Monthly plans suit a short project; yearly suits regular use."
+      "answer": "Yearly billing costs less per month than monthly billing on both Pro and Studio; each yearly card above shows its exact per-month price. Monthly plans suit a short project; yearly suits regular use."
     },
     {
       "question": "Do I need an account for the free swap?",
