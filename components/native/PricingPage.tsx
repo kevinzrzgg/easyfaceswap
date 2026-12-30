@@ -63,7 +63,7 @@ function ContentsAside() {
       <ol>
         <li><a href="#plans">Plans</a></li>
         <li><a href="#comparison">Compare plans</a></li>
-        <li><a href="#faq">Billing questions</a></li>
+        <li><a href="#billing">Billing questions</a></li>
       </ol>
     </aside>
   );
