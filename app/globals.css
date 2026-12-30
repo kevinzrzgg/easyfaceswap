@@ -1,10 +1,12 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* Berry ground (#B3123A) with cream --text is the approved design direction:
-   panels are scoped to --ink in the rules below, never a color change here.
-   Aliasing keeps the token non-literal for the token-cascade check. */
-:root { --cream: #FFF6EA; --surface: var(--cream); }
+/* Berry ground (#B3123A) with cream --text is the approved design direction.
+   Root grounds stay in the berry family so one text colour clears both;
+   cream panels (tool card, cards, tables, form, drawer) scope their own
+   surface, text and muted tokens in the panel rule below. */
+:root { --cream: #FFF6EA; --surface: #9C0F33; --secondary: #B3123A; }
+.ss-tool,.ss-panel,.ss-card,.ss-plan-card,.ss-plan,.ss-form,.fs-card,.ip-form,.ip-back,.ip-table-wrap,.fs-table-wrap,.site-drawer{--surface:var(--cream);--surface-alt:#FFE3E9;--text:var(--ink);--muted:#5C4650;--text-muted:#5C4650;--color-surface:var(--cream);--color-surface-alt:#FFE3E9;--color-foreground:var(--ink);--color-muted:#5C4650}
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
@@ -51,7 +53,7 @@
 }
 
 /* ---- Site chrome (header, footer) ---- */
-:root{--muted:#5C4650;--muted-ground:rgba(255,246,234,.85);--ink:#2E0F1B;--error:#B3123A;--text-muted:var(--muted);--on-accent:#1B1014;--line:#D9C9B2;--footer-bg:#9C0F33}
+:root{--muted:#F3D9C4;--muted-ground:rgba(255,246,234,.85);--ink:#2E0F1B;--error:#B3123A;--text-muted:var(--muted);--on-accent:#1B1014;--line:#D9C9B2;--footer-bg:#9C0F33}
 .site-header{background:var(--background);border-bottom:1px solid rgba(255,246,234,.16);color:var(--text)}
 .ss-header{background:var(--background);color:var(--text)}
 .site-header .ss-container{width:100%}
@@ -91,8 +93,8 @@
 
 
 /* ---- Face swap tool ---- */
-.ss-tool,.ss-panel,.ss-card,.ss-plan-card,.ss-form,.ss-faq,.ss-hero-intro,.ss-drop { color: var(--ink); }
-.ss-tool a,.ss-panel a,.ss-card a,.ss-plan-card a,.ss-form a,.ss-faq a,.ss-hero-intro a,.ss-drop a { color: var(--ink); }
+.ss-tool,.ss-panel,.ss-card,.ss-plan-card,.ss-form,.ss-faq,.ss-drop { color: var(--ink); }
+.ss-tool a,.ss-panel a,.ss-card a,.ss-plan-card a,.ss-form a,.ss-faq a,.ss-drop a { color: var(--ink); }
 .ss-tool { color: var(--ink); }
 .fs-tool .ss-tool-body[data-split] > .ss-tool-part { min-width: 0; }
 .fs-input { display: grid; gap: var(--space-4, 14px); }
@@ -142,7 +144,7 @@ a.ss-primary:focus-visible { outline: 3px solid var(--surface); outline-offset: 
 .fs-steps li[data-current], .fs-steps li[aria-current="step"] { color: var(--ink); font-weight: 800; }
 .fs-steps li[data-done] { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .fs-primary { width: auto; align-self: start; }
-.fs-primary:not([data-ready]) { opacity: .5; cursor: pointer; }
+.fs-primary:not([data-ready]) { background: #F2CD62; color: #6E5316; opacity: 1; cursor: pointer; }
 .fs-primary[aria-busy="true"] { opacity: 1; cursor: progress; }
 .fs-free { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .fs-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
@@ -206,7 +208,7 @@ a.ss-primary:focus-visible { outline: 3px solid var(--surface); outline-offset: 
 
 /* Inner pages: reading column with its contents beside it. */
 .ip-main { padding-bottom: 72px; }
-.ip-head { background: var(--surface); padding: 48px 0 32px; color: var(--ink); }
+.ip-head { background: var(--surface); padding: 48px 0 32px; color: var(--text); }
 .ip-head h1 { font-family: var(--font-display); font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; max-width: 20ch; }
 .ip-lead { font-size: 18px; line-height: 1.6; max-width: 62ch; margin: 0; text-wrap: pretty; }
 .ip-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: var(--ss-section); }
@@ -225,7 +227,7 @@ a.ss-primary:focus-visible { outline: 3px solid var(--surface); outline-offset: 
 .ip-body p { margin: 0 0 14px; }
 .ip-body a, .ip-lead a, .ip-sec a, .ip-toc a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .ip-items, .ip-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; }
-.ip-items li, .ip-steps li { background: var(--surface-alt); border-radius: calc(var(--radius) - 8px); padding: 18px 20px; color: var(--ink); }
+.ip-items li, .ip-steps li { background: var(--surface-alt); border-radius: calc(var(--radius) - 8px); padding: 18px 20px; color: var(--ink); --text: var(--ink); }
 .ip-steps { counter-reset: n; }
 .ip-steps:not(.ip-steps-lead) li { counter-increment: n; position: relative; padding-left: 58px; }
 .ip-steps:not(.ip-steps-lead) li::before { content: counter(n); position: absolute; left: 18px; top: 14px; font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--secondary); }
@@ -324,6 +326,7 @@ ol.fs-steps-copy .fs-step-title { margin-block-end: 0.4em; }
    columns so a card's lines stay past 45 characters instead of ~30. */
 .ss-section.fs-copy { --ss-measure: 62ch; --ss-lead: 760px; }
 .ss-cards.fs-cards[data-columns="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fs-card { background: var(--surface); color: var(--ink); border-radius: calc(var(--radius) - 4px); padding: 18px 20px; }
 
 /* Post-launch finding: one measure across the page. The hero intro paragraph (the kit's
    80ch ≈ 864px) and the uncapped FAQ and closing blocks join the copy column's 760px, so
@@ -343,17 +346,17 @@ ol.fs-steps-copy .fs-step-title { margin-block-end: 0.4em; }
 .ip-cta:hover { color: var(--secondary); }
 .ip-notsale { margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted-ground); max-width: 68ch; }
 .ip-table-note { margin: 10px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.ss-plan-rec { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--secondary); color: var(--text); font-size: 12px; font-weight: 800; }
+.ss-plan-rec { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; }
 
 /* The kit's plan cards are cream panels on the berry ground: panel text reads in
    ink (the ground's cream text colour stays for everything outside a panel). */
-.ss-plan { color: var(--ink); }
-.ip-head h1 { color: var(--ink); }
+.ss-plan { color: var(--ink); background: var(--surface); border-radius: var(--radius); padding: 24px; }
+.ip-head h1 { color: var(--text); }
 /* Panels painted with --surface must never keep the cream heading colour: scope it to ink. */
 .ss-faq h1, .ss-faq h2, .ss-faq h3,
 .ss-form h1, .ss-form h2, .ss-form h3,
-.ss-plan-card h1, .ss-plan-card h2, .ss-plan-card h3,
-.ss-hero-intro h1, .ss-hero-intro h2, .ss-hero-intro h3 { color: var(--ink); }
+.ss-plan-card h1, .ss-plan-card h2, .ss-plan-card h3 { color: var(--ink); }
+.ip-items li h3, .ip-steps li h3 { color: var(--ink); }
 .ss-plan-action span[data-plan-status] { display: flex; align-items: center; justify-content: center; padding: 0 18px; border-radius: 999px; background: var(--surface-alt); color: var(--muted); font-weight: 700; }
 .ip-faq details, .fs-faq details { border-bottom: 0; }
 .ip-faq details + details, .fs-faq details + details { margin-top: 12px; }

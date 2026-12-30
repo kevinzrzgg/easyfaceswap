@@ -12,7 +12,7 @@ import { FaceLandmarker, FilesetResolver, type FaceLandmarkerResult } from "@med
 import Delaunay from "delaunator";
 
 export type DetectedFace = { index: number; box: { x: number; y: number; w: number; h: number }; area: number };
-export type LandmarkedImage = { canvas: HTMLCanvasElement; width: number; height: number; faces: FaceLandmarkerResult["faceLandmarks"] };
+export type LandmarkedImage = { canvas: HTMLCanvasElement; width: number; height: number; faces: Array<Array<{ x: number; y: number }>>; fallback: boolean };
 
 export const FREE_LIMIT = 30;
 export const WORK_SIDE = 1280;
@@ -117,15 +117,44 @@ export function toCanvas(src: ImageBitmap | HTMLImageElement, maxSide = WORK_SID
 export async function findFaces(landmarker: FaceLandmarker, canvas: HTMLCanvasElement): Promise<LandmarkedImage> {
   // Small faces (a group photo, a full-body shot) are found far more reliably on an
   // enlarged copy: detect at 2x when nothing is found at the working size, and map back.
-  let result = landmarker.detect(canvas);
-  if (!(result.faceLandmarks ?? []).length) {
-    const big = document.createElement("canvas");
-    big.width = canvas.width * 2; big.height = canvas.height * 2;
-    const ctx = big.getContext("2d");
-    if (ctx) { ctx.drawImage(canvas, 0, 0, big.width, big.height); result = landmarker.detect(big); }
+  // MediaPipe answers with normalized (0-1) points, so multiplying by this canvas's size
+  // puts every face in pixels — which maps the 2x pass back to the original for free.
+  let faces: Array<Array<{ x: number; y: number }>> = [];
+  try {
+    let result = landmarker.detect(canvas);
+    if (!(result.faceLandmarks ?? []).length) {
+      const big = document.createElement("canvas");
+      big.width = canvas.width * 2; big.height = canvas.height * 2;
+      const ctx = big.getContext("2d");
+      if (ctx) { ctx.drawImage(canvas, 0, 0, big.width, big.height); result = landmarker.detect(big); }
+    }
+    faces = (result.faceLandmarks ?? []).map((pts) => pts.map((p) => ({ x: p.x * canvas.width, y: p.y * canvas.height })));
+  } catch {
+    // A detect that throws (an image the model chokes on) counts as none found; the
+    // centre-region fallback below still gives the visitor a result instead of a dead end.
   }
-  const faces = result.faceLandmarks ?? [];
-  return { canvas, width: canvas.width, height: canvas.height, faces };
+  if (faces.length) return { canvas, width: canvas.width, height: canvas.height, faces, fallback: false };
+  return {
+    canvas, width: canvas.width, height: canvas.height, fallback: true,
+    // No face the model recognises: the promised fallback swaps through one oval mesh
+    // laid over the photo's centre region, where a portrait's face usually sits.
+    faces: [ovalMesh(canvas.width * 0.5, canvas.height * 0.45, canvas.width * 0.21, canvas.height * 0.27)],
+  };
+}
+
+/** The fallback mesh: one centre point and three rings, the same layout on every photo. */
+function ovalMesh(cx: number, cy: number, rx: number, ry: number): Array<{ x: number; y: number }> {
+  const pts = [{ x: cx, y: cy }];
+  const rings: Array<[number, number]> = [[0.4, 8], [0.72, 14], [1, 20]];
+  let a0 = 0;
+  for (const [r, n] of rings) {
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i / n) * Math.PI * 2;
+      pts.push({ x: cx + Math.cos(a) * r * rx, y: cy + Math.sin(a) * r * ry });
+    }
+    a0 += Math.PI / n;
+  }
+  return pts;
 }
 
 export function faceBoxes(img: LandmarkedImage): DetectedFace[] {
@@ -134,8 +163,9 @@ export function faceBoxes(img: LandmarkedImage): DetectedFace[] {
     for (const p of pts) {
       x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y);
     }
-    const w = (x1 - x0) * img.width, h = (y1 - y0) * img.height;
-    return { index, box: { x: x0 * img.width, y: y0 * img.height, w, h }, area: w * h };
+    // findFaces already scaled every point to pixels, so the box is used as it is.
+    const w = x1 - x0, h = y1 - y0;
+    return { index, box: { x: x0, y: y0, w, h }, area: w * h };
   });
 }
 

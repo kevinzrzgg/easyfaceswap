@@ -134,6 +134,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const blocked = many;
   const primaryDisabled = !ready || limit || blocked;
   const mainPhoto = (single ? original : group).photo ?? null;
+  const anyInput = single ? photoReady(original) || photoReady(facePhoto) : photoReady(group) || portraits.length > 0;
+  // The tool root's data-state: "partial" says something is loaded but the run is not ready yet (group sample waits for it).
+  const toolState = phase === "done" ? "success" : phase === "working" ? "working" : phase === "error" ? "error" : anyInput && !ready ? "partial" : "idle";
 
   const failure = (e: unknown): Slot => {
     const code = e instanceof Error ? e.message : "";
@@ -151,7 +154,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     set({ status: "reading" });
     try {
       const photo = await loadPhoto(file, (text) => set((s) => ({ ...s, status: "model", note: text })), ui);
-      set(photo.faces.length ? { status: "ok", photo } : { status: "noface", photo });
+      set(photo.lm.fallback ? { status: "noface", photo } : { status: "ok", photo });
       if (photo.faces.length) {
         if (key === "original") setReplace(photo.faces[0].index);
         if (key === "face") setUse(photo.faces[0].index);
@@ -184,10 +187,13 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
 
   const onInput = (key: Key | "portraits") => (event: ChangeEvent<HTMLInputElement>) => {
-    const files = [...(event.target.files ?? [])];
-    event.target.value = "";
+    const input = event.target;
+    const files = [...(input.files ?? [])];
     if (!files.length) return;
     if (key === "portraits") void addPortraits(files); else void take(key, files[0]);
+    // Reset after the selection is consumed so the same file can be rechosen;
+    // cleared on a later tick, so the change event's own selection stays readable.
+    window.setTimeout(() => { input.value = ""; }, 0);
   };
 
   const dragProps = (key: Key | "portraits") => ({
@@ -246,9 +252,12 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const run = async () => {
     const target = mainPhoto?.lm;
+    // A fallback face (no real landmarks found) counts as a face: the run proceeds and
+    // swaps through the centre-region mesh. Only a photo still loading its model, or one
+    // without any face, blocks the run here.
     const missingFace = single
-      ? original.status === "noface" || facePhoto.status === "noface" || original.status === "model" || facePhoto.status === "model" || !original.photo?.faces.length || !facePhoto.photo?.faces.length
-      : group.status === "noface" || group.status === "model" || !group.photo?.faces.length || portraits.some((photo) => !photo.faces.length);
+      ? original.status === "model" || facePhoto.status === "model" || !original.photo?.faces.length || !facePhoto.photo?.faces.length
+      : group.status === "model" || !group.photo?.faces.length || portraits.slice(0, picks.length).some((photo) => !photo.faces.length);
     const items: SwapItem[] = single
       ? original.photo && facePhoto.photo ? [{ source: facePhoto.photo.lm, sourceFace: use, targetFace: replace }] : []
       : picks.map((targetFace, i) => portraits[i] ? { source: portraits[i].lm, sourceFace: portraits[i].face, targetFace } : null).filter((item): item is SwapItem => item !== null);
@@ -302,8 +311,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   };
 
   const stageNames = [ui.stageDetect, ui.stageBlend, ui.stageDone];
-  const slotId = { original: "tgtfile", face: "srcfile", group: "tgtfile" } as const;
-  const slotMark = { original: "tgtfile", face: "srcfile", group: "tgtfile" } as const;
+  const slotId = { original: "tgtfile", face: "srcfile", group: "grpfile" } as const;
+  const slotMark = { original: "tgtfile", face: "srcfile", group: "grpfile" } as const;
   const slotTitle = { original: ui.slotOriginalTitle, face: ui.slotFaceTitle, group: ui.slotGroupTitle };
   const slotPick = { original: ui.slotOriginalPick, face: ui.slotFacePick, group: ui.slotGroupPick };
   const pick = (el: HTMLButtonElement | null, name: string) => { chooseButtons.current[name] = el; };
@@ -318,7 +327,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         const cx = (face.box.x + face.box.w / 2) / photo.lm.width;
         const cy = (face.box.y + face.box.h / 2) / photo.lm.height;
         return (
-          <button key={face.index} type="button" className="fs-ring" data-face-pick="" aria-pressed={on} aria-label={ringLabel(order + 1)}
+          <button key={face.index} type="button" className="fs-ring" data-face-pick="" data-face="" aria-pressed={on} aria-label={ringLabel(order + 1)}
             style={{ left: `${cx * 100}%`, top: `${cy * 100}%` }} onClick={() => onPick(face.index)}>{order + 1}</button>
         );
       })}
@@ -331,7 +340,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     const showRings = filled && (key !== "face" || single);
     return (
       <div className="fs-slot" data-slot={slotMark[key]} data-status={s.status} data-faces={filled ? filled.faces.length : undefined} {...dragProps(key)}>
-        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotId[key]} data-tool-input={slotId[key]} data-input={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
+        <Dropzone over={over === key} file={<input id={slotId[key]} name={slotId[key]} data-tool-input={slotId[key]} data-input={slotId[key]} title={slotId[key]} className="fs-file" type="file" accept={ACCEPT} aria-label={slotTitle[key]} onChange={onInput(key)} />} choose={filled ? ui.slotChange : ui.slotChoose}>
           {filled ? (
             <div className="fs-filled">
               <div className="fs-filled-photo">
@@ -363,8 +372,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const orderIn = (photo: Photo, index: number) => photo.faces.findIndex((f) => f.index === index) + 1;
 
   const portraitsSlot = (
-    <div className="fs-slot fs-slot-list" data-slot="srcfile" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
-      <Dropzone over={over === "portraits"} file={<input id="srcfile" name="srcfile" data-tool-input="srcfile" data-input="srcfile" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
+    <div className="fs-slot fs-slot-list" data-slot="repfile" data-status={portraits.length ? "ok" : "empty"} data-faces={portraits.length || undefined} {...dragProps("portraits")}>
+      <Dropzone over={over === "portraits"} file={<input id="repfile" name="repfile" data-tool-input="repfile" data-input="repfile" title="repfile" className="fs-file" type="file" accept={ACCEPT} multiple aria-label={ui.slotPortraitsTitle} onChange={onInput("portraits")} />} choose={portraits.length ? ui.slotChange : ui.slotChoose}>
         {portraits.length ? (
           <ul className="fs-portraits">
             {portraits.map((photo, order) => (
@@ -388,14 +397,14 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
           </ul>
         ) : (
           <>
-            <label className="fs-drop-label" htmlFor="srcfile" data-nudge={nudge === "portraits" ? "" : undefined}>
+            <label className="fs-drop-label" htmlFor="repFile" data-nudge={nudge === "portraits" ? "" : undefined}>
               <span className="fs-slot-title">{ui.slotPortraitsTitle}</span>
               <span className="fs-slot-note" role="status">{portraitBusy ? ui.slotReading : ui.slotHint}</span>
             </label>
           </>
         )}
       </Dropzone>
-      {portraits.length ? <button type="button" className="fs-link" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("srcfile")?.click()}>{ui.slotAddFace}</button> : null}
+      {portraits.length ? <button type="button" className="fs-link" ref={(el) => pick(el, "portraits")} data-nudge={nudge === "portraits" ? "" : undefined} onClick={() => document.getElementById("repfile")?.click()}>{ui.slotAddFace}</button> : null}
       {portraitNote ? <p className="fs-err" role="status">{portraitNote}</p> : null}
     </div>
   );
@@ -437,7 +446,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         </div>
       ) : null}
       <div className="fs-actions">
-        <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} data-ready={primaryDisabled ? undefined : ""} aria-busy={busy ? "true" : undefined} data-state={phase}>
+        <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} data-ready={primaryDisabled ? undefined : ""} aria-disabled={primaryDisabled ? "true" : "false"} aria-busy={busy ? "true" : undefined} data-state={phase}>
           {label}
         </PrimaryAction>
         <p className="fs-free">{ui.freeLine}</p>
@@ -484,7 +493,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
-    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
+    <div className="fs-tool-root" data-tool={single ? "face-swap-single" : "face-swap-group"} data-capability={single ? "face-swap-single" : "face-swap-group"} data-operation={single ? "swap-face" : "swap-faces"} data-state={toolState} data-tool-output-state={phase}>
       <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={(phase === "done" ? "success" : phase) as "idle" | "working" | "success" | "error"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );

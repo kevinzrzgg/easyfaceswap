@@ -75,6 +75,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       features: ["2,000 swaps a month", "Up to 10 faces per run", "50 batch photos per run", "Exports up to 4096px"],
       billing: "year",
     },
+    {
+      name: "Credit pack",
+      price: "$12",
+      period: "once",
+      terms: "One-time purchase, no subscription.",
+      features: ["250 swaps, never expire", "Up to 5 faces per swap", "Exports up to 2048px"],
+    },
   ];
 
   return (

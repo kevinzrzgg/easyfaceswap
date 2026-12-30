@@ -1,47 +1,20 @@
 {
   "title": "Pricing – Free Face Swap and Paid Plans | Easyfaceswap",
-  "description": "Swap one face free, no sign-up. Pro adds several faces per run and batch photos from $9 a month; Studio adds 2,000 swaps a month at 4,096px.",
+  "description": "Swap one face free, no sign-up. Pro adds several faces per run and batch photos from $9 a month; Studio adds 2,000 swaps a month at 4,096px. Or take a one-time Credit pack of 250 swaps for $12.",
   "h1": "Pricing",
   "heroText": "Easyfaceswap is free for one face per swap, with no sign-up. The plans are for people who swap faces often: several faces in one run, batches of photos at once, and higher export resolution. Pick a monthly plan to start, or a yearly one if you will keep using it.",
   "ctas": [
     {
-      "label": "Start Pro for $1",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "label": "Swap a face free",
+      "href": "/#face-swap",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan is a monthly or yearly subscription; there is no one-time purchase. You can cancel any time.",
+      "body": "Pro and Studio are monthly or yearly subscriptions; the Credit pack is a one-time purchase. You can cancel a subscription any time.",
       "items": [
         {
           "title": "Free",
@@ -49,7 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month, then $9 a month. 300 swaps a month, up to 5 faces per run, 10 batch photos per run, exports up to 2048px. New customers only, once."
+          "body": "$2 for your first month, then $9 a month. 300 swaps a month, up to 5 faces per run, 10 batch photos per run, exports up to 2048px. New customers only, once."
         },
         {
           "title": "Pro yearly",
@@ -62,6 +35,10 @@
         {
           "title": "Studio yearly",
           "body": "$14.92 a month, save 21% against monthly billing. Billed $179 yearly. Same limits as Studio monthly. Best value for regular use."
+        },
+        {
+          "title": "Credit pack",
+          "body": "$12 once, no subscription. 250 swaps to use any time, with the paid features a swap needs: up to 5 faces per swap and exports up to 2048px. Credits never expire."
         }
       ]
     },
@@ -70,20 +47,22 @@
       "title": "What separates the plans",
       "body": "The table lists every limit that differs between the tiers. The free swap's result quality is the same; the plans change how much you can run.",
       "table": {
-        "caption": "Free, Pro and Studio side by side",
+        "caption": "Free, Pro, Studio and the Credit pack side by side",
         "columns": [
           "Feature",
           "Free",
           "Pro",
-          "Studio"
+          "Studio",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$9/mo ($1 first month, then $9/mo)",
-              "$19/mo"
+              "$9/mo ($2 first month, then $9/mo)",
+              "$19/mo",
+              "$12 once"
             ],
             "status": "working",
             "recordKey": "pricing-monthly",
@@ -94,7 +73,8 @@
               "Yearly billing",
               "—",
               "$79/yr ($6.58/mo, save 27%)",
-              "$179/yr ($14.92/mo, save 21%)"
+              "$179/yr ($14.92/mo, save 21%)",
+              "—"
             ],
             "status": "working",
             "recordKey": "pricing-yearly",
@@ -105,7 +85,8 @@
               "Swaps per month",
               "one face per swap",
               "300",
-              "2,000"
+              "2,000",
+              "250 swaps total, no expiry"
             ],
             "status": "working",
             "recordKey": "usage-per-month",
@@ -116,7 +97,8 @@
               "Faces per run",
               "1",
               "5",
-              "10"
+              "10",
+              "5"
             ],
             "status": "working",
             "recordKey": "faces-per-run",
@@ -127,7 +109,8 @@
               "Batch photos per run",
               "—",
               "10",
-              "50"
+              "50",
+              "—"
             ],
             "status": "working",
             "recordKey": "batch-photos",
@@ -138,7 +121,8 @@
               "Max export",
               "browser result",
               "2048px",
-              "4096px"
+              "4096px",
+              "2048px"
             ],
             "status": "working",
             "recordKey": "max-export",
@@ -156,8 +140,12 @@
   ],
   "faq": [
     {
-      "question": "What does the $1 first month include?",
+      "question": "What does the $2 first month include?",
       "answer": "The full Pro plan for your first month: 300 swaps, 5 faces per run, 10 batch photos per run and 2048px exports. It is for new customers, charged once; from month two the plan renews at $9 a month."
+    },
+    {
+      "question": "How does the Credit pack work?",
+      "answer": "It is a one-time $12 purchase: 250 swaps to use whenever you like, with up to 5 faces per swap and exports up to 2048px. Credits never expire and there is nothing to cancel."
     },
     {
       "question": "How do I cancel?",
