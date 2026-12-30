@@ -14,42 +14,42 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "A multiple face swap on a group photo takes four short steps. The group photo you upload is the target photo; the face you want to put in comes from a second photo.",
+      "body": "Upload the group photo and the tool marks every face in it with its own number — nothing is guessed. Tap the face you want replaced, add the portrait to put in, and Swap faces does the rest on your device.",
       "steps": [
         {
           "title": "Upload the group photo",
-          "body": "Drop in the photo with several faces in it. Face detection finds every face and marks it with a number, so nothing is guessed."
+          "body": "Drop it in or choose it. Detection marks each face with a numbered badge and shows the count under the slot. JPG, PNG or WebP up to 15 MB."
         },
         {
           "title": "Pick the face to replace",
-          "body": "Tap the marked face you want swapped. On a photo with multiple faces you choose one, and paid plans can swap several marked faces in a single run."
+          "body": "Tap a marked face; the ring moves to it. The free plan replaces one picked face per run — Pro replaces up to 5 and Studio up to 10, by adding a portrait for each."
         },
         {
           "title": "Add the replacement portrait",
-          "body": "Upload a clear photo of the face that should appear instead. A front-facing portrait gives the cleanest blend."
+          "body": "One portrait per face you are replacing. A front-facing photo with clear eyes and mouth blends best."
         },
         {
           "title": "Compare and download",
-          "body": "The finished swap shows in a before/after slider, and the full-resolution result is yours to download."
+          "body": "The finished group photo opens at a 50/50 slider — drag it to check the blend. Download image saves a PNG with no watermark, and Swap another photo starts over."
         }
       ]
     },
     {
       "id": "what-you-get",
       "title": "What the result looks like",
-      "body": "The swap keeps the picked person's head pose, lighting and position in the group photo, and only the face changes.",
+      "body": "The swap keeps each picked person's head pose, lighting and place in the group photo, and only the face changes.",
       "items": [
         {
           "title": "Every face marked, none skipped",
-          "body": "On a crowded group photo the tool marks each detected face separately, so you swap the right person, not whoever the software guessed."
+          "body": "On a crowded group photo each detected face gets its own numbered badge, so you swap the right person — not whoever the software guessed."
         },
         {
           "title": "Before/after on one screen",
-          "body": "Drag the slider to check the blend against the original before you download anything."
+          "body": "Drag the 50/50 slider across the result to check the blend against the original before you download anything."
         },
         {
           "title": "Nothing uploaded",
-          "body": "The swap runs on your device, so a team photo or family picture stays on your computer."
+          "body": "Detection, blending and the export all run in your browser; a team photo or family picture stays on your device."
         }
       ]
     },
@@ -75,7 +75,7 @@
     {
       "id": "free-vs-paid",
       "title": "One face free, several on a plan",
-      "body": "Swapping one picked face in a group photo is free and needs no account. If the job is a wedding table, a sports team or any photo with multiple faces to replace, the paid plans swap several picked faces in one run, in one batch of photos, at higher export resolution. The [pricing page](/pricing/) lists the exact limits per plan."
+      "body": "Swapping one picked face in a group photo is free, needs no account, and downloads without a watermark. If the job is a wedding table or a whole team, the paid plans replace several picked faces in one run: up to 5 on Pro (from $2 for the first month), up to 10 on Studio, with 250-swap Credit packs from $12 if you only want a batch now and then. The [pricing page](/pricing/) lists the exact limits per plan."
     },
     {
       "id": "responsible-use",
@@ -85,17 +85,17 @@
     {
       "id": "closing",
       "title": "Try it on your own group photo",
-      "body": "The tool is set up for group photos on this page. Pick a marked face and see the swap yourself."
+      "body": "The tool is set up at the top of this page. Upload your group photo, tap the face you want replaced and see the swap yourself."
     }
   ],
   "faq": [
     {
       "question": "Is the multiple face swap free?",
-      "answer": "Yes, for one picked face per swap, with no sign-up. The swap runs on your device and the downloaded result carries no watermark. Replacing several faces in one run is part of the paid plans."
+      "answer": "Yes, for one picked face per run, with no sign-up. The swap runs on your device and the downloaded result carries no watermark. Replacing several picked faces in one run is part of the paid plans."
     },
     {
       "question": "Can I swap more than one face in a group photo?",
-      "answer": "With a paid plan, yes: you pick several marked faces and add a replacement portrait for each, and the tool swaps them all in one run. The free swap covers one picked face per photo."
+      "answer": "With a paid plan, yes: you tap several marked faces and add a replacement portrait for each, and the tool swaps them all in one run — up to 5 on Pro, up to 10 on Studio. The free swap covers one picked face per photo."
     },
     {
       "question": "Why does a swapped face look wrong?",
@@ -103,11 +103,11 @@
     },
     {
       "question": "Are my photos uploaded to a server?",
-      "answer": "No. The swap runs on your device inside the browser, so your group photo and replacement portraits never leave your computer. Only the result you choose to download is saved, by you."
+      "answer": "No. Detection, blending and the export run in your browser, so your group photo and portraits never leave your device. Only the result you choose to download is saved, by you."
     },
     {
       "question": "Can I use a swapped photo of someone else?",
-      "answer": "Only with their consent and only where you have the right to edit and share the photo. A swap used to mislead or harass people is against the terms of use."
+      "answer": "Only with their consent and only where you have the right to edit and share the photo. A swap used to mislead or harass people is against the [terms of use](/terms/)."
     }
   ],
   "schema": {
