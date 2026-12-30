@@ -1,84 +1,187 @@
 {
-  "title": "Multiple Face Swap: Swap a Face in a Group Photo",
-  "description": "Multiple face swap for a group photo. Mark every face, pick the one to replace, and download the result in your browser. The photo stays on your device.",
-  "h1": "Multiple face swap",
-  "heroText": "Multiple face swap for a group photo, in your browser. Upload the group shot, mark every face, pick the one to replace, add a portrait, and download. The photo never leaves this device.",
+  "title": "Multiple Face Swap – Swap Faces in a Group Photo | Easyfaceswap",
+  "description": "Mark every face in a group photo and swap the ones you pick. One face is free, no sign-up, and the swap runs on your device.",
+  "h1": "Multiple Face Swap",
+  "heroText": "Upload a group photo and Easyfaceswap marks every face in it, so you pick exactly which one gets a new face. Swapping one picked face is free, needs no sign-up, and the face swap AI runs on your device — your photos never leave the browser. Paid plans can replace several picked faces in one run.",
   "ctas": [
-    { "label": "Swap faces in my group photo", "href": "/multiple-face-swap/#face-swap", "primary": true }
+    {
+      "label": "Swap a face now",
+      "href": "/",
+      "primary": true
+    }
   ],
   "sections": [
     {
-      "id": "on-this-page",
-      "title": "Group face swap, on this page",
-      "body": "What makes this a group swap is the number of faces in the target photo and the marking step. You mark the faces in the group, then pick which one changes, instead of handing over a single target face. One portrait and one face, with nothing to mark, is the [easy face swap](/) on the home page."
-    },
-    {
-      "id": "mark-and-pick",
-      "title": "Mark the faces, then pick one",
-      "body": "Multiple face swap is two choices, not a batch. First the tool outlines every face it can find — it uses [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), the same on-device face model as the easy face swap. Then you click the outline of the person who should change. Everyone you do not click stays as they were. A shot with three to ten faces and even lighting marks most cleanly.",
-      "table": {
-        "columns": ["Step", "What you do", "What the tool does"],
-        "rows": [
-          { "cells": ["Upload the group photo", "The group photo is the target; pick a shot where each face is large enough to see", "Faces turned away or hidden behind someone are skipped, so nothing is swapped onto them by mistake"] },
-          { "cells": ["Mark every face", "Check each outline; hover or tap a marker to see which person it belongs to before you commit", "Each visible face gets a numbered outline; one that is too small, turned away, or hidden may not mark"] },
-          { "cells": ["Click the face to replace", "One click selects that person; click another outline if you meant someone else", "The rest of the group is left alone"] },
-          { "cells": ["Add the portrait and download", "Add the portrait — the face that should appear on the person you picked", "Swap, compare with the slider, and download a PNG"] }
-        ]
-      }
-    },
-    {
-      "id": "which-groups",
-      "title": "Which group photos mark fully",
-      "body": "A face swap group photo marks fully when every face is large enough to see and nobody is turned past a three-quarter view.",
-      "items": [
-        { "title": "The usual misses", "body": "A dinner table shot where two people face the camera and one is in profile will usually mark the two and miss the profile. Sunglasses, a hand over a mouth, or a face at the edge of the frame are the usual gaps." },
-        { "title": "Face size", "body": "A face under about 150 pixels across cannot carry detail, so crop closer or use a clearer shot of that moment. The longest side is read at up to 1024 pixels." }
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "A multiple face swap on a group photo takes four short steps. The group photo you upload is the target photo; the face you want to put in comes from a second photo.",
+      "steps": [
+        {
+          "title": "Upload the group photo",
+          "body": "Drop in the photo with several faces in it. Face detection finds every face and marks it with a number, so nothing is guessed."
+        },
+        {
+          "title": "Pick the face to replace",
+          "body": "Tap the marked face you want swapped. On a photo with multiple faces you choose one, and paid plans can swap several marked faces in a single run."
+        },
+        {
+          "title": "Add the replacement portrait",
+          "body": "Upload a clear photo of the face that should appear instead. A front-facing portrait gives the cleanest blend."
+        },
+        {
+          "title": "Compare and download",
+          "body": "The finished swap shows in a before/after slider, and the full-resolution result is yours to download."
+        }
       ]
     },
     {
-      "id": "source-portrait",
-      "title": "Which portrait to use as the replacement",
-      "body": "The replacement portrait should be one face, well lit, looking toward the camera, with the face large in the frame. Match the angle to the person you picked: a front-facing portrait on a front-facing group member is the cleanest group face swap.",
-      "image": {
-        "src": "/images/well-lit-portrait.jpg",
-        "alt": "One person looking straight at the camera in soft daylight",
-        "caption": "One face, eyes open, good light: the portrait to use as the replacement."
-      },
+      "id": "what-you-get",
+      "title": "What the result looks like",
+      "body": "The swap keeps the picked person's head pose, lighting and position in the group photo, and only the face changes.",
       "items": [
-        { "title": "What carries over", "body": "A portrait with hair over one eye, a hand on the chin, or a hard shadow will carry that problem into the group shot." },
-        { "title": "Crop to one head", "body": "A photo with several people makes the tool guess which face you meant, so crop it to a single head first." },
-        { "title": "Formats and privacy", "body": "JPEG, PNG and WebP all work, and the portrait is read on this device like the group photo." }
+        {
+          "title": "Every face marked, none skipped",
+          "body": "On a crowded group photo the tool marks each detected face separately, so you swap the right person, not whoever the software guessed."
+        },
+        {
+          "title": "Before/after on one screen",
+          "body": "Drag the slider to check the blend against the original before you download anything."
+        },
+        {
+          "title": "Nothing uploaded",
+          "body": "The swap runs on your device, so a team photo or family picture stays on your computer."
+        }
       ]
     },
     {
-      "id": "hairline-skin-occlusion",
-      "title": "Hairline, skin tone and occlusion",
-      "body": "A group face swap holds up when the hairline, the skin tone and anything covering the face are close between the two photos.",
+      "id": "best-results",
+      "title": "Getting a clean swap",
+      "body": "Face swap quality follows the replacement portrait more than anything else. Three habits cover most of it.",
       "items": [
-        { "title": "Occlusion", "body": "A fringe that crosses the eyebrow, a hat brim, or a hand near the cheek is occlusion: the tool can only replace the face it can see, so the covering stays and can leave a seam." },
-        { "title": "Skin tone", "body": "Skin tone that is much warmer or cooler than the group shot is the other common tell. Pick a portrait taken in similar light." },
-        { "title": "Before you download", "body": "Check the hairline in the comparison slider before you download." }
+        {
+          "title": "Match the head pose",
+          "body": "A replacement portrait taken from a similar angle as the target face blends far better than a profile photo into a front-facing shot."
+        },
+        {
+          "title": "Keep both faces visible",
+          "body": "Faces covered by hair, sunglasses or heavy shadow are hard for any tool, including this one. Pick clear shots when you can."
+        },
+        {
+          "title": "Watch the light",
+          "body": "If the group photo was shot in warm evening light, a replacement portrait in similar light looks natural; a flash-lit one rarely does."
+        }
       ]
     },
     {
-      "id": "background",
-      "title": "The background stays still",
-      "body": "Only the face you picked changes. The room, the chairs, the other people and anything behind the group stay where they were. A multiple face swap that moves the background, or that changes a person you did not click, is a failed one: undo it and pick the outline again. Compare the result with the slider before you download so you can see that the rest of the photo did not move. The group photo and the portrait are read in this browser, in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), and never uploaded; closing the tab clears both."
+      "id": "free-vs-paid",
+      "title": "One face free, several on a plan",
+      "body": "Swapping one picked face in a group photo is free and needs no account. If the job is a wedding table, a sports team or any photo with multiple faces to replace, the paid plans swap several picked faces in one run, in one batch of photos, at higher export resolution. The [pricing page](/pricing/) lists the exact limits per plan."
+    },
+    {
+      "id": "responsible-use",
+      "title": "Use it on photos you may use",
+      "body": "Swap faces only with the consent of the people in the photos, and only for photos you have the right to edit. The short rules are on the [terms of use](/terms/) page."
+    },
+    {
+      "id": "closing",
+      "title": "Try it on your own group photo",
+      "body": "The tool is set up for group photos on this page. Pick a marked face and see the swap yourself."
     }
   ],
   "faq": [
-    { "question": "How do I swap one face in a group photo?", "answer": "Upload the group photo, wait for every face to be marked, click the outline of the person you want to change, add a portrait, and download. Multiple face swap replaces only the face you clicked." },
-    { "question": "What if a face in the group is not marked?", "answer": "Face detection finds faces that are large enough and turned toward the camera. A profile view, a face in deep shadow or a head partly hidden behind another person may not be marked. Try a sharper or brighter copy, or crop closer so that face is larger. The tool cannot invent a face it cannot see." },
-    { "question": "Is a group face swap allowed?", "answer": "When you have consent. Every adult whose face is in either photo should agree to the swap, and the result must not be presented as a real photograph of something that did not happen. The [terms of use](/terms/) set out the full rules." },
-    { "question": "Can I swap every face in the group at once?", "answer": "Not on the free tool. A free run replaces one marked face in one group photo, up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month. Plans that replace several marked faces in one run, each from its own portrait, are on the [pricing page](/pricing/)." }
+    {
+      "question": "Is the multiple face swap free?",
+      "answer": "Yes, for one picked face per swap, with no sign-up. The swap runs on your device and the downloaded result carries no watermark. Replacing several faces in one run is part of the paid plans."
+    },
+    {
+      "question": "Can I swap more than one face in a group photo?",
+      "answer": "With a paid plan, yes: you pick several marked faces and add a replacement portrait for each, and the tool swaps them all in one run. The free swap covers one picked face per photo."
+    },
+    {
+      "question": "Why does a swapped face look wrong?",
+      "answer": "Usually the head pose or lighting of the replacement portrait does not match the target face. Try a portrait taken from a similar angle with similar light, and keep both faces uncovered and in focus."
+    },
+    {
+      "question": "Are my photos uploaded to a server?",
+      "answer": "No. The swap runs on your device inside the browser, so your group photo and replacement portraits never leave your computer. Only the result you choose to download is saved, by you."
+    },
+    {
+      "question": "Can I use a swapped photo of someone else?",
+      "answer": "Only with their consent and only where you have the right to edit and share the photo. A swap used to mislead or harass people is against the terms of use."
+    }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Easyfaceswap Multiple Face Swap",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "Easyfaceswap" }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Easyfaceswap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://easyfaceswap.org/multiple-face-swap/",
+        "description": "Mark every face in a group photo and swap the ones you pick. One face free, no sign-up, runs on your device.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "url": "https://easyfaceswap.org/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "url": "https://easyfaceswap.org/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the multiple face swap free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for one picked face per swap, with no sign-up. The swap runs on your device and the downloaded result carries no watermark. Replacing several faces in one run is part of the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I swap more than one face in a group photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With a paid plan, yes: you pick several marked faces and add a replacement portrait for each, and the tool swaps them all in one run. The free swap covers one picked face per photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a swapped face look wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually the head pose or lighting of the replacement portrait does not match the target face. Try a portrait taken from a similar angle with similar light, and keep both faces uncovered and in focus."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The swap runs on your device inside the browser, so your group photo and replacement portraits never leave your computer. Only the result you choose to download is saved, by you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a swapped photo of someone else?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only with their consent and only where you have the right to edit and share the photo. A swap used to mislead or harass people is against the terms of use."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

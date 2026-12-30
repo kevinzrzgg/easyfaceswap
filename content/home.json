@@ -1,141 +1,193 @@
 {
-  "title": "Easy Face Swap: Swap One Face in Your Browser",
-  "description": "Easy face swap free in your browser. Add a target photo and a source face, swap one face, and download the result. Photos stay on your device.",
-  "h1": "Easy face swap",
-  "heroText": "Easy face swap free, in your browser. Add the target photo, add the face you want on it, and download the result. Face swap AI runs on this device, so the photos never leave it.",
+  "title": "Easy Face Swap Online – Free, No Sign-Up | Easyfaceswap",
+  "description": "Swap a face in any photo right in your browser. Easy Face Swap is free, needs no sign-up, and downloads your finished image with no watermark. Nothing is uploaded.",
+  "h1": "Easy Face Swap Online",
+  "heroText": "Add a source photo and the photo that has the face you want in it, and Easy Face Swap does the rest on your own device. It is free, needs no sign-up, and the finished image downloads with no watermark.",
   "ctas": [
     {
       "label": "Swap a face now",
-      "href": "/#face-swap",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "two-photos",
-      "title": "Two photos, one face",
-      "body": "An easy face swap starts with two photos and ends with one download. The target keeps the pose, the room and the clothes. The source is the face that should appear there. Free face swap on this page is one face in one photo, with nothing to install. A free run exports a PNG up to 1024 pixels on the longest side, with no watermark, and you get 30 of those a month.",
-      "table": {
-        "columns": ["Photo", "What it gives the result", "What makes a good one"],
-        "rows": [
-          { "cells": ["Target photo", "The pose, the room and the clothes", "Front-facing, one clear face; JPEG, PNG or WebP, straight from the camera roll"] },
-          { "cells": ["Source face", "The face that appears on the target", "Well lit, looking at the camera, with the face large in the frame"] }
-        ]
-      }
-    },
-    {
-      "id": "three-steps",
-      "title": "Target, source, then download",
-      "body": "The free face swap on this page is three moves. You stay on the same screen the whole time, and the result is ready moments after you start.",
-      "aside": {
-        "title": "The free run, in numbers",
-        "rows": [
-          { "term": "Photos per run", "text": "One target, one source face" },
-          { "term": "Export", "text": "PNG, up to 1024 pixels on the longest side" },
-          { "term": "Runs a month", "text": "30 free, with no watermark" },
-          { "term": "Upload", "text": "None — the swap runs on this device" }
-        ]
-      },
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three short steps and a finished image. The whole job runs in your browser: face detection finds the faces, the swap is drawn on your device, and the result never touches a server. The face mapping comes from open face-detection research such as [Google's face landmark documentation](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker).",
       "steps": [
         {
-          "title": "Add the target photo",
-          "body": "This is the picture that stays. A front-facing shot with one clear face works best. JPEG, PNG or WebP. Photos can come straight from a phone's camera roll."
+          "title": "Add your source photo",
+          "body": "Pick the photo whose face you want to keep. A clear, well-lit face looking at the camera works best."
         },
         {
-          "title": "Add the source face",
-          "body": "A well-lit portrait, looking at the camera, with the face large in the frame. Easy face swap AI reads this face and places it on the target."
+          "title": "Add the photo to swap into",
+          "body": "This is the target photo: a portrait, a poster, a group shot. Your face lands wherever face detection finds one."
         },
         {
-          "title": "Compare and download",
-          "body": "Swap faces, then use the slider to check the result against the original. Download saves a PNG on this device. Nothing is uploaded."
+          "title": "Compare with the slider",
+          "body": "The result appears next to the original, so you can judge the blend before you keep it."
+        },
+        {
+          "title": "Download the image",
+          "body": "Save the finished photo to your phone or computer. No account, no watermark."
         }
       ]
     },
     {
-      "id": "single-photo",
-      "title": "A cleaner single portrait",
-      "body": "A single face swap looks cleaner when one face fills the frame, the eyes are open and the light is even. Hair over an eye, a hand on the chin, sunglasses or a shadow across the cheek is what usually leaves a seam. Match the source angle to the target. How the result is made, and what to do when it looks wrong, is on the [about page](/about/)."
-    },
-    {
-      "id": "group-link",
-      "title": "A group photo is a different job",
-      "body": "A photo with more than one face belongs on the [multiple face swap](/multiple-face-swap/). That page marks each face so you can pick the one to replace. This page swaps one face in one photo.",
-      "image": {
-        "src": "/images/sample-people.jpg",
-        "alt": "Four friends standing close together in daylight, all looking at the camera",
-        "caption": "Faces turned to the camera in even light give the cleanest swap."
-      }
-    },
-    {
-      "id": "on-your-device",
-      "title": "Nothing leaves your device",
-      "body": "The swap is worked out in your browser: the face model is [MediaPipe's Face Landmarker](https://developers.google.com/mediapipe/tasks/js/face_landmarker), run locally in [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly), so the photos never leave the device. What little the site does keep is in the [privacy policy](/privacy/).",
-      "aside": {
-        "title": "Where each photo goes",
-        "rows": [
-          { "term": "Target and source", "text": "Read in this browser, in WebAssembly" },
-          { "term": "Uploaded", "text": "Nothing — the face model runs locally" },
-          { "term": "The result", "text": "Saved by you, on this device" },
-          { "term": "What the site keeps", "text": "Only what the privacy policy lists" }
-        ]
-      }
-    },
-    {
-      "id": "what-you-can-make",
-      "title": "What people make with it",
-      "body": "An easy face swap here is built for fun and small repairs, not for studio work.",
+      "id": "limitations",
+      "title": "What it does and does not do",
+      "body": "It is a photo tool with honest edges, and knowing them saves you time.",
       "items": [
         {
-          "title": "A meme",
-          "body": "Put a friend's face on a painting, a poster or a film still and send it to the group chat."
+          "title": "One face per free swap",
+          "body": "The free tool replaces one face in one photo per run. To replace several faces in a group photo at once, use the [multiple face swap tool](/multiple-face-swap/)."
         },
         {
-          "title": "A fixed closed eye",
-          "body": "Someone blinked? Take their open-eyed face from the next photo and put it on this one."
+          "title": "Photos only",
+          "body": "Video and GIF swaps are not part of this tool. Nothing on this site promises them."
         },
         {
-          "title": "A new profile picture",
-          "body": "Step into a character's costume or an old portrait and use the result as your avatar."
+          "title": "Made for fun, not retouching",
+          "body": "Blends follow lighting and head angle, but the results are playful edits — memes, cards, fixing a shot of friends — not studio-quality retouching."
+        },
+        {
+          "title": "Hard photos can fail",
+          "body": "A face mostly covered by hair, sunglasses or shadow may not be detected. Try a photo where the face is clearly visible."
+        }
+      ]
+    },
+    {
+      "id": "what-people-use-it-for",
+      "title": "What people swap",
+      "body": "The tool is built for quick, funny edits you can share the same minute.",
+      "items": [
+        {
+          "title": "Meme material",
+          "body": "Put your face in a movie still, a painting or a friend's photo and turn it into a meme in under a minute."
+        },
+        {
+          "title": "Rescue a group photo",
+          "body": "Someone blinked or looked away? Swap in the better face from another shot and download the fixed picture."
+        },
+        {
+          "title": "Cards and costumes",
+          "body": "Birthday cards, party invites and inside jokes between friends."
+        }
+      ],
+      "image": {
+        "src": "/images/group-photo-friends.png",
+        "alt": "A group of friends posing together in a photo",
+        "credit": "Edmond Dantès via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/young-women-embracing-and-men-shaking-hands-in-the-background-8556492/"
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "Your photos stay on your device",
+      "body": "Both photos are read in your browser and processed on your device, so nothing is uploaded and nothing is stored. Some face swap tools keep your uploads on their servers — icons8 Face Swapper stores uploaded images so you can re-download results (read 10 Dec 2026: [icons8 Face Swapper](https://icons8.com/swapper)). This one never receives your files at all."
+    },
+    {
+      "id": "use-it-responsibly",
+      "title": "Use it responsibly",
+      "body": "A swap is only funny when everyone in it is laughing. Swap your own face, or a face you have consent to use, and do not use a result to mislead anyone. The full rules live in the [terms of use](/terms/)."
+    },
+    {
+      "id": "best-results",
+      "title": "Getting a better result",
+      "body": "Two details decide most of the outcome, and both are in your hands before you press swap.",
+      "items": [
+        {
+          "title": "Light beats everything",
+          "body": "A source photo shot in even light gives a cleaner blend than a dark or backlit one."
+        },
+        {
+          "title": "Match the head pose",
+          "body": "When the face in the target photo tilts a similar way to your source face, the swap fits with far less adjustment."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is this face swap free?",
-      "answer": "Yes. No account and no sign-up. Limits and what a paid run adds are on the [pricing page](/pricing/)."
+      "question": "How much does the face swap cost?",
+      "answer": "The single-face swap on this page is free, with no sign-up and no watermark on the download. Paid plans add more: several faces replaced in one run, batch photos, and higher-resolution export. See the pricing page for current plan prices."
     },
     {
-      "question": "What if the photo has more than one face?",
-      "answer": "This page swaps one face. For a group photo, use the [group photo face swap](/multiple-face-swap/)."
+      "question": "How do I get a better result?",
+      "answer": "Start with a source photo where the face is evenly lit and clearly visible. Pick a target photo whose face points a similar direction. If the blend looks off, swap in a cleaner photo before adjusting anything else."
     },
     {
-      "question": "The tool found no face. What now?",
-      "answer": "Crop closer around the head, or use a photo where the face looks at the camera, then run the swap again. JPEG, PNG and WebP work; video and GIF do not."
+      "question": "Can I swap a friend's face?",
+      "answer": "Yes, with their consent. Use photos of yourself or of people who are happy to be in on the joke, and do not use a result to mislead, harass or impersonate anyone."
     },
     {
-      "question": "Can I post a picture I made here?",
-      "answer": "Yes, as long as every person in the picture agreed to the swap. Tell people it is an edit when you share it. Publishing a swap of someone who never agreed breaks the site's rules, which the [terms of use](/terms/) set out."
+      "question": "Does it work on my phone?",
+      "answer": "Yes. Open the page in your phone's browser, add both photos, and the swap runs on your device exactly as it does on a laptop."
     },
     {
-      "question": "Who runs Easyfaceswap?",
-      "answer": "An independent site run by its owner, with no company or team behind the name. The [about page](/about/) explains how the tool works and what it leaves out."
+      "question": "Do I need to install anything?",
+      "answer": "No. Easy Face Swap is a website, not an app: nothing to download or install, no plug-ins. You open the page in a browser, and everything from face detection to the finished download happens there."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Easyfaceswap",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Easyfaceswap"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Easy Face Swap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "url": "https://easyfaceswap.org/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Single-face swap, free, no sign-up"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does the face swap cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The single-face swap on this page is free, with no sign-up and no watermark on the download. Paid plans add more: several faces replaced in one run, batch photos, and higher-resolution export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I swap a friend's face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with their consent. Use photos of yourself or of people who are happy to be in on the joke, and do not use a result to mislead, harass or impersonate anyone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the page in your phone's browser, add both photos, and the swap runs on your device exactly as it does on a laptop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Easy Face Swap is a website, not an app: nothing to download or install, no plug-ins. You open the page in a browser, and everything from face detection to the finished download happens there."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

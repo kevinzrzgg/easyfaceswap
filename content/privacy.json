@@ -1,34 +1,34 @@
 {
   "title": "Privacy Policy | Easyfaceswap",
-  "description": "How Easyfaceswap handles your photos, your account and your messages: free swaps run on your device, paid accounts store an email address, card details stay with Stripe.",
-  "h1": "Privacy Policy | Easyfaceswap",
-  "heroText": "Easyfaceswap collects as little as it can. A free face swap runs on your device and your photos never leave it. Only a paid account, a payment or a message through the contact page creates a record, and this page says what each record holds.",
+  "description": "What Easyfaceswap does with your photos, account email and payments: photos are processed in your browser, nothing is uploaded, and no tracking cookies are used.",
+  "h1": "Privacy Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "on-your-device",
-      "title": "Photos in the free tool",
-      "body": "The free face swap works in your browser. Face detection, the swap and the download all happen on your device, so the photos you drop in are not uploaded, stored or seen by anyone. Closing the page discards them."
+      "id": "photos-you-use",
+      "title": "Photos you give the tool",
+      "body": "Your source photo and target photo are processed in your own browser, on your device. They are not uploaded to a server, not kept after the swap, and not used for anything else. When you close the page, they are gone."
     },
     {
-      "id": "account",
-      "title": "Your paid account",
-      "body": "A paid plan needs a sign-in, which is an email address and a login. The account also holds your plan, how many swaps it has used this month and the settings of your runs. Paid runs are processed on the site's servers, and the photos from them are used only to make your result."
+      "id": "account-email",
+      "title": "Account email",
+      "body": "If you sign in to buy a plan, the site keeps your email address to run sign-in, hold your purchase records and send the receipts and notices that go with them. It is kept while your account is open and deleted on request."
     },
     {
       "id": "payments",
       "title": "Payments",
-      "body": "Checkout is handled by Stripe. Card numbers go to Stripe and never to Easyfaceswap, which keeps only a receipt reference, the plan and the amount."
+      "body": "Checkout is handled by a hosted payment provider. Your payment details go to that provider and are never held by this site. The checkout states any tax that applies."
     },
     {
-      "id": "messages",
-      "title": "Messages and cookies",
-      "body": "A message sent through the contact page, with any photos attached, is kept so it can be answered. The site sets only the cookies that keep you signed in and remember your plan; it shows no advertising trackers."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses only the cookies that sign-in and checkout need. There are no advertising or tracking cookies. To withdraw that consent, clear this site's cookies in your browser."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can ask for a copy of what is stored about you, correct it or have it deleted, including your account and your photos. Write through the form on the [contact page](/contact/) from the address you signed in with. What the site may and may not do with your photos is set out in the [terms of use](/terms/)."
+      "id": "rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask for your account email to be deleted, or ask anything about how your data is handled, through the contact page. The message form is the fastest way to reach the owner."
     },
     {
       "id": "your-files",
@@ -47,6 +47,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Easyfaceswap"
-    }
+    },
+    "url": "https://easyfaceswap.org/privacy/"
   }
 }

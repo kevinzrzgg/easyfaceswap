@@ -1,73 +1,51 @@
 {
   "title": "Contact Easyfaceswap",
-  "description": "Tell Easyfaceswap about a face swap result that looks wrong, a missing feature, a billing question or a privacy request, and what to include so it can be answered.",
+  "description": "Write to Easyfaceswap about a wrong result, a missing feature, a billing question or a privacy request, and what to include so it can be answered.",
   "h1": "Contact Easyfaceswap",
-  "heroText": "Write through the form on this page. Messages reach the person who runs Easyfaceswap and are kept until they are answered. Say which photo, which plan or which page you mean, and you get a reply that deals with that exact case.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
+      "id": "what-to-write",
       "title": "What to write about",
-      "body": "Four kinds of message come up most. Each one is answered faster when it carries the details listed under it.",
+      "body": "The message form below reaches the site's owner directly. Write in English, and include what the message needs so it can be acted on.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Attach the photos and say what you expected instead.",
-          "include": [
-            "The original photo and the face photo you used",
-            "What you expected: a seam at the jaw, the wrong tone, or a face that was skipped",
-            "Whether it was one face or a group photo"
-          ]
+          "body": "Describe the photos you used and the result you expected. Which face, what lighting, what went wrong — that is enough to reproduce the problem."
         },
         {
-          "title": "A feature you need",
-          "body": "Describe the job, not the button.",
-          "include": [
-            "For example, swapping three faces in a wedding photo or exporting a poster-size image",
-            "How often you would use it"
-          ]
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. Feature requests shape what gets built next."
         },
         {
-          "title": "A plan or billing question",
-          "body": "Tell us which charge it was.",
-          "include": [
-            "The plan named on your receipt and the date of the charge",
-            "For a refund request, the reason in one line"
-          ]
+          "title": "A billing or plan question",
+          "body": "Include the email you signed in with and, for a charge, roughly when it happened. You can also check current plans on the pricing page."
         },
         {
-          "title": "A privacy request",
-          "body": "Say what you want done.",
-          "include": [
-            "Your account or your photos deleted, or a copy of what is stored",
-            "The address you signed in with, so the request can be matched"
-          ]
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email the account uses. See the privacy policy for what the site does and does not hold."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Some requests do not belong here.",
-      "items": [
-        {
-          "title": "Permission to use someone's face",
-          "body": "The site cannot grant it. Consent is between you and the person in the photo, as the terms explain."
-        },
-        {
-          "title": "Your account with another site",
-          "body": "Passwords, plans and refunds for other face swap tools belong to those services."
-        },
-        {
-          "title": "Removing content from other websites",
-          "body": "A swapped image posted somewhere else has to be taken down by the site that hosts it."
-        }
-      ]
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Requests to swap a face without the person's consent, or to make content that misleads, harasses or impersonates someone, are refused. A result that a paid plan does not include — such as replacing many faces in one run — is a plan question, not a bug."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Easyfaceswap"
+    "@type": "Article",
+    "headline": "Contact Easyfaceswap",
+    "author": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "url": "https://easyfaceswap.org/contact/"
   }
 }

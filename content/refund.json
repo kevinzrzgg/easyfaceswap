@@ -1,50 +1,34 @@
 {
-  "title": "Refunds and Cancellations | Easyfaceswap",
-  "description": "What to do if a payment to Easyfaceswap looks wrong: how to stop a renewal, and what to include in a refund request through the contact form.",
-  "h1": "Refunds and cancellations",
-  "heroText": "If a payment from Easyfaceswap on your card statement looks wrong, or a paid plan did not give you what you came for, write to us through the form on the contact page and we will look at it.",
-  "ctas": [
-    {
-      "label": "Write about a charge",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy | Easyfaceswap",
+  "description": "How cancellations and refunds work on Easyfaceswap: cancel any time, what happens to the period you paid for, and how to ask for a refund.",
+  "h1": "Refund Policy",
+  "heroText": "You can cancel a plan any time, and this page explains what that means for the money you already paid.",
+  "ctas": [],
   "sections": [
     {
-      "id": "before-the-renewal",
-      "title": "Before the renewal",
-      "body": "A monthly or yearly plan renews at the end of its period until you cancel. Cancel before the renewal date and nothing further is charged; the plan then runs to the end of what you already paid for. Prices and periods for each plan are on the [pricing page](/pricing/)."
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel from your account at any time. Your plan stays active until the end of the period you paid for, the tool keeps working at plan level until then, and nothing is charged again after that. Cancelling does not delete your account."
     },
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "A message with these details can be answered without back-and-forth.",
-      "items": [
-        {
-          "title": "The payment",
-          "body": "The date, the amount and the email address you used at checkout."
-        },
-        {
-          "title": "The plan",
-          "body": "Which plan you bought and whether it was the monthly or the yearly one."
-        },
-        {
-          "title": "The problem",
-          "body": "For a result that went wrong: the photo you started from, which face you picked, and what you expected instead. Say if the face was turned to the side rather than a straight head pose."
-        }
-      ]
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Refunds are judged case by case. A renewal charge you did not want, a plan that never worked for you, or a double charge are the clearest refund cases. Tell us what happened through the form on the [contact page](/contact/), with the email your plan is under and the date of the charge, and we will answer there. Payments are processed by Stripe, so an approved refund is returned to the card you paid with."
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "A charge from another face swap website belongs to that site, and a dispute already opened with your bank or card issuer is decided by them. How the tool and its results may be used is set out in the [terms of use](/terms/)."
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "The free swap needs no account and shows what the tool produces, so try it first. The exact limits of each plan are on the [pricing page](/pricing/), and the billing rules are in the [terms of use](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds and Cancellations",
-    "url": "https://site.example/refund/"
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap",
+      "url": "https://easyfaceswap.org/"
+    }
   }
 }

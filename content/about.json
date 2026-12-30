@@ -1,90 +1,43 @@
 {
   "title": "About Easyfaceswap",
-  "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
+  "description": "Who runs Easyfaceswap, how a face swap result is made on your device, and how to reach the person behind the site.",
   "h1": "About Easyfaceswap",
-  "heroText": "Easyfaceswap is a free tool for anyone who wants to put a face into another photo and share the result a few minutes later. It is made for a phone as much as for a computer, and you can [start a swap on the home page](/).",
-  "ctas": [
-    {
-      "label": "Start a face swap",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "",
+  "ctas": [],
   "sections": [
+    {
+      "id": "opening",
+      "title": "What this site is",
+      "body": "Easyfaceswap is an independent site run by its owner — no company, no team, no outside investors. It does one thing: photo face swap. You bring two photos, the tool puts one face where the other photo's face is, and you download the result."
+    },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The tool reads two pictures and writes a third, all inside your browser.",
-      "items": [
-        {
-          "title": "What it reads",
-          "body": "The original photo and a second photo holding the replacement face. Both stay in the browser's memory and are dropped when the page closes."
-        },
-        {
-          "title": "Where it runs",
-          "body": "On your own phone or computer. A detection model finds the points of each face, and the site's own warp-and-blend fits one onto the other."
-        },
-        {
-          "title": "What it returns",
-          "body": "The edited photo with a before/after slider over it and an image you can download."
-        },
-        {
-          "title": "What it needs",
-          "body": "A recent browser such as Chrome or Edge. In an older one the face detection does not start."
-        }
-      ]
+      "body": "The tool reads your source photo and your target photo, finds the faces with face detection, and draws the swap on your own device in the browser. Your files are never uploaded or stored, and the result is a finished image you download. This is why the tool needs a reasonably current browser — Chrome, Edge, Firefox or Safari — and why an older phone may be too slow to run it."
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What it does not do",
-      "body": "The site leaves some jobs out on purpose. A single face swap looks cleaner when one face fills the frame, the eyes are open and the light is even. Hair over an eye, a hand on the chin, sunglasses or a shadow across the cheek is what usually leaves a seam, and a blurred source stays blurred. The longest side is read at up to 1024 pixels, and the download is a PNG you can compare against the original. It runs in a current browser such as Chrome or Edge; an old one stops before the first swap. If a result looks wrong, send the two photos and the result you expected through the [contact form](/contact/). The swap itself is worked out in your browser, the arrangement [an open guide to running models in a browser](https://onnxruntime.ai/docs/tutorials/web/) calls safer because the data never leaves the device. Closing the tab clears both photos.",
-      "items": [
-        {
-          "title": "Video and GIF",
-          "body": "Only still photos are swapped."
-        },
-        {
-          "title": "Studio realism",
-          "body": "Results are made for fun and quick fixes, not for passing as untouched photos."
-        },
-        {
-          "title": "Advertising",
-          "body": "The site sets no advertising cookies and counts use only in aggregate."
-        }
-      ]
+      "id": "what-it-returns",
+      "title": "What you get, honestly",
+      "body": "Results are made to be fun and shareable. Blends follow the lighting and head angle of the target photo, but this is not a retouching studio, and nothing here claims studio quality. If a result looks wrong, try a cleaner source photo."
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "Easyfaceswap is an independent site run by its owner. It is not affiliated with any photo editor or AI company named on these pages; to ask something or report a misuse, write through the [contact form](/contact/)."
+      "title": "Who runs it and how to reach them",
+      "body": "The site is run by its owner, who built it for people who want a quick, free swap without handing their photos to a server. Questions, a result that looks wrong, or a missing feature: write through the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/about/#article",
-        "headline": "About Easyfaceswap",
-        "description": "Who runs Easyfaceswap, how the face swap works in your browser, and why your photos never leave your device.",
-        "author": {
-          "@type": "Organization",
-          "@id": "https://site.example/#org",
-          "name": "Easyfaceswap",
-          "url": "https://site.example/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://site.example/#org",
-          "name": "Easyfaceswap",
-          "url": "https://site.example/"
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://site.example/about/"
-        },
-        "inLanguage": "en"
-      }
-    ]
+    "@type": "Article",
+    "headline": "About Easyfaceswap",
+    "author": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Easyfaceswap"
+    },
+    "url": "https://easyfaceswap.org/about/"
   }
 }
