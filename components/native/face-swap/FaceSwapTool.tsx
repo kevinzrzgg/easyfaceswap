@@ -228,8 +228,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const press = () => {
     if (busy) { cancelled.current = true; return; }
-    if (ready && !limit && !blocked) { void run(); return; }
     if (limit || blocked) return;
+    if (ready) { void run(); return; }
     const first = !single
       ? !filled(group) ? "group" : picks.length === 0 ? "group-pick" : "portraits"
       : !filled(original) ? "original" : "face";
@@ -237,6 +237,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     el?.focus(); el?.scrollIntoView({ block: "center", behavior: "smooth" });
     setNudge(first);
     window.setTimeout(() => setNudge(null), 1200);
+    // The press always answers: with a photo missing, say so where the visitor is looking.
+    setPhase("error");
+    setError({ where: "run", code: "missing" });
   };
 
   const run = async () => {
@@ -432,13 +435,17 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         </div>
       ) : null}
       <div className="fs-actions">
-        <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} aria-disabled={primaryDisabled ? "true" : undefined} aria-busy={busy ? "true" : undefined} data-state={phase}>
+        <PrimaryAction className="fs-primary" data-tool-primary="" data-tool-action="primary" data-jtbd-action="" onClick={press} data-ready={primaryDisabled ? undefined : ""} aria-busy={busy ? "true" : undefined} data-state={phase}>
           {label}
         </PrimaryAction>
         <p className="fs-free">{ui.freeLine}</p>
       </div>
       {error && error.where === "run" ? (
-        <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+        error.code === "missing" ? (
+          <p className="fs-err fs-run-error" role="alert"><strong>{ui.btnAddBoth}</strong> {ui.errMissingHint}</p>
+        ) : (
+          <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+        )
       ) : null}
       <OfferProof />
     </div>

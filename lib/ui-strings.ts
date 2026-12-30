@@ -73,6 +73,7 @@ const en = {
   btnCancel: "Cancel",
   errGone: "The result is no longer in memory.",
   errGeneric: "The swap could not be finished.",
+  errMissingHint: "The swap needs both photos: the source portrait and the photo to put the face in. Load the other one and swap again.",
   retry: "Try again",
   freeLine: "Free, no sign-up, no watermark — your photos never leave your device.",
   loadSample: "Try it with sample photos",
