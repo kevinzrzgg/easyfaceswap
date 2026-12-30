@@ -228,7 +228,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
 
   const press = () => {
     if (busy) { cancelled.current = true; return; }
-    if (limit || blocked) return;
+    // Every press answers: a blocked press ends in a terminal error state, never a silent return.
+    if (limit) { setPhase("error"); setError({ where: "run", code: "limit" }); return; }
+    if (blocked) { setPhase("error"); setError({ where: "run", code: "onelimit" }); return; }
     if (ready) { void run(); return; }
     const first = !single
       ? !filled(group) ? "group" : picks.length === 0 ? "group-pick" : "portraits"
@@ -442,9 +444,13 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
       </div>
       {error && error.where === "run" ? (
         error.code === "missing" ? (
-          <p className="fs-err fs-run-error" role="alert"><strong>{ui.btnAddBoth}</strong> {ui.errMissingHint}</p>
+          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{ui.btnAddBoth}</strong> {ui.errMissingHint}</p>
+        ) : error.code === "limit" ? (
+          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine}</p>
+        ) : error.code === "onelimit" ? (
+          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{ui.btnOneAtATime}</strong> {ui.proMany}</p>
         ) : (
-          <p className="fs-err fs-run-error" role="alert">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
+          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
         )
       ) : null}
       <OfferProof />
