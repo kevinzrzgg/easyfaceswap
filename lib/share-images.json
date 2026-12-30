@@ -1,8 +1,8 @@
 {
-  "/images/sample-people.jpg": {
-    "src": "/images/derived/share/sample-people.eb344371.1200x630.jpg",
+  "/images/group-photo-friends.png": {
+    "src": "/images/derived/share/group-photo-friends.605d2f1a.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "eb344371d92dfca3b6e344840f6b5f696bb8e9cabad70aa453b0d3dc03e4829e"
+    "sha": "605d2f1a85701c99c2deb435162e545566bd3b4f1c419595af45712ea102bcea"
   }
 }

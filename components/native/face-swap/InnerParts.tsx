@@ -8,7 +8,7 @@ export type Sec = {
   body: string;
   items?: { title?: string; body: string; include?: string[] }[];
   steps?: { title?: string; body: string }[];
-  table?: { columns?: string[]; rows?: { cells: string[]; status?: string }[] };
+  table?: { columns?: string[]; rows?: { cells: string[]; status?: string }[]; caption?: string; lastCheckedAt?: string };
 };
 export type Page = {
   h1?: string;
@@ -17,6 +17,7 @@ export type Page = {
   heroText?: string;
   sections: Sec[];
   faq?: { question: string; answer: string }[];
+  ctas?: { label: string; href?: string; primary?: boolean }[];
 };
 
 export function PageLead({ text }: { text?: string }) {
@@ -25,7 +26,7 @@ export function PageLead({ text }: { text?: string }) {
 }
 
 /** Sections in the approved order; each is rendered from its own shape. */
-export function Sections({ sections, skip = [] as string[] }: { sections: Sec[]; skip?: string[] }) {
+export function Sections({ sections, skip = [] as string[], checkedNote }: { sections: Sec[]; skip?: string[]; checkedNote?: string }) {
   return (
     <>
       {sections.filter((s) => !skip.includes(s.id)).map((s) => (
@@ -62,6 +63,7 @@ export function Sections({ sections, skip = [] as string[] }: { sections: Sec[];
           {s.table && s.table.rows && (
             <div className="ip-table-wrap">
               <table className="ip-table">
+                {s.table.caption ? <caption className="ip-table-cap">{s.table.caption}</caption> : null}
                 {s.table.columns && (
                   <thead>
                     <tr>
@@ -79,6 +81,11 @@ export function Sections({ sections, skip = [] as string[] }: { sections: Sec[];
                   ))}
                 </tbody>
               </table>
+              {s.table.lastCheckedAt ? (
+                <p className="ip-table-note">
+                  {checkedNote ?? ""} <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>
+                </p>
+              ) : null}
             </div>
           )}
         </section>

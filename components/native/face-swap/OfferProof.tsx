@@ -32,6 +32,7 @@ export function OfferProof() {
     return () => { cancelled = true; };
   }, []);
 
+  if (count === 0) return null;
   const line = ui.proofResults.replace("{n}", String(count));
   return (
     <p className="fs-note" data-shipsite-proof="usage">

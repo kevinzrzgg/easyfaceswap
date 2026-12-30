@@ -5,43 +5,21 @@
   "heroText": "Easyfaceswap is free for one face per swap, with no sign-up. The plans are for people who swap faces often: several faces in one run, batches of photos at once, and higher export resolution. Pick a monthly plan to start, or a yearly one if you will keep using it.",
   "ctas": [
     {
-      "label": "Start Pro for $1",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Start swapping free",
+      "href": "/#face-swap",
+      "primary": true
     },
     {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "label": "See the plans",
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan is a monthly or yearly subscription; there is no one-time purchase. You can cancel any time.",
+      "body": "Every paid plan is a monthly or yearly subscription. You can cancel a subscription any time. Paid plans are not on sale yet — they are listed here with their exact terms, marked Coming soon.",
       "items": [
         {
           "title": "Free",
@@ -49,7 +27,7 @@
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month, then $9 a month. 300 swaps a month, up to 5 faces per run, 10 batch photos per run, exports up to 2048px. New customers only, once."
+          "body": "$2 for your first month, then $9 a month. 300 swaps a month, up to 5 faces per run, 10 batch photos per run, exports up to 2048px. New customers only, once."
         },
         {
           "title": "Pro yearly",
@@ -82,7 +60,7 @@
             "cells": [
               "Price",
               "$0",
-              "$9/mo ($1 first month, then $9/mo)",
+              "$9/mo ($2 first month, then $9/mo)",
               "$19/mo"
             ],
             "status": "working",
@@ -156,7 +134,7 @@
   ],
   "faq": [
     {
-      "question": "What does the $1 first month include?",
+      "question": "What does the $2 first month include?",
       "answer": "The full Pro plan for your first month: 300 swaps, 5 faces per run, 10 batch photos per run and 2048px exports. It is for new customers, charged once; from month two the plan renews at $9 a month."
     },
     {
@@ -173,7 +151,7 @@
     },
     {
       "question": "Do I need an account for the free swap?",
-      "answer": "No. One face per swap is free with no sign-up. An account is only needed for a paid plan, which adds several faces per run and batch photos."
+      "answer": "No. One face per swap is free with no sign-up. A paid plan adds several faces per run and batch photos."
     }
   ],
   "schema": {
