@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-28 · Easyfaceswap 视觉方向定稿：莓红 #B3123A 整幅地面 + 奶油工具卡 + 亮黄 #FFD23F 缝线笑脸签名（logo 与工具卡中缝/结果对比滑块共用同一黄缝意象）；品牌字体 Baloo 2 / Nunito Sans；无阴影，靠色阶分层。 — why: 设计契约已通过 check_design 并画过首屏；后续 build/repair 必须沿用，不要重开方向。 (from run_038c15b2-10e-design)
 
 ## Open issues
+- 2026-12-30 · 设计契约已通过 check_design（passes:true）且本轮已重画首屏 render 1：莓红地面+奶油工具卡+黄缝滑块；上轮三处残留（"1." 标签、合照图整栏宽、滑块 50% 数值标签）与手机页眉换行、working 态隐藏下载按钮均已在本轮草稿修复，后续 build 直接沿用草稿，不要重画。 — why: 渲染次数已用完（renders_left=0）；草稿即交付基准。 (from run_4e15467a-cab-design)
 - 2026-12-30 · 首屏画稿定稿并已修正三处细节（去掉"1 ·"中点标签改"1."、合照图改整栏宽、结果滑块加 50% 可见数值标签）；契约与画稿一致，可交付构建。 — why: render 1 已画完不再重画（renders_left=0）；5 处 edit 已应用到草稿（t2.13 之后一次）。 (from run_3c04107e-ae2-design)
 - 2026-12-30 · QA keeps finding: route-1:jtbd-e2e-failed:swap-face:face-swap-single:sample:sample-swap:acceptance_failed:face-swap-single:sample-swap: ".ss-tool" data-state="success" — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_3c22e71f-ee5-infra-qa)
 - 2026-12-28 · run_7892096b-f73 从未部署：FaceSwapTool.tsx 360 行引用未定义的 slotName（TS2304），已交新工程师轮修复，修复范围还包括 site-config toolPromises[0] 缩到 ≤240 字符（与 jtbd 同步）。 — why: 构建检查只卡在这一处编译错误，其余管线步骤全部通过；属未完成的补丁而非计划或设计问题。 (from run_7892096b-f73)
