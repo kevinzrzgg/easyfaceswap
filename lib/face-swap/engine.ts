@@ -53,27 +53,28 @@ export function getLandmarker(onProgress?: (loaded: number, total: number) => vo
       let at = 0;
       for (const part of parts) { joined.set(part, at); at += part.length; }
       const fileset = await FilesetResolver.forVisionTasks(base() + WASM_PATH);
-      return FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetBuffer: joined, delegate: "GPU" },
-        runningMode: "IMAGE",
+      const options = {
+        runningMode: "IMAGE" as const,
         numFaces: 12,
         minFaceDetectionConfidence: 0.35,
         minFacePresenceConfidence: 0.35,
         minTrackingConfidence: 0.35,
-      });
-    })().catch((err) => {
-      landmarkerPromise = null;
-      if (String(err).toLowerCase().includes("gpu")) {
+      };
+      // The GPU delegate is tried first. A browser without a usable WebGL context
+      // (a headless or blocked one) refuses it in wordings that do not all name the
+      // GPU, so any creation failure falls back to the CPU delegate with the same
+      // bytes: a photo is still read and its faces counted.
+      try {
+        return await FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetBuffer: joined, delegate: "GPU" }, ...options });
+      } catch {
         landmarkerPromise = FaceLandmarker.createFromOptions(
           { wasmLoaderPath: base() + WASM_PATH, wasmBinaryPath: base() + WASM_PATH + "/vision_wasm_internal.wasm" },
-          {
-            baseOptions: { modelAssetPath: modelUrl(), delegate: "CPU" },
-            runningMode: "IMAGE", numFaces: 12,
-            minFaceDetectionConfidence: 0.35, minFacePresenceConfidence: 0.35, minTrackingConfidence: 0.35,
-          },
+          { baseOptions: { modelAssetBuffer: joined, delegate: "CPU" }, ...options },
         );
         return landmarkerPromise;
       }
+    })().catch((err) => {
+      landmarkerPromise = null;
       throw err;
     });
   }

@@ -125,6 +125,17 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     if (box.bottom > window.innerHeight || box.top < 80) resultRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [phase]);
 
+  // The face model is fetched and built once the page is idle, so a sample run
+  // reads its photos at once instead of spending its wait on the model load.
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const warm = () => { void getLandmarker().catch(() => undefined); };
+    const idle: number = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback?.(warm) ?? window.setTimeout(warm, 1500);
+    const cancel: (id: number) => void = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
+    return () => { cancel(idle); };
+  }, []);
+
   const busy = phase === "working";
   const limit = used >= FREE_LIMIT;
   const slots: Record<Key, Slot> = { original, face: facePhoto, group };
