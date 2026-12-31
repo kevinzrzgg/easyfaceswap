@@ -160,7 +160,7 @@ function stripeKey(env) {
 }
 function webhookSecret(env) {
   if (env.SHIPSITE_ENVIRONMENT === "production") return String(env.STRIPE_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
-  return String(env.STRIPE_TEST_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
+  return String(env.STRIPE_TEST_WEBHOOK_SECRET ?? env.PAYMENT_TEST_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
 }
 
 async function stripe(env, method, path, params) {
@@ -407,7 +407,7 @@ async function webhook(request, env) {
   try { event = JSON.parse(payload); } catch { return json(400, { error: "invalid signature" }); }
   const out = await fulfillStripeEvent(event, env);
   if (out === false) return json(500, { error: "fulfillment_failed" });
-  return json(200, { received: true });
+  return json(200, out ?? { received: true });
 }
 
 async function payReturn(request, env) {
