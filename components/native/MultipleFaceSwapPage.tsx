@@ -1,4 +1,5 @@
 import { HeroTool } from "@/components/Layout";
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import FaceSwapTool from "@/components/native/face-swap/FaceSwapTool";
 import { CopySection, Faq, ToolClosing } from "@/components/native/face-swap/PageParts";
@@ -24,6 +25,10 @@ export default function MultipleFaceSwapPage({ content }: MultipleFaceSwapPagePr
         {content.sections.filter((section) => section.id !== "closing").map((section) => (
           <CopySection key={section.id} section={section} tool={TOOL} />
         ))}
+        <p className="fs-figure-link">
+          Working in Photoshop instead? The <Link href="/face-swap-in-photoshop/">face swap in Photoshop guide</Link> walks
+          through the layer-mask workflow step by step.
+        </p>
         <Faq items={content.faq ?? []} />
         {closing ? <ToolClosing id={closing.id} title={closing.title} text={closing.body} tool={TOOL} label={ui.btnSwap} /> : null}
       </main>

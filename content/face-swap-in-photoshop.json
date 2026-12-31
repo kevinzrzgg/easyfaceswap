@@ -1,0 +1,114 @@
+{
+  "title": "Easy Face Swap in Photoshop: Steps + 1-Minute Browser Way",
+  "description": "Swap a face in Photoshop with the layer-mask workflow, or do the same swap faster in the browser: no install, no sign-up, blend checkable before you download.",
+  "h1": "Easy Face Swap in Photoshop: The Layer-Mask Way, and the 1-Minute Browser Way",
+  "heroText": "An easy face swap in Photoshop comes down to one workflow: the replacement face goes on its own layer above the target photo, a layer mask hides everything but the face, and you blend edges and skin tone until the join disappears. This page shows both routes to the same result: the full manual workflow, step by step, for anyone who wants pixel-level control, and the same job done in the browser with Easyfaceswap — no install, no sign-up, and the blend checkable on a before/after slider before you download. Your photos never leave your device on either route, and the worked example in the middle of the page lets you run the browser swap yourself on editable sample images before touching your own photos.",
+  "ctas": [
+    {
+      "label": "Swap a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Swap several faces in a group photo",
+      "href": "/multiple-face-swap/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "photoshop-short-answer",
+      "title": "Face swap in Photoshop: the short answer",
+      "body": "The manual method is a three-part move. You place the source photo — the one whose face you want to keep — as its own layer on top of the target photo, the picture that keeps everything else. Then you add a layer mask to the top layer and paint away everything except the face, so the target's body, background and lighting stay untouched underneath. Finally you blend: soften the mask edges, nudge colour and brightness until the two skins match, and the new face sits inside the old head. This is the workflow every easy face swap in Photoshop tutorial teaches, because it is the reversible one — nothing is ever permanently erased.\n\nHow long it takes depends almost entirely on the two photos. With a clean front-facing portrait and a target shot in similar light, the whole job is a handful of steps and a careful eye. Loose hair, glasses, a turned head or clashing colour temperature turn it into per-pixel work, and that is where the sitting gets long. First-timers should plan a focused editing session rather than expecting a single click — the steps themselves are simple; the patience lives in the blending.\n\nIt suits people who already live in the app: anyone comfortable with layers and masks, working on a photo they are editing there anyway, or needing control down to individual strands. If that is not you, an easy face swap in Photoshop is still learnable — the steps below are written for exactly that — but the browser route later on this page does the same job without the learning curve."
+    },
+    {
+      "id": "photoshop-steps",
+      "title": "Photoshop steps: place, mask, blend",
+      "body": "Six steps cover the whole job. The terms you will meet — layer, layer mask, Free Transform, opacity, feathering, adjustment layer, flatten — are named where they appear, so you can follow the names rather than hunting for menu positions, which shift between releases. Work on copies of your photos, and save the layered file before you flatten it, so the edit always stays reversible.",
+      "items": [
+        {
+          "title": "Place the source photo as a layer",
+          "body": "Open the target photo first. Then bring in the portrait whose face you want to keep: dragging the file onto the canvas lands it as a new layer above the background, or use the Place command for the same result. Do not crop or erase anything yet — everything in this workflow is additive, and the mask comes later."
+        },
+        {
+          "title": "Align head pose and scale",
+          "body": "With the face layer selected, open Free Transform and shrink, rotate and stretch until the new face covers the old one: eyes over eyes, mouth over mouth, similar width. Dropping the layer's opacity to about half for a moment makes both faces visible at once, which turns guesswork into alignment. Get the angle right before anything else — a slightly tilted replacement face is the fault that shows up most later."
+        },
+        {
+          "title": "Add a layer mask",
+          "body": "Select the face layer and add a layer mask. A mask hides parts of the layer without deleting them — paint black on the mask to hide, paint white to bring back — which is why the whole workflow can be undone at any point. Erasing the layer directly also works, but one over-enthusiastic eraser stroke and the original pixels are gone for good."
+        },
+        {
+          "title": "Mask out everything but the face",
+          "body": "On the mask, paint black over hair, ears, neck and background so only the face region survives: roughly eyes to mouth, cheekbone to cheekbone. Use a soft-edged brush and keep the careful work away from the boundaries — those get feathered in the blending step. If the replacement face turns out smaller than the area it must cover, go back to Free Transform rather than stretching skin with the brush."
+        },
+        {
+          "title": "Blend skin tone and edges",
+          "body": "This is the craft. Feather the mask edges — a brush with low hardness, or a feathered selection — so no hard rim separates the two skins. Then match colour and brightness: a Hue/Saturation or Curves adjustment layer, clipped so it affects only the face layer, lets you warm, cool, lighten or darken the new face until it belongs to the target photo's light. Judge the blend zoomed in on the jawline and hairline, then zoom out to normal size, where flaws actually show."
+        },
+        {
+          "title": "Flatten and download",
+          "body": "When the blend holds up at normal zoom, flatten the image, or export straight to a JPEG or PNG copy and keep the layered file for later tweaks. The exported copy is the result you share; the layered file is the one you keep. If the blend does not hold up, the next section explains the two reasons it usually doesn't."
+        }
+      ]
+    },
+    {
+      "id": "pose-light-hair",
+      "title": "Where Photoshop fights back: pose, light, hair",
+      "body": "The steps are easy; the photos are not always. Three mismatches account for nearly all the time beginners lose.\n\nHead pose. A face photographed straight-on will not sit naturally in a target photo where the head is turned three-quarters, and no amount of mask painting fixes it — the geometry is simply wrong. Free Transform can rotate and squash, but a rotated face reads as distortion, not as a turned head. The fix is choosing a better source portrait, not more editing.\n\nLighting. If the target photo was shot in warm window light and the replacement portrait in cool overhead light, the new face glows or greys against the scene. Adjustment layers pull colour and brightness part of the way; hard shadows crossing one face and not the other do not blend at all. Matching light is why the same portrait works beautifully in one photo and badly in another.\n\nHair and edges. A smooth jawline blends in minutes; flyaway strands, curls and stubble need per-pixel painting on the mask, and it is the single most patient part of the manual workflow. Glasses, headwear and deep shadow at the hairline fall into the same category.\n\nNone of this makes the manual route wrong — it makes it a craft. When the two photos cooperate, an easy face swap in Photoshop genuinely is easy. When they do not, budget the session accordingly, or hand the blending to the browser tool in the next section, which was built to match pose and light automatically."
+    },
+    {
+      "id": "browser-way",
+      "title": "The 1-minute browser way (no install)",
+      "body": "If you searched for an easy face swap in Photoshop and reached this page, this is the shortcut version of the workflow above. [Easyfaceswap](/) does the same swap in your browser with none of the manual blending: two photos in — the portrait whose face you keep, and the target photo where it should appear. Face detection finds the faces, builds the swap, and shows the result on a before/after slider, so you can check the blend at the hairline and jawline before you commit to anything. If it looks right, you download the full-resolution result; if not, you try a different portrait. No install, no sign-up, and no watermark on the download.\n\nThe privacy model is the part worth understanding: the whole swap — face detection, warping, blending — runs on your device inside the browser tab. Your photos are never uploaded to a server, and you can confirm it by going offline after the page has loaded; the swap still works. Close the tab and nothing of yours stays behind.\n\nIt suits exactly the case where the manual route is overkill: you have two photos, you want the result now, on a phone or a laptop, without learning a layer-mask workflow first. The tool carries the same limits as any method — a clear, well-lit, front-facing portrait blends far better than a dark profile shot — and one short hint covers most results: pick a replacement portrait taken in light similar to the target photo.\n\nFor one face in one photo, the [main tool page](/) is ready when you are — drop in your two photos and check the slider. If the job is a group photo with several faces to replace, the [multiple face swap page](/multiple-face-swap/) marks every detected face so you pick exactly the right ones."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one portrait into a group photo",
+      "body": "Everything above describes the job; this example runs it. The tool page ships with editable example images — a single portrait and a group photo, both commercially licensed stock portraits, with the source and licence noted beside the example where they load — so you can reproduce this exact swap without uploading anything of your own. These same two images are what the manual workflow above would use; running them both ways is the fastest way to see where the time goes. Where an easy face swap in Photoshop asks you to paint the mask yourself, the tool builds the blend and hands you the check.",
+      "items": [
+        {
+          "title": "Load the example images",
+          "body": "Open [Easyfaceswap](/) and load the built-in example pair: the single portrait as the source face, the group photo as the target. No sign-up gate stands in the way — the example loads straight into the tool, ready to run as-is or to be replaced with your own photos."
+        },
+        {
+          "title": "Let detection mark the faces",
+          "body": "Face detection finds the faces in the group photo and marks them. You pick the one to replace, and the portrait supplies the new face. On the example pair the picked face is a front-facing, evenly lit head in the middle of the group — close to ideal input, which is why the result is worth checking closely rather than settling for."
+        },
+        {
+          "title": "Run the swap and verify the blend",
+          "body": "The swap builds in a moment and lands on the before/after slider. Verification is deliberate: drag the slider to the middle and look at the hairline first, then the jawline, then the skin tone against the neighbouring faces. On this example the result keeps the group photo's warm indoor light, and the blend at the hairline holds at normal viewing size. Zoomed in, the jaw edge is slightly softer than the surrounding skin — that softness is the honest limitation of any automated blend, and the slider is where you decide whether it passes for your use."
+        },
+        {
+          "title": "Troubleshoot if it does not pass",
+          "body": "When a blend fails the slider check, the cause is almost always the source portrait: a head angle that does not match the target face, or light falling from a different direction. Swap in another portrait and run it again — trying a second source takes less time than hand-fixing a bad blend. A failed attempt costs nothing, because nothing was ever uploaded; there is no server state to clean up."
+        },
+        {
+          "title": "Download, then compare with the manual route",
+          "body": "When the blend passes, download the full-resolution file and it is yours to share. To feel the difference in effort, run the same two example images through the Photoshop steps above: the placement, masking and blending that the tool performs automatically are the parts you would paint by hand — which is also why an easy face swap in Photoshop is best learned on photos you did not have to shoot."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need Photoshop to swap a face?",
+      "answer": "No. The [browser tool](/) does the same swap without any install: two photos in, faces found automatically, the blend checkable on a slider, and a watermark-free download. The Photoshop route on this page is for people who want manual, per-pixel control or are already editing the photo there anyway."
+    },
+    {
+      "question": "How long does each way take?",
+      "answer": "The manual route is a focused editing session — the six steps are quick, and the patience depends on hair, lighting mismatch and head pose. The browser route takes about a minute end to end on the example images, and about the same for your own pair of photos."
+    },
+    {
+      "question": "What photos work best?",
+      "answer": "Clear, well-lit photos where the face is fully visible and facing the camera. Match the two photos to each other: similar head angle, similar light. Hair covering the face, sunglasses, heavy shadow and extreme angles are where every method struggles."
+    },
+    {
+      "question": "Does the browser tool add a watermark or store my photos?",
+      "answer": "No watermark on the download, and no storage: the swap runs on your device inside the browser, photos are never uploaded to a server, and closing the tab leaves nothing behind."
+    },
+    {
+      "question": "Can I swap several faces in one group photo?",
+      "answer": "The main tool swaps one face per run free of charge; for replacing several picked faces in a group photo, see the [multiple face swap page](/multiple-face-swap/). Whichever route you use, swap only faces you have consent to use."
+    }
+  ]
+}
