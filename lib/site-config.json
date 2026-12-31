@@ -266,6 +266,17 @@
       "copyContractRef": "copy:c89e2f04f3156bf26117ad01eb08b65c32abf19291ee4bd7b5c35183324085b1",
       "verdict": "not_applicable",
       "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/face-swap-in-photoshop/",
+      "contentKey": "face-swap-in-photoshop",
+      "role": "guide",
+      "title": "Easy Face Swap in Photoshop: Steps + 1-Minute Browser Way",
+      "description": "Swap a face in Photoshop with the layer-mask workflow, or do the same swap faster in the browser: no install, no sign-up, blend checkable before you download.",
+      "index": true,
+      "navLabel": "Face swap in Photoshop",
+      "lastModified": "2026-12-31",
+      "canonical": "/face-swap-in-photoshop/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Multiple Face Swap",
       "href": "/multiple-face-swap/"
+    },
+    {
+      "label": "Face swap in Photoshop",
+      "href": "/face-swap-in-photoshop/"
     },
     {
       "label": "Pricing",
@@ -1110,6 +1125,10 @@
         {
           "label": "Multiple Face Swap",
           "href": "/multiple-face-swap/"
+        },
+        {
+          "label": "Face swap in Photoshop",
+          "href": "/face-swap-in-photoshop/"
         },
         {
           "label": "Pricing",
