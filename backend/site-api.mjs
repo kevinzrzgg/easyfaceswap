@@ -250,6 +250,24 @@ async function sessionLogout(request, env) {
   return new Response(null, { status: 303, headers });
 }
 
+/**
+ * The price catalog the checkout charges with, read from the one var the
+ * environment sets (PAYMENT_PRICE_CATALOG, a JSON object mapping tier id →
+ * billing period "month" | "year" | "one_time" → provider price id). Empty
+ * or missing means nothing is sold: every checkout request is rejected, and
+ * /api/pay/status reports an empty catalog from the same source.
+ */
+function priceCatalog(env) {
+  const raw = String(env.PAYMENT_PRICE_CATALOG ?? "").trim();
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 async function checkout(request, env) {
   if (!stripeKey(env)) return json(503, { error: "payment_not_connected" });
   const url = new URL(request.url);
@@ -259,10 +277,14 @@ async function checkout(request, env) {
     if (wantsJson(request)) return json(401, { error: "not_signed_in" });
     return redirect(`${url.origin}/api/auth/google/start?return_to=${encodeURIComponent(back)}`);
   }
-  const price = text(url.searchParams.get("price"), 80);
-  const tier = text(url.searchParams.get("tier"), 40);
+  const tier = text(url.searchParams.get("plan") ?? url.searchParams.get("tier"), 40);
+  const period = text(url.searchParams.get("period"), 20) || "month";
+  if (!["month", "year", "one_time"].includes(period)) return json(400, { error: "wrong_interval" });
+  const entry = priceCatalog(env)[tier];
+  if (!entry) return json(400, { error: "unknown_plan" });
+  const price = String(entry[period] ?? "").trim();
   if (!/^price_[A-Za-z0-9]+$/.test(price)) return json(400, { error: "missing_price" });
-  const subscription = url.searchParams.get("period") !== "one_time";
+  const subscription = period !== "one_time";
   let customer = user.stripeCustomerId;
   if (!customer) {
     const made = await stripe(env, "POST", "customers", { email: user.email, "metadata[user_id]": user.userId });
@@ -512,7 +534,16 @@ export async function handleApi(request, env, config) {
     else if (path === "/api/pay/portal" && method === "GET") response = await portal(request, env);
     else if (path === "/api/pay/status" && method === "GET") {
       const key = stripeKey(env);
-      response = json(200, { keysBound: Boolean(key), mode: /^r?[sk]_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
+      // The price ids checkout actually charges with, from the same catalog
+      // source checkout resolves prices from (owner-accounts.md).
+      const catalog = priceCatalog(env);
+      const products = [];
+      for (const [tier, periods] of Object.entries(catalog)) {
+        for (const [period, price] of Object.entries(periods ?? {})) {
+          if (/^price_[A-Za-z0-9]+$/.test(String(price))) products.push({ tier, period, price });
+        }
+      }
+      response = json(200, { keysBound: Boolean(key), mode: /^r?[sk]_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID ?? null, products });
     } else if (path === "/api/_site/contact" && method === "POST") response = await contact(request, env);
     else if (path === "/api/_site/events" && method === "POST") response = await events(request, env);
     else if (path === "/api/conversion-proof" && method === "GET") response = await conversionProof(request, env, config);
