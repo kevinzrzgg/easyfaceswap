@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/site-api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import siteConfig from "./lib/site-config.json";
 
 const cspManifestCache = new WeakMap();
@@ -165,6 +167,14 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
+    // Shipsite's unified sign-in bridge and payment relay, mounted before
+    // every other handler. When the broker pair is not bound both return
+    // null and the site's own /api/auth/* and /api/pay/* routes below answer
+    // as before (direct Google sign-in, Stripe webhook).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     // The site's own API: answered here, never served from the assets.
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) return handleApi(request, env, siteConfig);
     const response = await env.ASSETS.fetch(request);

@@ -70,6 +70,8 @@ function safeReturnTo(value) {
 
 const signInReady = (env) => Boolean(String(env.GOOGLE_CLIENT_ID ?? "").trim() && String(env.GOOGLE_CLIENT_SECRET ?? "").trim());
 
+const HINT_COOKIE = "shipsite_session_hint";
+
 async function currentUser(request, env) {
   if (!env.DB) return null;
   const token = parseCookies(request)[SESSION_COOKIE];
@@ -77,8 +79,8 @@ async function currentUser(request, env) {
   const hash = crypto.createHash("sha256").update(token).digest("hex");
   try {
     const row = await env.DB.prepare(
-      "SELECT s.user_id, u.email, u.stripe_customer_id FROM shipsite_sessions s JOIN shipsite_users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?",
-    ).bind(hash, Math.floor(Date.now() / 1000)).first();
+      "SELECT s.user_sub AS user_id, s.user_email AS email, u.stripe_customer_id FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.id = s.user_sub WHERE s.token_hash = ? AND s.expires_at > ?",
+    ).bind(hash, new Date().toISOString()).first();
     return row ? { userId: row.user_id, email: row.email, stripeCustomerId: row.stripe_customer_id ?? "" } : null;
   } catch {
     return null;
@@ -143,8 +145,8 @@ async function signInCallback(request, env) {
     .bind(`u_${hex(8)}`, email, now).run();
   const user = await env.DB.prepare("SELECT id FROM shipsite_users WHERE email = ?").bind(email).first();
   const token = crypto.randomBytes(32).toString("base64url");
-  await env.DB.prepare("INSERT INTO shipsite_sessions (token, user_id, email, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(crypto.createHash("sha256").update(token).digest("hex"), user.id, email, now, now + SESSION_SECONDS).run();
+  await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), crypto.createHash("sha256").update(token).digest("hex"), user.id, email, new Date((now + SESSION_SECONDS) * 1000).toISOString()).run();
   return redirect(`${origin(request, env)}${safeReturnTo(ticket.return_to)}`, { "set-cookie": setCookie(request, SESSION_COOKIE, token, SESSION_SECONDS) });
 }
 
@@ -231,23 +233,35 @@ async function checkout(request, env) {
     "metadata[user_id]": user.userId,
     "metadata[tier]": tier,
     "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[shipsite_tier_id]": tier,
+    "metadata[order_id]": "{CHECKOUT_SESSION_ID}",
     success_url: `${site}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/pricing/?checkout=cancelled`,
   };
   if (subscription) {
     params["subscription_data[metadata][user_id]"] = user.userId;
     params["subscription_data[metadata][tier]"] = tier;
+    params["subscription_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
+    params["subscription_data[metadata][shipsite_tier_id]"] = tier;
+    params["subscription_data[metadata][order_id]"] = "{CHECKOUT_SESSION_ID}";
+  } else {
+    params["payment_intent_data[metadata][user_id]"] = user.userId;
+    params["payment_intent_data[metadata][tier]"] = tier;
+    params["payment_intent_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
+    params["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
+    params["payment_intent_data[metadata][order_id]"] = "{CHECKOUT_SESSION_ID}";
   }
   const made = await stripe(env, "POST", "checkout/sessions", params);
   if (made.status >= 400 || !made.body.url) return json(502, { error: "payment_provider_error" });
   return redirect(made.body.url);
 }
 
-async function keepOrder(env, session) {
+async function keepOrder(env, session, status = "paid") {
   if (!env.DB || !session?.id) return;
   const meta = session.metadata ?? {};
   await env.DB.prepare("INSERT OR IGNORE INTO shipsite_orders (id, user_id, tier, period, status, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(session.id, meta.user_id ?? session.client_reference_id ?? "", meta.tier ?? "", session.mode ?? "", "paid", Math.floor(Date.now() / 1000)).run();
+    .bind(session.id, meta.user_id ?? session.client_reference_id ?? "", meta.tier ?? meta.shipsite_tier_id ?? "", session.mode ?? "", status, Math.floor(Date.now() / 1000)).run();
 }
 async function keepSubscription(env, subscriptionId, fallback = {}) {
   if (!env.DB || !subscriptionId) return;
@@ -262,6 +276,48 @@ async function keepSubscription(env, subscriptionId, fallback = {}) {
   ).bind(userId, tier, active ? "active" : "cancelled", subscriptionId, active ? body.current_period_end : null).run();
 }
 
+// Shared fulfillment for an ALREADY VERIFIED Stripe event: /api/pay/webhook
+// (after its Stripe-Signature check) and the Shipsite relay (after
+// handleShipsiteRelay's OWNER_RELAY_SECRET check) both call it. No signature
+// or relay-secret check here. One Stripe event id is processed once across
+// both paths (shipsite_relay_events), and the order insert is idempotent by
+// order id, so duplicate and cross-path callbacks cannot double-grant.
+export async function fulfillStripeEvent(event, env) {
+  const type = String(event?.type ?? "");
+  const data = event?.data?.object ?? {};
+  try {
+    if (env.DB && event?.id) {
+      const seen = await env.DB.prepare("SELECT 1 AS x FROM shipsite_relay_events WHERE event_id = ?").bind(String(event.id)).first();
+      if (seen) return { received: true };
+    }
+    if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+      if (data.payment_status && data.payment_status !== "paid") {
+        await keepOrder(env, data, "pending");
+      } else {
+        await keepOrder(env, data);
+        if (data.subscription) await keepSubscription(env, data.subscription, { user_id: data.metadata?.user_id, tier: data.metadata?.tier ?? data.metadata?.shipsite_tier_id });
+      }
+    } else if (type === "customer.subscription.updated") {
+      await keepSubscription(env, data.id);
+    } else if (type === "customer.subscription.deleted") {
+      if (env.DB) await env.DB.prepare("UPDATE shipsite_plans SET status = 'cancelled', renews_at = NULL WHERE stripe_subscription_id = ?").bind(String(data.id)).run();
+    } else if (type === "invoice.paid" && data.subscription) {
+      await keepSubscription(env, data.subscription);
+    } else if (type === "charge.refunded" && env.DB) {
+      const sessionId = String(data.metadata?.session_id ?? data.metadata?.checkout_session_id ?? "");
+      if (sessionId) await env.DB.prepare("UPDATE shipsite_orders SET status = 'refunded' WHERE id = ?").bind(sessionId).run();
+    }
+    if (env.DB && event?.id) {
+      await env.DB.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, type, order_id, created_at_ms) VALUES (?, ?, ?, ?)")
+        .bind(String(event.id), type, data.id ? String(data.id) : "", Date.now()).run();
+    }
+  } catch (error) {
+    console.error(`fulfill-stripe-failed:${type}: ${error?.message ?? error}`);
+    return false;
+  }
+  return { received: true };
+}
+
 async function webhook(request, env) {
   const secret = webhookSecret(env);
   const header = request.headers.get("stripe-signature") ?? "";
@@ -273,25 +329,8 @@ async function webhook(request, env) {
   if (given.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected))) return json(400, { error: "invalid signature" });
   let event = {};
   try { event = JSON.parse(payload); } catch { return json(400, { error: "invalid signature" }); }
-  const type = String(event.type ?? "");
-  const data = event.data?.object ?? {};
-  try {
-    if (type === "checkout.session.completed") {
-      await keepOrder(env, data);
-      if (data.subscription) await keepSubscription(env, data.subscription, { user_id: data.metadata?.user_id, tier: data.metadata?.tier });
-    } else if (type === "customer.subscription.updated") {
-      await keepSubscription(env, data.id);
-    } else if (type === "customer.subscription.deleted") {
-      if (env.DB) await env.DB.prepare("UPDATE shipsite_plans SET status = 'cancelled', renews_at = NULL WHERE stripe_subscription_id = ?").bind(String(data.id)).run();
-    } else if (type === "invoice.paid" && data.subscription) {
-      await keepSubscription(env, data.subscription);
-    } else if (type === "charge.refunded" && env.DB) {
-      const sessionId = String(data.metadata?.session_id ?? data.metadata?.checkout_session_id ?? "");
-      if (sessionId) await env.DB.prepare("UPDATE shipsite_orders SET status = 'refunded' WHERE id = ?").bind(sessionId).run();
-    }
-  } catch (error) {
-    console.error(`webhook-store-failed:${type}: ${error?.message ?? error}`);
-  }
+  const done = await fulfillStripeEvent(event, env);
+  if (!done) return json(500, { error: "fulfillment_failed" });
   return json(200, { received: true });
 }
 
@@ -412,14 +451,26 @@ export async function handleApi(request, env, config) {
     else if (path === "/api/auth/google/callback" && method === "GET") response = await signInCallback(request, env);
     else if (path === "/api/auth/me" && method === "GET") {
       const user = await currentUser(request, env);
-      const plan = await currentPlan(request, env, config);
-      response = json(200, { signed_in: Boolean(user), email: user?.email ?? null, plan: plan.tier });
+      if (!user) {
+        response = json(401, { signedIn: false });
+      } else {
+        const plan = await currentPlan(request, env, config);
+        const tier = plan?.tier ?? "free";
+        response = json(200, { signedIn: true, user: { email: user.email ?? null, name: user.email ? String(user.email).split("@")[0] : null, picture: null }, plan: tier, subscription: tier !== "free" });
+      }
     } else if (path === "/api/auth/logout" && method === "POST") {
       const token = parseCookies(request)[SESSION_COOKIE];
       if (token && env.DB) {
-        try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token = ?").bind(crypto.createHash("sha256").update(token).digest("hex")).run(); } catch { /* nothing to delete */ }
+        try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(crypto.createHash("sha256").update(token).digest("hex")).run(); } catch { /* nothing to delete */ }
       }
-      response = json(200, { ok: true }, { "set-cookie": setCookie(request, SESSION_COOKIE, "", 0) });
+      const cookieHeaders = new Headers({ "content-type": "application/json; charset=utf-8" });
+      cookieHeaders.append("set-cookie", setCookie(request, SESSION_COOKIE, "", 0));
+      cookieHeaders.append("set-cookie", setCookie(request, HINT_COOKIE, "", 0));
+      if (wantsJson(request)) {
+        response = new Response(JSON.stringify({ ok: true }), { status: 200, headers: cookieHeaders });
+      } else {
+        response = new Response(null, { status: 303, headers: { location: `${origin(request, env)}/`, "set-cookie": cookieHeaders.getSetCookie().join(", ") } });
+      }
     } else if (path === "/api/pay/checkout" && method === "GET") response = await checkout(request, env);
     else if (path === "/api/pay/return" && method === "GET") response = await payReturn(request, env);
     else if (path === "/api/pay/webhook" && method === "POST") response = await webhook(request, env);
