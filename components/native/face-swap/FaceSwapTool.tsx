@@ -118,6 +118,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   const cancelled = useRef(false);
   const chooseButtons = useRef<Record<string, HTMLButtonElement | null>>({});
   const resultRef = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const outputRef = useRef<HTMLParagraphElement | null>(null);
   useEffect(() => { setUsed(readCount()); }, []);
   useEffect(() => {
     if (phase !== "done" || !resultRef.current) return;
@@ -126,6 +128,9 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   }, [phase]);
 
   const busy = phase === "working";
+  // Terminal values the capability contract reads on the root: idle | working | success | error ("done" maps to success).
+  const rootState = (phase === "done" ? "success" : phase) as "idle" | "working" | "success" | "error";
+  const runError = error && (error.where === "run" || error.where === "result") ? error : null;
   const limit = used >= FREE_LIMIT;
   const slots: Record<Key, Slot> = { original, face: facePhoto, group };
   const paired = picks.length > 0 && picks.length <= portraits.length;
@@ -226,11 +231,35 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     : blocked ? ui.btnOneAtATime
     : ui.btnSwap;
 
+  // Every press answers in the same tick: the capability root and its one output node turn to a terminal
+  // error before the handler returns, and React state renders the same error so a re-render keeps it.
+  const flashRunError = (text: string) => {
+    const root = rootRef.current;
+    if (root) { root.dataset.state = "error"; root.dataset.toolOutputState = "error"; }
+    const out = outputRef.current;
+    if (out) { out.dataset.state = "error"; out.textContent = text; }
+  };
+
   const press = () => {
     if (busy) { cancelled.current = true; return; }
     // Every press answers: a blocked press ends in a terminal error state, never a silent return.
-    if (limit) { setPhase("error"); setError({ where: "run", code: "limit" }); return; }
-    if (blocked) { setPhase("error"); setError({ where: "run", code: "onelimit" }); return; }
+    if (limit) {
+      flashRunError(`${fill(ui.limitTitle, { n: FREE_LIMIT })} ${ui.limitLine}`);
+      setPhase("error"); setError({ where: "run", code: "limit" }); return;
+    }
+    if (blocked) {
+      flashRunError(`${ui.btnOneAtATime} ${ui.proMany}`);
+      setPhase("error"); setError({ where: "run", code: "onelimit" }); return;
+    }
+    // A photo that loaded but shows no face: answer now with the no-face error instead of asking for a
+    // photo that is already there (multiple mode) or running a swap that cannot work (both photos filled).
+    const faceless: Key | null = single
+      ? (filled(original) && filled(facePhoto) ? (original.status === "noface" ? "original" : facePhoto.status === "noface" ? "face" : null) : null)
+      : group.status === "noface" ? "group" : null;
+    if (faceless) {
+      flashRunError(`${ui.slotNoFace} ${noFaceText(faceless)}`);
+      setPhase("error"); setError({ where: "run", code: "noface" }); return;
+    }
     if (ready) { void run(); return; }
     const first = !single
       ? !filled(group) ? "group" : picks.length === 0 ? "group-pick" : "portraits"
@@ -240,6 +269,7 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
     setNudge(first);
     window.setTimeout(() => setNudge(null), 1200);
     // The press always answers: with a photo missing, say so where the visitor is looking.
+    flashRunError(`${ui.btnAddBoth} ${ui.errMissingHint}`);
     setPhase("error");
     setError({ where: "run", code: "missing" });
   };
@@ -442,23 +472,34 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
         </PrimaryAction>
         <p className="fs-free">{ui.freeLine}</p>
       </div>
-      {error && error.where === "run" ? (
-        error.code === "missing" ? (
-          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{ui.btnAddBoth}</strong> {ui.errMissingHint}</p>
-        ) : error.code === "limit" ? (
-          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine}</p>
-        ) : error.code === "onelimit" ? (
-          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error"><strong>{ui.btnOneAtATime}</strong> {ui.proMany}</p>
-        ) : (
-          <p className="fs-err fs-run-error" role="alert" data-tool-output="" data-state="error">{error.code === "noface" ? ui.errNoFaceOriginal : error.code === "gone" ? ui.errGone : error.code === "model" ? ui.errModel : ui.errGeneric} <button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></p>
-        )
-      ) : null}
+      {result && !runError ? null : (
+        <p
+          ref={outputRef}
+          className={runError ? "fs-err fs-run-error" : "fs-note"}
+          data-tool-output=""
+          data-state={runError ? "error" : busy ? "working" : "idle"}
+          role={runError ? "alert" : undefined}
+          aria-live={runError ? undefined : "polite"}
+        >
+          {runError ? (
+            runError.code === "missing" ? (
+              <><strong>{ui.btnAddBoth}</strong> {ui.errMissingHint}</>
+            ) : runError.code === "limit" ? (
+              <><strong>{fill(ui.limitTitle, { n: FREE_LIMIT })}</strong> {ui.limitLine}</>
+            ) : runError.code === "onelimit" ? (
+              <><strong>{ui.btnOneAtATime}</strong> {ui.proMany}</>
+            ) : (
+              <>{runError.code === "noface" ? <><strong>{ui.slotNoFace}</strong> {runError.where === "face" ? ui.errNoFaceFace : runError.where === "group" || !single ? ui.errNoFaceGroup : ui.errNoFaceOriginal} </> : runError.code === "gone" ? ui.errGone : runError.code === "model" ? ui.errModel : ui.errGeneric}<button type="button" className="fs-link" onClick={() => void run()}>{ui.retry}</button></>
+            )
+          ) : busy ? (stageNames[stage - 1] ?? ui.stageModel) : (ready ? ui.freeLine : (single ? ui.errMissingHint : ui.slotHint))}
+        </p>
+      )}
       <OfferProof />
     </div>
   );
 
-  const output = result ? (
-    <figure className="fs-compare" data-tool-output="" ref={resultRef} data-state="done">
+  const output = result && !runError ? (
+    <figure className="fs-compare" data-tool-output="" ref={resultRef} data-state="success">
       <div className="fs-stage-box">
         <img className="fs-after" src={result.after} alt={ui.after} width={result.width} height={result.height} />
         <img className="fs-before" src={result.before} alt={ui.before} width={result.width} height={result.height} style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
@@ -484,8 +525,8 @@ export default function FaceSwapTool({ ui, mode = "single", id = "face-swap" }: 
   return (
     // The root carries the capability contract QA's real-use run and the platform's tool events read: data-capability
     // and data-operation sit on one element. ToolFrame cannot take them, so the frame is wrapped by the tool's own root.
-    <div className="fs-tool-root" data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-tool-output-state={phase}>
-      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={(phase === "done" ? "success" : phase) as "idle" | "working" | "success" | "error"} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
+    <div className="fs-tool-root" ref={rootRef} data-capability={single ? "face-swap-single" : "face-swap-multiple"} data-operation={single ? "swap-face" : "swap-faces"} data-state={rootState} data-tool-output-state={rootState}>
+      <ToolFrame id={`${id}-tool`} label={ui.toolLabel} state={rootState} error={error?.code} className={`fs-tool fs-${mode}`} input={input} result={output} />
     </div>
   );
 }
