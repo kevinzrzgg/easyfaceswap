@@ -56,7 +56,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       price: "$6.58",
       period: "a month",
       terms: "Billed $79 yearly. Save 27% against monthly.",
-      features: ["300 swaps a month", "Up to 5 faces per run", "10 batch photos per run", "Exports up to 2048px"],
+      features: ["Same limits as Pro monthly."],
       billing: "year",
       featured: true,
     },
@@ -72,7 +72,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       price: "$14.92",
       period: "a month",
       terms: "Billed $179 yearly. Save 21% against monthly.",
-      features: ["2,000 swaps a month", "Up to 10 faces per run", "50 batch photos per run", "Exports up to 4096px"],
+      features: ["Same limits as Studio monthly."],
       billing: "year",
     },
   ];
