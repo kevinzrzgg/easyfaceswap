@@ -348,6 +348,8 @@ ol.fs-steps-copy .fs-step-title { margin-block-end: 0.4em; }
 /* The kit's plan cards are cream panels on the berry ground: panel text reads in
    ink (the ground's cream text colour stays for everything outside a panel). */
 .ss-plan { color: var(--ink); }
+/* Design contract: no shadows — featured plans step by tone, not a resting outline. */
+.ss-plan[data-featured] { box-shadow: none; }
 .ip-head h1 { color: var(--ink); }
 /* Panels painted with --surface must never keep the cream heading colour: scope it to ink. */
 .ss-faq h1, .ss-faq h2, .ss-faq h3,
