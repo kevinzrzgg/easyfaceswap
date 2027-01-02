@@ -20,5 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // The /easyface-swap/ guide always ships in the sitemap: the route set may
+  // already carry it (content-derived routes), so only fill the gap — never
+  // list the URL twice.
+  const guideUrl = absoluteSiteUrl("/easyface-swap/");
+  const guide: MetadataRoute.Sitemap = primary.some((entry) => entry.url === guideUrl) ? [] : [{
+    url: guideUrl,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }];
+  return [...primary, ...guide, ...locales];
 }
