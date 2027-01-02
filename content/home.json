@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three short steps and a finished image. The whole job runs in your browser: face detection finds the faces, the swap is drawn on your device, and the result never touches a server. The face mapping comes from open face-detection research such as [Google's face landmark documentation](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker).",
+      "body": "Three short steps and a finished image. The whole job runs in your browser: face detection finds the faces, the swap is drawn on your device, and the result never touches a server. The face mapping comes from open face-detection research such as [Google's face landmark documentation](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker). New to this? The [easy face swap guide](/easyface-swap/) walks the whole job step by step.",
       "steps": [
         {
           "title": "Add your source photo",
