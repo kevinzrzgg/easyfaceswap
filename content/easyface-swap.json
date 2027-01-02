@@ -1,0 +1,193 @@
+{
+  "title": "Easy Face Swap: How to Swap a Face in Your Browser (Free) | Easyfaceswap",
+  "description": "What an easy face swap is and how to do one in your browser for free. A step-by-step walkthrough with Easyfaceswap, tips for a clean blend, and answers to the common questions — no sign-up, nothing uploaded.",
+  "canonical": "https://easyfaceswap.org/easyface-swap/",
+  "h1": "Easy Face Swap: How to Swap a Face in Your Browser",
+  "heroText": "An easy face swap is exactly what it sounds like: you take the face from one photo and put it into another, without learning an editor or installing anything. This guide walks you through the whole job in your browser with Easyfaceswap — two photos in, a finished image out — plus the habits that separate a clean blend from an obvious one. It is free for one face, needs no sign-up, and every step runs on your own device, so your photos never leave the browser.",
+  "ctas": [
+    {
+      "label": "Swap a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Swap several faces in a group photo",
+      "href": "/multiple-face-swap/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is",
+      "title": "What is an easy face swap?",
+      "body": "A face swap takes two photos: the source photo, which holds the face you want to keep, and the target photo, where that face should end up. The tool finds the face in the target, replaces it with the face from the source, and blends the new face into the old one's position, head angle and lighting so the result looks like a single, natural photo.\n\nWhat makes a swap *easy* is everything you don't have to do. In a manual editor you would place the new face on a layer, paint a mask around it by hand, and match colour and brightness yourself — real work, and the reason people search for a shortcut. An easy face swap hands those jobs to software: face detection locates the faces, the blend is built automatically, and you judge the result on a before/after slider before you keep it.\n\nPeople reach for it for the small, everyday jobs: putting a friend's face into a meme, fixing a group shot where someone blinked, making a birthday card with a family member's face in it. It is a fun, quick photo edit — not studio retouching — and the honest tools say so."
+    },
+    {
+      "id": "how-to",
+      "title": "How to do an easy face swap, step by step",
+      "body": "The whole job takes about a minute in the [Easyfaceswap browser tool](/). Nothing to install, no account to create — open the page, drop in two photos, and you are done by the fourth step below.",
+      "steps": [
+        {
+          "title": "Open the tool and add your source photo",
+          "body": "Go to the [Easyfaceswap homepage](/) and pick the photo whose face you want to keep. This is the face that will be swapped in, so choose a shot where it is clearly visible, well lit and looking roughly toward the camera."
+        },
+        {
+          "title": "Add the target photo",
+          "body": "Now the photo that receives the face: a portrait, a poster, a group shot, a movie still. Face detection finds the faces in it automatically — you don't mark anything by hand."
+        },
+        {
+          "title": "Run the swap",
+          "body": "With both photos in, run the swap. Everything — face detection, warping, blending — happens on your device inside the browser tab. The finished result appears next to the original on a before/after slider."
+        },
+        {
+          "title": "Check the blend, then download",
+          "body": "Drag the slider and look at the hairline and jawline first, then the skin tone against the surrounding photo. If it passes, download the full-resolution image — no watermark, no account. If it doesn't, a different source portrait usually fixes it, and trying another one costs nothing because nothing was ever uploaded."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips for a cleaner swap",
+      "body": "The tool does the blending for you, but the quality still starts with the photos you feed it. Four habits cover almost every result.",
+      "items": [
+        {
+          "title": "Match the light",
+          "body": "If the target photo was shot in warm indoor light, pick a source portrait shot in similar light. A flash-lit portrait dropped into a candle-lit scene is the mismatch that shows up most."
+        },
+        {
+          "title": "Match the head angle",
+          "body": "A face photographed straight-on will not sit naturally in a target photo where the head is turned three-quarters. Choose a source portrait taken from a similar angle and the blend needs far less convincing."
+        },
+        {
+          "title": "Keep both faces unobstructed",
+          "body": "Hair over the face, sunglasses, hands and heavy shadow make detection harder and blends worse for any tool. Clear, in-focus faces are the whole game."
+        },
+        {
+          "title": "Judge at normal viewing size",
+          "body": "Zoomed to 100%, every automated blend has some softness at the edges — that is true of manual edits too. Check the slider at the size you will actually share the photo, and you will usually find the result already passes."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Why it is easy and private at the same time",
+      "body": "Most easy face swap sites work by uploading your photos to a server, doing the swap there, and handing the result back — which means your pictures sit on someone else's machine. Easyfaceswap takes the other route: the swap runs entirely on your device inside the browser tab. Your photos are never uploaded, nothing is stored, and closing the tab leaves nothing behind. You can prove it to yourself by going offline after the page loads; the swap still works.\n\nOne honest limit comes with that: an easy swap is still one face per free run. If the job is a group photo with several faces to replace, the [multiple face swap page](/multiple-face-swap/) lets you pick each face to change on paid plans."
+    },
+    {
+      "id": "responsible-use",
+      "title": "Swap faces responsibly",
+      "body": "A swap is only fun when everyone in it is in on the joke. Use your own face, or a face you have consent to use, and never a result that misleads, harasses or impersonates anyone. The short version of the rules is on the [terms of use](/terms/) page."
+    },
+    {
+      "id": "related-guides",
+      "title": "Go further",
+      "body": "This guide covers the single-face case. Two pages take it from here: the [multiple face swap guide](/multiple-face-swap/) shows how to replace several picked faces in one group photo, and the [face swap in Photoshop guide](/face-swap-in-photoshop/) walks the manual layer-mask workflow for anyone who wants pixel-level control — with the browser route alongside for comparison. When you just want the result, the [tool on the homepage](/) is one click away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the easiest way to swap a face?",
+      "answer": "A browser tool that does the detection and blending for you. With Easyfaceswap you add two photos — the face to keep and the photo to put it in — check the before/after slider, and download. No install, no sign-up, and the free swap covers one face per photo."
+    },
+    {
+      "question": "Is the easy face swap free?",
+      "answer": "Yes, for one face per photo, with no account and no watermark on the download. Replacing several faces in a single group photo is part of the paid plans."
+    },
+    {
+      "question": "Do my photos get uploaded anywhere?",
+      "answer": "No. The whole swap runs on your device inside the browser, so your source and target photos never leave your computer. Only you save the result, by choosing to download it."
+    },
+    {
+      "question": "What photos give the best result?",
+      "answer": "Clear, well-lit faces that are fully visible and facing the camera, with the source and target shot in similar light and from a similar angle. Hair over the face, sunglasses and heavy shadow are where blends struggle."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Open the site in your phone's browser, add both photos from your camera roll, and the swap runs on the phone exactly as it does on a laptop."
+    },
+    {
+      "question": "Can I swap a face without Photoshop?",
+      "answer": "That is exactly what the browser tool is for. If you do want the manual route — placing the face on a layer and painting a mask yourself — the face swap in Photoshop guide covers it step by step."
+    },
+    {
+      "question": "Can I swap someone else's face?",
+      "answer": "Only with their consent, and only in photos you have the right to edit and share. A swap used to mislead or harass anyone is against the terms of use."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Easy Face Swap: How to Swap a Face in Your Browser",
+        "url": "https://easyfaceswap.org/easyface-swap/",
+        "description": "What an easy face swap is and how to do one in your browser for free: step-by-step walkthrough, tips for a clean blend, and FAQ.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Easyfaceswap",
+          "url": "https://easyfaceswap.org/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the easiest way to swap a face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A browser tool that does the detection and blending for you. With Easyfaceswap you add two photos — the face to keep and the photo to put it in — check the before/after slider, and download. No install, no sign-up, and the free swap covers one face per photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the easy face swap free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for one face per photo, with no account and no watermark on the download. Replacing several faces in a single group photo is part of the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my photos get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole swap runs on your device inside the browser, so your source and target photos never leave your computer. Only you save the result, by choosing to download it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What photos give the best result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clear, well-lit faces that are fully visible and facing the camera, with the source and target shot in similar light and from a similar angle. Hair over the face, sunglasses and heavy shadow are where blends struggle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the site in your phone's browser, add both photos from your camera roll, and the swap runs on the phone exactly as it does on a laptop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I swap a face without Photoshop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is exactly what the browser tool is for. If you do want the manual route — placing the face on a layer and painting a mask yourself — the face swap in Photoshop guide covers it step by step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I swap someone else's face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only with their consent, and only in photos you have the right to edit and share. A swap used to mislead or harass anyone is against the terms of use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
